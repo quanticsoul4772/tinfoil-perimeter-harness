@@ -174,3 +174,12 @@ After Phase 2, one person per story.
 
 - Later spec-kit commands for this feature need `SPECIFY_FEATURE_DIRECTORY=specs/002-perimeter-failclosed-harness`, because `.specify/feature.json` still names specs/001 and this run did not overwrite it (decisions.md D-PRE-02).
 - Out of scope for these tasks: license and publishing (G9), anything posted to GitHub, overlap with tf-test (G8) (spec Assumptions).
+
+## Phase 8: Convergence
+
+- [ ] T045 Emit F-G1-02 violating rows for capture patterns on rest captures (`{name*}`), which violateCapture skips because it looks only for `{name}` in the path per SC-003 (partial)
+- [ ] T046 Record a not_run result, with the reason, for each feature row ViolationRows cannot build (no violating capture, field or GraphQL value; or a connection that cannot be opened, beyond its F-G1-09 row) per SC-003 (partial)
+- [ ] T047 Compare inventory operations from the `--perimeter` checkout's presets, or take format_suffixes and trailing_slash from the stored f3cbf08 catalog, so one source is used per FR-014 (partial)
+- [ ] T048 Check the direct no-grant and no-owner-allow denial texts ("This bunker does not have permission for this action.", "The owner policy does not allow this request.") in the direct policy check per FR-010 / US3 scenario 1 (partial)
+- [ ] T049 Confirm in RunSensitive that the sensitive query key's own value is fingerprinted and that no encoded form of the raw value appears (reuse e2e.Found) per FR-007, SC-009 (partial)
+- [ ] T050 Decide and record whether F-G1-02/F-G1-05/F-G1-22 rows on later operations are needed when the first operation yields no violation, per SC-003 (partial)

@@ -110,3 +110,32 @@ All seven phases pass.
   39 end-to-end cases (D-I-03), 4 P-01, 2 P-03 (circle_ci `{project-slug}` requires percent-encoding, spec.md:217).
 - Risk: the Perimeter checkout lives in `%TEMP%\perimeter-research\confidential-agent-monitor` and can be removed
   by temp cleanup; go.work and the in-process checks depend on it.
+
+## Implementation run (host Go): resumed and ended in I5 (2026-11-28)
+
+- Resumed under D-I-09 after the D-I-08 stop: C: still had 0 bytes free, but short shell commands ran. Go commands
+  used `GOCACHE=<workspace>/.scratch/gocache` and wrote their output to files in `out/`.
+- Converge round 4: 14 findings (7 matcher, 7 other half). 10 were fixed test first (commit a1b9c27); 4 were
+  already covered by decisions D-I-01, D-I-03, D-I-06 and the round 3 record, and the extra CLI flags are recorded.
+- Converge round 5 (the final round under D-I-07): 6 findings on done tasks, appended to tasks.md as Phase 8:
+  Convergence (T045-T050).
+- I5 exit (converge adds no task for increments marked done): not met. Converge added T045-T050 for
+  increments I2 (T028, T029, T032, T034) and I4 (T040).
+
+### Final report (supersedes the table in the stop section above)
+
+| Increment | Exit criterion | Evidence | Result | Commit |
+|---|---|---|---|---|
+| I0 Cleanup | one commit, git status clean | .gitignore, SUPERSEDED.md, feature.json | pass | 9698f61 |
+| I1 T001-T012 | build check passes with host Go 1.27.3; go test passes | decisions.md I1 record; `go test ./harness/...` ok (`out/r4-test8.log`) | pass | 057b761 |
+| I2 T025-T032, T034 | results.jsonl and summary.md written; every record validates; counts per finding ID | `out/r4-run2`: 65,780 records, pass 65,604, fail 3, not_run 173, 0 schema-invalid (jsonschema 4.26.0) | pass | 9c4b37c |
+| I3 end-to-end | each case pass/fail or not_run with a reason | isolation cannot be enforced (D-I-03); 39 cases not_run with that reason; SC-022 not met | pass (fallback) | dce103b |
+| I4 T038-T042 | inventory.md written; commit mismatch check verified | `out/r4-inventory`: 182 presets, 178 compared, 4 not_run; FR-015 106 = 106; PR #100 clone `Commit mismatch: yes` | pass | 08c1710 |
+| I5 T043, T044, converge | converge adds no task for increments marked done | T043, T044 done; rounds 1-4 fixed; round 5 added T045-T050 on done increments | not met | this commit |
+
+- Decisions in the implementation run: 10 (D-I-00 to D-I-09).
+- Tasks not done: T013, T014, T016, T018-T023, T033, T035-T037 (D-I-03); T015 (D-I-01); T045-T050 (converge
+  round 5). No task was marked blocked after 3 attempts.
+- Latest run failures: 3 gitlab operations with backslash paths (connector/web/http.go:297 refuses them).
+- Drive C: is full (0 bytes free); it was not filled by this run (Go build cache 1.6 GB). The Perimeter checkout
+  in `%TEMP%` can be removed by temp cleanup.
