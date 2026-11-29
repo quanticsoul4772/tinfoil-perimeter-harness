@@ -244,9 +244,6 @@ type SDK struct {
 	// Errors, when set, receives the error of each call by call-table source; a call that sends no request is
 	// reported with it.
 	Errors map[string]error
-	// SentMethod lists, by call-table source, rows whose recorded HTTP method is wrong, with the method the SDK sends
-	// (the gitlab extractor defect of decisions.md D-IM-18); their path is checked as recorded.
-	SentMethod map[string]string
 }
 
 var param = regexp.MustCompile(`\{[^}]*\}`)
@@ -299,9 +296,6 @@ func Check(t *testing.T, s SDK) {
 		got := rec.Reqs[0]
 		if r.Endpoint != "" && strings.Contains(r.Endpoint, " ") {
 			method, path, _ := strings.Cut(r.Endpoint, " ")
-			if sent, ok := s.SentMethod[r.Source]; ok {
-				method = sent
-			}
 			if got.Method != method || !pathPattern(path).MatchString(got.URL.Path) {
 				t.Errorf("%s: first request %s %s, want %s %s", r.SDKMethod, got.Method, got.URL.Path, method, path)
 			}

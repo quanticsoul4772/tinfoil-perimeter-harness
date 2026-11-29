@@ -175,8 +175,13 @@ func Extract(kind, root, prefix string) ([]Endpoint, error) {
 				for start > 0 && i-start < 8 && !strings.Contains(f.lines[start], "do[") {
 					start--
 				}
+				// withMethod may come before or after withPath: search the whole do[...] call, up to its closing ")"
+				end := i + 1
+				for end < len(f.lines) && end-i < 8 && strings.TrimSpace(f.lines[end-1]) != ")" {
+					end++
+				}
 				method := "GET" // request_handler.go:240 default
-				if v := firstIn(f.lines, start, i+1, reWithMethod); v != nil {
+				if v := firstIn(f.lines, start, end, reWithMethod); v != nil {
 					method = strings.ToUpper(v[1])
 				}
 				add(f, i, Endpoint{Method: method, Path: join(prefix, routes[m[1]])})

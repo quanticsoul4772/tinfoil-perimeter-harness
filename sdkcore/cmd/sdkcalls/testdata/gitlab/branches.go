@@ -20,3 +20,12 @@ func (s *BranchesService) DeleteBranch(pid any, branch string, options ...Reques
 	)
 	return resp, err
 }
+
+func (s *BranchesService) ProtectBranch(pid any, branch string, options ...RequestOptionFunc) (*Branch, *Response, error) {
+	return do[*Branch](
+		s.client,
+		withPath(routeProjectsIDRepositoryBranchesID, ProjectID{pid}, branch),
+		withMethod(http.MethodPut),
+		withRequestOpts(options...),
+	)
+}

@@ -1,7 +1,7 @@
 {
   "sdk": "gitlab",
   "endpoints": 1155,
-  "one_operation": 894,
+  "one_operation": 903,
   "classes": {
     "gitlab": [
       "read-only",
@@ -241,17 +241,7 @@
     {
       "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
       "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost",
-      "source": "group_integrations.go:107",
-      "sdk_method": "IntegrationsService.SetGroupMattermostIntegration",
-      "preset": "gitlab",
-      "match": "none",
-      "send": "unmatched"
-    },
-    {
-      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
-      "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost",
+      "endpoint": "DELETE /api/v4/groups/{}/integrations/mattermost",
       "source": "group_integrations.go:121",
       "sdk_method": "IntegrationsService.DeleteGroupMattermostIntegration",
       "preset": "gitlab",
@@ -271,17 +261,7 @@
     {
       "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
       "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost-slash-commands",
-      "source": "group_integrations.go:171",
-      "sdk_method": "IntegrationsService.SetGroupMattermostSlashCommandsIntegration",
-      "preset": "gitlab",
-      "match": "none",
-      "send": "unmatched"
-    },
-    {
-      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
-      "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost-slash-commands",
+      "endpoint": "DELETE /api/v4/groups/{}/integrations/mattermost-slash-commands",
       "source": "group_integrations.go:185",
       "sdk_method": "IntegrationsService.DeleteGroupMattermostSlashCommandsIntegration",
       "preset": "gitlab",
@@ -301,17 +281,7 @@
     {
       "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
       "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/datadog",
-      "source": "group_integrations.go:271",
-      "sdk_method": "IntegrationsService.SetGroupDatadogIntegration",
-      "preset": "gitlab",
-      "match": "none",
-      "send": "unmatched"
-    },
-    {
-      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
-      "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/datadog",
+      "endpoint": "DELETE /api/v4/groups/{}/integrations/datadog",
       "source": "group_integrations.go:285",
       "sdk_method": "IntegrationsService.DeleteGroupDatadogIntegration",
       "preset": "gitlab",
@@ -321,17 +291,7 @@
     {
       "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
       "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/harbor",
-      "source": "integrations.go:580",
-      "sdk_method": "IntegrationsService.SetUpGroupHarbor",
-      "preset": "gitlab",
-      "match": "none",
-      "send": "unmatched"
-    },
-    {
-      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
-      "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/harbor",
+      "endpoint": "DELETE /api/v4/groups/{}/integrations/harbor",
       "source": "integrations.go:590",
       "sdk_method": "IntegrationsService.DisableGroupHarbor",
       "preset": "gitlab",
@@ -351,17 +311,7 @@
     {
       "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
       "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/microsoft-teams",
-      "source": "integrations.go:632",
-      "sdk_method": "IntegrationsService.SetGroupMicrosoftTeamsNotifications",
-      "preset": "gitlab",
-      "match": "none",
-      "send": "unmatched"
-    },
-    {
-      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
-      "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/microsoft-teams",
+      "endpoint": "DELETE /api/v4/groups/{}/integrations/microsoft-teams",
       "source": "integrations.go:642",
       "sdk_method": "IntegrationsService.DisableGroupMicrosoftTeamsNotifications",
       "preset": "gitlab",
@@ -381,17 +331,7 @@
     {
       "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
       "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/jira",
-      "source": "integrations.go:684",
-      "sdk_method": "IntegrationsService.SetUpGroupJira",
-      "preset": "gitlab",
-      "match": "none",
-      "send": "unmatched"
-    },
-    {
-      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
-      "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/jira",
+      "endpoint": "DELETE /api/v4/groups/{}/integrations/jira",
       "source": "integrations.go:694",
       "sdk_method": "IntegrationsService.DisableGroupJira",
       "preset": "gitlab",
@@ -411,17 +351,7 @@
     {
       "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
       "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/slack",
-      "source": "integrations.go:757",
-      "sdk_method": "IntegrationsService.SetGroupSlackSettings",
-      "preset": "gitlab",
-      "match": "none",
-      "send": "unmatched"
-    },
-    {
-      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
-      "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/slack",
+      "endpoint": "DELETE /api/v4/groups/{}/integrations/slack",
       "source": "integrations.go:767",
       "sdk_method": "IntegrationsService.DisableGroupSlack",
       "preset": "gitlab",
@@ -491,17 +421,7 @@
     {
       "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
       "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/projects/{}/integrations/hangouts-chat",
-      "source": "integrations.go:831",
-      "sdk_method": "IntegrationsService.SetProjectGoogleChatSettings",
-      "preset": "gitlab",
-      "match": "none",
-      "send": "unmatched"
-    },
-    {
-      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
-      "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/projects/{}/integrations/hangouts-chat",
+      "endpoint": "DELETE /api/v4/projects/{}/integrations/hangouts-chat",
       "source": "integrations.go:841",
       "sdk_method": "IntegrationsService.DisableProjectGoogleChat",
       "preset": "gitlab",
@@ -531,17 +451,7 @@
     {
       "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
       "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/webex-teams",
-      "source": "integrations.go:869",
-      "sdk_method": "IntegrationsService.SetGroupWebexTeamsSettings",
-      "preset": "gitlab",
-      "match": "none",
-      "send": "unmatched"
-    },
-    {
-      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
-      "sdk_version": "v2.64.0",
-      "endpoint": "GET /api/v4/groups/{}/integrations/webex-teams",
+      "endpoint": "DELETE /api/v4/groups/{}/integrations/webex-teams",
       "source": "integrations.go:879",
       "sdk_method": "IntegrationsService.DisableGroupWebexTeams",
       "preset": "gitlab",

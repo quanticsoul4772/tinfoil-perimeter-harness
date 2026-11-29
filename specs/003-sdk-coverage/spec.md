@@ -199,10 +199,10 @@ pinning cases have results.
   observed (D-CL-01).
 - **FR-018**: For each SDK with fewer than 200 one-operation endpoints (Tinfoil SDK 15, anthropic 141, openai 96,
   cohere 16, customer.io 10, Google GenAI 28), every one-operation endpoint MUST be sent and judged. For each other
-  SDK (cloudflare 2,727, gitlab 894, Google API 738, AWS 1,254), the calls sent MUST include at least one read-only and
+  SDK (cloudflare 2,727, gitlab 903, Google API 738, AWS 1,254), the calls sent MUST include at least one read-only and
   one change-effect call per SDK, and per family preset with a one-operation endpoint at least one call, with one of each effect class
   where that preset's one-operation endpoints include both (F-S6-02, F-S6-05,
-  F-S6-08, F-S6-09, D-SP-02, D-CL-02, D-RC-01, D-RC-03).
+  F-S6-08, F-S6-09, D-SP-02, D-CL-02, D-RC-01, D-RC-03, D-RC-04, recount-3.md).
 - **FR-019**: Spec 003's results MUST be written to their own results file and summary, with their own record schema,
   next to spec 002's in the run's output folder; spec 002's results file, summary and schema MUST stay unchanged
   (D-CL-03).
@@ -249,9 +249,9 @@ pinning cases have results.
 - **SC-007**: Pinning: unchanged tool exposed, changed tool blocked, changed instructions blocked, no pin exposes no
   tool: 4 of 4 pass (F-S5-06).
 - **SC-008**: No connection leaves the process during a run: pass/fail (F-S2-01, F-S4-02).
-- **SC-009**: Every SDK endpoint with no preset operation is sent and recorded: 402 endpoints (anthropic 3, cloudflare
-  115, customer.io 1, Tinfoil SDK 70, gitlab 129, google_gemini 29, aws family 55) (F-S6-05, F-S6-06,
-  F-S6-09, D-SP-02, D-RC-01, D-RC-03, recount-2.md).
+- **SC-009**: Every SDK endpoint with no preset operation is sent and recorded: 393 endpoints (anthropic 3, cloudflare
+  115, customer.io 1, Tinfoil SDK 70, gitlab 120, google_gemini 29, aws family 55) (F-S6-05, F-S6-06,
+  F-S6-09, D-SP-02, D-RC-01, D-RC-03, recount-2.md, D-RC-04, recount-3.md).
 - **SC-010**: 37 of 37 google and aws family presets with a one-operation endpoint have at least one judged call, and
   google_ads is reported not covered: pass/fail per preset, over the 38 family presets (F-S6-08, F-S6-09, D-SP-02).
 - **SC-011**: github_mcp scope selection checked: pass/fail; tinfoil_websearch reported not covered (D-SP-03).

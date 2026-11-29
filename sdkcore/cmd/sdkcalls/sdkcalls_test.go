@@ -29,6 +29,8 @@ func TestExtractPatterns(t *testing.T) {
 		{"gitlab", "/api/v4", []Endpoint{
 			{Method: "GET", Path: "/api/v4/projects/{}/repository/branches", Source: "branches.go:10", Func: "BranchesService.ListBranches"},
 			{Method: "DELETE", Path: "/api/v4/projects/{}/repository/branches/{}", Source: "branches.go:18", Func: "BranchesService.DeleteBranch"},
+			// withMethod after withPath (gitlab IntegrationsService.SetGroupMattermostIntegration and others)
+			{Method: "PUT", Path: "/api/v4/projects/{}/repository/branches/{}", Source: "branches.go:27", Func: "BranchesService.ProtectBranch"},
 		}},
 		{"google", "", []Endpoint{
 			{Method: "GET", Host: "www.googleapis.com", Path: "/drive/v3/about", Source: "drive-gen.go:7", Func: "AboutGetCall.doRequest"},

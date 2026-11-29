@@ -804,3 +804,29 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   implementation): question, how the family test knows each google preset's effect classes before sampling; options A
   record them in the call table (classes field written by sdkcalls), B re-extract from the module cache at test time,
   C take them from the sampled rows; scores A 88, B 35, C 20 (confidence 0.77), lead 53; result A, as implemented.
+
+## Recount 3 (GOAL 12)
+
+### D-RC-04
+- Phase: GOAL 12 (applies D-IM-18) | Tool: mcp__parallax__decide
+- Question: with sdkcalls' gitlab extractor fixed (withMethod after withPath), a fresh run (recount-3.md) gives gitlab
+  1,155 endpoints, 903 one-operation pairs (was 894) and 120 unmatched (was 129); every other table equals
+  recount-2.md. Which numbers do spec.md, plan.md, quickstart.md and tasks.md state?
+- Old and new numbers: FR-018 gitlab 894 -> 903; SC-009 402 (anthropic 3, cloudflare 115, customer.io 1, Tinfoil SDK
+  70, gitlab 129, google_gemini 29, aws family 55) -> 393 (gitlab 120); plan.md Scale/Scope 402 -> 393; quickstart.md
+  scenario 2 402 -> 393. Unchanged: SC-003 306, SC-002, SC-010 37 of 37, FR-015, the other FR-018 figures, tasks.md
+  T019 and T024 (tasks.md has no affected figure).
+- Options: A state the recount-3 figures as fixed numbers, citing D-RC-04 and recount-3.md, unchanged figures kept; B
+  keep the recount-2 figures; C make SC-009 and FR-018 relative to the generator's output
+- Scores: A 96, B 3, C 5 (confidence 0.96) | Lead: 91
+- Result: A.
+- Code change (test first): sdkcalls' gitlab extractor searches for withMethod over the whole do[...] call (the fix
+  recorded with D-IM-18, `.scratch/g11-gitlab-extractor-fix.diff`); the TestExtractPatterns fixture case
+  BranchesService.ProtectBranch failed before (GET reported, `.scratch/g12-testfirst.txt`) and passes after (PUT,
+  `.scratch/g12-after.txt`). Regenerated harness tables: only sdkharness/sdk/gitlab/calltable.json changed. The gitlab
+  args test no longer overrides the method of the 18 integration rows (argcheck SentMethod removed); 122 rows with
+  arguments (`.scratch/g12-gitlab-args.txt`).
+- Scripts note: the GOAL 11 edits to scripts/gen-args.py and the new scripts/gen-args-gitlab.py (commits 0f558d7,
+  fe272c7) were made before CLAUDE.md listed scripts/ among the folders whose code may change test first; scripts/ was
+  then outside that rule, and its files were new or generator code written for the D-IM-14 and D-IM-16 decisions,
+  checked by the SDK args tests rather than tests of their own.

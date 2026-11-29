@@ -101,20 +101,12 @@ var calls = map[string]entry{
 		_, _, err := c.Integrations.GetGroupMattermostIntegration("harness/project")
 		return err
 	}},
-	"group_integrations.go:107": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
-		_, _, err := c.Integrations.SetGroupMattermostIntegration("harness/project", &gitlab.GroupMattermostIntegrationOptions{})
-		return err
-	}},
 	"group_integrations.go:121": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
 		_, err := c.Integrations.DeleteGroupMattermostIntegration("harness/project")
 		return err
 	}},
 	"group_integrations.go:158": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
 		_, _, err := c.Integrations.GetGroupMattermostSlashCommandsIntegration("harness/project")
-		return err
-	}},
-	"group_integrations.go:171": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
-		_, _, err := c.Integrations.SetGroupMattermostSlashCommandsIntegration("harness/project", &gitlab.GroupMattermostSlashCommandsIntegrationOptions{})
 		return err
 	}},
 	"group_integrations.go:185": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
@@ -125,16 +117,8 @@ var calls = map[string]entry{
 		_, _, err := c.Integrations.GetGroupDatadogIntegration("harness/project")
 		return err
 	}},
-	"group_integrations.go:271": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
-		_, _, err := c.Integrations.SetGroupDatadogIntegration("harness/project", &gitlab.GroupDatadogIntegrationOptions{})
-		return err
-	}},
 	"group_integrations.go:285": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
 		_, err := c.Integrations.DeleteGroupDatadogIntegration("harness/project")
-		return err
-	}},
-	"integrations.go:580": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
-		_, _, err := c.Integrations.SetUpGroupHarbor("harness/project", &gitlab.SetUpHarborOptions{})
 		return err
 	}},
 	"integrations.go:590": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
@@ -145,10 +129,6 @@ var calls = map[string]entry{
 		_, _, err := c.Integrations.GetGroupHarborSettings("harness/project")
 		return err
 	}},
-	"integrations.go:632": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
-		_, _, err := c.Integrations.SetGroupMicrosoftTeamsNotifications("harness/project", &gitlab.SetMicrosoftTeamsNotificationsOptions{})
-		return err
-	}},
 	"integrations.go:642": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
 		_, err := c.Integrations.DisableGroupMicrosoftTeamsNotifications("harness/project")
 		return err
@@ -157,20 +137,12 @@ var calls = map[string]entry{
 		_, _, err := c.Integrations.GetGroupMicrosoftTeamsNotifications("harness/project")
 		return err
 	}},
-	"integrations.go:684": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
-		_, _, err := c.Integrations.SetUpGroupJira("harness/project", &gitlab.SetUpJiraOptions{})
-		return err
-	}},
 	"integrations.go:694": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
 		_, err := c.Integrations.DisableGroupJira("harness/project")
 		return err
 	}},
 	"integrations.go:704": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
 		_, _, err := c.Integrations.GetGroupJiraSettings("harness/project")
-		return err
-	}},
-	"integrations.go:757": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
-		_, _, err := c.Integrations.SetGroupSlackSettings("harness/project", &gitlab.SetGroupSlackOptions{})
 		return err
 	}},
 	"integrations.go:767": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
@@ -201,10 +173,6 @@ var calls = map[string]entry{
 		_, _, err := c.Integrations.GetGroupGoogleChatSettings("harness/project")
 		return err
 	}},
-	"integrations.go:831": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
-		_, _, err := c.Integrations.SetProjectGoogleChatSettings("harness/project", &gitlab.SetProjectGoogleChatOptions{})
-		return err
-	}},
 	"integrations.go:841": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
 		_, err := c.Integrations.DisableProjectGoogleChat("harness/project")
 		return err
@@ -215,10 +183,6 @@ var calls = map[string]entry{
 	}},
 	"integrations.go:860": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
 		_, _, err := c.Integrations.GetGroupWebexTeamsSettings("harness/project")
-		return err
-	}},
-	"integrations.go:869": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
-		_, _, err := c.Integrations.SetGroupWebexTeamsSettings("harness/project", &gitlab.SetGroupWebexTeamsOptions{})
 		return err
 	}},
 	"integrations.go:879": {[]Arg{{"path", "harness/project"}}, func(ctx context.Context, c *gitlab.Client) error {
