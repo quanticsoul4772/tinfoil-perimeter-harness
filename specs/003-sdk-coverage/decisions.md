@@ -541,3 +541,21 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   B keep the research figures; C make the criteria relative to the generator's output
 - Scores: A 96, B 4, C 8 (confidence 0.94) | Lead: 88
 - Result: A.
+
+### D-RC-02
+- Phase: after GOAL 7 (side-agent note) | Tool: mcp__parallax__decide
+- Question: the Google API call table keeps every google.golang.org/api package on a preset host (D-IM-08); 1,667 of
+  its 2,590 endpoints match no preset operation, which sets SC-009 at 2,069 (research 346). Is the table limited
+  further, and when?
+- Evidence: `.scratch/g7-google-unmatched.txt` (`.scratch/g7_google_unmatched.py`): 1,667 unmatched rows from 55
+  packages; dfareporting v3.2, v2.7, v3.0, v3.1 205 + 203 + 203 + 203; analyticsadmin/v1alpha 166; drive/v2 73;
+  adsense v1.4 and v1.3 39 and 34; adexchangebuyer/v1.4 38; storage/v1beta2 33; fusiontables v2 and v1 31 and 30. The
+  research counted only packages with at least one match.
+- Options: A keep the D-IM-08 host rule, SC-009 stays 2,069; B limit the table now in sdkcore to packages with at least
+  one one-operation endpoint, spec counts and recount.md unchanged until a recount goal; C record the limit to packages
+  with at least one one-operation endpoint as the decided direction and apply it (code test-first, recount, spec
+  counts) under the next goal that calls for a recount, before T024 is implemented; D as C, also keeping packages that
+  share an API name with such a package (drive/v2, storage/v1beta*, firestore/v1beta*)
+- Scores: A 22, B 42, C 80, D 56 (confidence 0.62) | Lead: 24
+- Result: C. Until a recount goal applies it, the committed figures stand (SC-009 2,069; recount.md); T024 is not
+  started before then.
