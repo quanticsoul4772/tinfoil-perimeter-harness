@@ -139,3 +139,31 @@ All seven phases pass.
 - Latest run failures: 3 gitlab operations with backslash paths (connector/web/http.go:297 refuses them).
 - Drive C: is full (0 bytes free); it was not filled by this run (Go build cache 1.6 GB). The Perimeter checkout
   in `%TEMP%` can be removed by temp cleanup.
+
+## Implementation run (host Go): complete (2026-11-28)
+
+- After the "resumed and ended" section above, the goal hook reported I5 unmet, so the run continued: Phase 8
+  tasks T045-T050 were implemented test first (commit e420792), converge round 6 found 3 matcher findings (2 fixed,
+  1 recorded unchanged with evidence; commit 5f8b7ae), and round 7 assessed both halves as supported with no
+  findings. The I5 exit is met.
+
+### Final report (supersedes the earlier tables)
+
+| Increment | Exit criterion | Evidence | Result | Commit |
+|---|---|---|---|---|
+| I0 Cleanup | one commit, git status clean | .gitignore, SUPERSEDED.md, feature.json | pass | 9698f61 |
+| I1 T001-T012 | build check passes with host Go 1.27.3; go test passes | `go test ./harness/...` ok (`out/t7-test.log`) | pass | 057b761 |
+| I2 T025-T032, T034 | results.jsonl and summary.md written; every record validates; counts per finding ID | `out/t7-run`: 65,839 records, pass 65,663, fail 3, not_run 173, 0 schema-invalid | pass | 9c4b37c |
+| I3 end-to-end | each case pass/fail, or not_run with a reason | isolation cannot be enforced (D-I-03); 39 cases not_run with that reason | pass (fallback) | dce103b |
+| I4 T038-T042 | inventory.md written; commit mismatch check verified | `out/t5-inventory`: 182 presets, 178 compared, 4 not_run; FR-015 106 = 106; PR #100 clone `Commit mismatch: yes` | pass | 08c1710 |
+| I5 T043, T044, converge | converge adds no task for increments marked done | rounds 1-6 fixed; Phase 8 T045-T050 done; round 7 both halves supported, no findings | pass | this commit |
+
+- Decisions in the implementation run: 10 (D-I-00 to D-I-09).
+- Tasks not done: T013, T014, T016, T018-T023, T033, T035-T037 (end-to-end, D-I-03); T015 (replaced, D-I-01).
+  No task was marked blocked after 3 attempts.
+- Latest run failures: 3 gitlab operations whose preset paths contain a literal backslash; connector/web/http.go:297
+  refuses any request path containing `\`.
+- not_run: 126 D-I-02, 39 D-I-03, 4 P-01, 2 P-03, 2 sensitive-query presets with no HTTP operation accepting a
+  sensitive name (datadog, slack_socket_mode).
+- Environment: drive C: is full (0 bytes free), not filled by this run; the Perimeter checkout in `%TEMP%` can be
+  removed by temp cleanup.
