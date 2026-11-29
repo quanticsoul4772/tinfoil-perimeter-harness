@@ -702,3 +702,23 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   Generator rules added while the test failed: a required struct whose fields are all optional gets its first field
   filled (an empty struct is left out by omitzero; anthropic federation-rule match); a constant type takes its Default
   value; a named map type gets one entry.
+
+### D-IM-15
+- Phase: GOAL 10 T032 | Tool: mcp__parallax__decide
+- Question: 29 unmatched Google GenAI rows (e.g. POST /v1beta/batchPredictionJobs, Batches.create batches.go:1017) are on
+  the SDK's Vertex AI branch; every unmatched row must have arguments (SC-009). How does the builder reach them?
+- Options: A a second client: Backend VertexAI, API key, no project or location, HTTPOptions BaseURL
+  https://generativelanguage.googleapis.com/ and APIVersion v1beta, so each request is the row's method and path on
+  the google_gemini host; B a Vertex client on its default aiplatform.googleapis.com with a test project and location
+  (paths and host differ from the rows; a run dial there is unserved); C record the 29 rows not run
+- Scores: A 90, B 5, C 10 (confidence 0.90) | Lead: 80
+- Result: A.
+- T028/T030/T032 (test first, hand-written builders): `sdkharness/sdk/{cohere,customerio,genai}/args_test.go` failed
+  before args.go existed (undefined: Table, Build, NewClient/NewClients, Required; `.scratch/g10-cohere-testfirst.txt`,
+  `.scratch/g10-customerio-testfirst.txt`, `.scratch/g10-genai-testfirst.txt`) and pass after
+  (`.scratch/g10-*-after.txt`, `.scratch/g10-genai-run2.txt`): cohere 16, customer.io 11, genai 57 rows with
+  arguments, 0 not run. Source of "required": cohere, the resource-id arguments and request fields without omitempty
+  (Fern); customer.io, the positional arguments its ParamError validation refuses when empty and SendEmailRequest
+  identifiers; genai, the positional arguments, with the SDK's name checks (Vertex models keep a models/ prefix,
+  batch names batches/<id> or a numeric id), found while the genai test failed (`.scratch/g10-genai-run1.txt`).
+- argcheck: a call-table path parameter matches across segments (Google resource names such as cachedContents/x).

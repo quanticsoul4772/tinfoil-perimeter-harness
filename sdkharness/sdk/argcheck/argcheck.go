@@ -78,6 +78,47 @@ func TagRequired(p any) []Field {
 	return out
 }
 
+// FernRequired is the rule for Fern-generated SDKs (cohere): a request field is required when its json tag has no
+// omitempty option; its name is the json key, or the url key for a json:"-" field (a query parameter).
+func FernRequired(p any) []Field {
+	v := reflect.ValueOf(p)
+	if v.Kind() == reflect.Pointer {
+		v = v.Elem()
+	}
+	var out []Field
+	for i := 0; i < v.NumField(); i++ {
+		f := v.Type().Field(i)
+		tag, ok := f.Tag.Lookup("json")
+		if !ok || !f.IsExported() || strings.Contains(tag, "omitempty") {
+			continue
+		}
+		name, _, _ := strings.Cut(tag, ",")
+		field := Field{Name: name, Filled: !v.Field(i).IsZero()}
+		if name == "-" {
+			u, _, _ := strings.Cut(f.Tag.Get("url"), ",")
+			if u == "" || u == "-" || strings.Contains(f.Tag.Get("url"), "omitempty") {
+				continue
+			}
+			field.Name, field.Query = u, true
+		}
+		out = append(out, field)
+	}
+	return out
+}
+
+// ArgField is a required positional argument of an SDK method: where the request carries it ("path", "query" or a
+// JSON body key) and whether the call fills it.
+func ArgField(in string, value any) Field {
+	f := Field{Name: in, Filled: value != nil && !reflect.ValueOf(value).IsZero()}
+	switch in {
+	case "path":
+		f.Path = true
+	case "query":
+		f.Query = true
+	}
+	return f
+}
+
 // BodyKeys returns the top-level keys of a JSON body (null values left out) or the field names of a multipart body.
 func BodyKeys(req *http.Request, body []byte) map[string]bool {
 	keys := map[string]bool{}
@@ -119,15 +160,16 @@ type SDK struct {
 	Required func(r calltable.Row) []Field
 }
 
-var param = regexp.MustCompile(`\{[^}]*\}|:[a-z_]+`)
+var param = regexp.MustCompile(`\{[^}]*\}`)
 
-// pathPattern turns a call-table path such as /v1/messages/{message_id} into a pattern for request paths.
+// pathPattern turns a call-table path such as /v1/messages/{message_id} into a pattern for request paths; a parameter
+// may span segments, as Google resource names do (cachedContents/harness).
 func pathPattern(p string) *regexp.Regexp {
 	parts := param.Split(p, -1)
 	for i := range parts {
 		parts[i] = regexp.QuoteMeta(parts[i])
 	}
-	return regexp.MustCompile("^" + strings.Join(parts, "[^/]+") + "$")
+	return regexp.MustCompile("^" + strings.Join(parts, ".+") + "$")
 }
 
 // Check runs every check on the SDK's builder and logs the counts of rows with arguments and with a not-run reason.

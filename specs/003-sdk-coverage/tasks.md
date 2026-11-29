@@ -118,22 +118,22 @@ SC-013, SC-015, SC-016 read from the summaries.
 
 ### Vendor SDKs
 
-- [ ] T024 [US1] Generate the call tables `sdkharness/sdk/<name>/calltable.json` for anthropic, openai, cloudflare,
+- [x] T024 [US1] Generate the call tables `sdkharness/sdk/<name>/calltable.json` for anthropic, openai, cloudflare,
   cohere, gitlab, customerio, googleapi (the 20 google family presets with a package), genai (google_gemini) and aws
   (the 16 aws family presets) with sdkcalls (F-S6-02, F-S6-05, F-S6-08, F-S6-09, D-SP-02)
-- [ ] T025 [P] [US1] anthropic: write `sdkharness/sdk/anthropic/args_test.go` (every row gets arguments or a not-run
+- [x] T025 [P] [US1] anthropic: write `sdkharness/sdk/anthropic/args_test.go` (every row gets arguments or a not-run
   reason; base URL and HTTP client options per F-S1-02), then `sdkharness/sdk/anthropic/args.go`
-- [ ] T026 [P] [US1] openai: write `sdkharness/sdk/openai/args_test.go`, then `sdkharness/sdk/openai/args.go`
+- [x] T026 [P] [US1] openai: write `sdkharness/sdk/openai/args_test.go`, then `sdkharness/sdk/openai/args.go`
 - [ ] T027 [P] [US1] cloudflare: write `sdkharness/sdk/cloudflare/args_test.go`, then `sdkharness/sdk/cloudflare/args.go`
   (sampled SDK, FR-018)
-- [ ] T028 [P] [US1] cohere: write `sdkharness/sdk/cohere/args_test.go`, then `sdkharness/sdk/cohere/args.go`
+- [x] T028 [P] [US1] cohere: write `sdkharness/sdk/cohere/args_test.go`, then `sdkharness/sdk/cohere/args.go`
 - [ ] T029 [P] [US1] gitlab: write `sdkharness/sdk/gitlab/args_test.go`, then `sdkharness/sdk/gitlab/args.go` (sampled
   SDK, FR-018)
-- [ ] T030 [P] [US1] customer.io: write `sdkharness/sdk/customerio/args_test.go`, then
+- [x] T030 [P] [US1] customer.io: write `sdkharness/sdk/customerio/args_test.go`, then
   `sdkharness/sdk/customerio/args.go`
 - [ ] T031 [P] [US1] Google API: write `sdkharness/sdk/googleapi/args_test.go`, then `sdkharness/sdk/googleapi/args.go`
   (`option.WithHTTPClient`, `option.WithEndpoint`; sampled per preset, FR-018)
-- [ ] T032 [P] [US1] Google GenAI: write `sdkharness/sdk/genai/args_test.go`, then `sdkharness/sdk/genai/args.go`
+- [x] T032 [P] [US1] Google GenAI: write `sdkharness/sdk/genai/args_test.go`, then `sdkharness/sdk/genai/args.go`
   (`ClientConfig.HTTPClient`, `HTTPOptions.BaseURL`; D-SP-02)
 - [ ] T033 [P] [US1] AWS: write `sdkharness/sdk/aws/args_test.go`, then `sdkharness/sdk/aws/args.go`
   (`aws.Config.HTTPClient`, `BaseEndpoint`; path-style and virtual-hosted s3 requests; sampled per preset, FR-018)
