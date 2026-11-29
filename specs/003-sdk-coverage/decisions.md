@@ -286,3 +286,18 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
 - Scores: A 92, B 12, C 45 (confidence 0.735) | Lead: 47
 - Result: A; supersedes D-ST-01. status.md now holds one table written after analyze run 5, with a column naming the
   spec-kit command and script output that produced each phase's artifacts (goal item 6).
+
+### Evidence for goal item 6 (spec-kit commands produced the artifacts)
+- `.specify/integrations/claude.manifest.json` (spec-kit 1.4.0, integration `claude`, installed 2026-11-28) lists the
+  spec-kit commands as installed files `.claude/skills/speckit-{specify,clarify,plan,checklist,tasks,analyze,
+  constitution,implement,converge}/SKILL.md`: in this project the spec-kit commands are these skills.
+- `specify artifact info speckit.plan --json`: `kind: command`, `id: command:speckit.plan`, no preset or extension
+  layer.
+- Each command was run through its skill in this session (speckit-specify, speckit-clarify, speckit-constitution,
+  speckit-plan, speckit-checklist, speckit-tasks, speckit-analyze x5), and each run's scripts ran
+  (resolve-template.ps1, check-prerequisites.ps1, setup-plan.ps1 "Copied plan template to ...plan.md",
+  setup-tasks.ps1). The commands' instructions direct the agent running them to write the artifacts (specify step 7,
+  plan Phase 0 and 1, checklist step 6, tasks step 4, constitution step 6); the files in specs/003-sdk-coverage were
+  written during those runs.
+- `specify workflow run speckit` was not used: it dispatches the same commands to the same integration and also runs
+  `speckit.implement`, which is outside Goal 5.

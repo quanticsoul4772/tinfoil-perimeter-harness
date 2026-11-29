@@ -5,7 +5,9 @@
 Branch `003-sdk-coverage` from a91c451 (D-SP-01). Source: `D:\Projects\tinfoil\sdk-coverage-spec-input.md`. Every
 choice was made through parallax and is recorded in decisions.md; no decide lead was under 10 points. This file holds
 one phase table, written after the last analyze run (decisions.md D-ST-02; earlier versions in git history, b38a03c
-and d644dfb).
+and d644dfb). In this project the spec-kit commands are the skills `.claude/skills/speckit-*/SKILL.md` installed by
+spec-kit 1.4.0's claude integration (`.specify/integrations/claude.manifest.json`); the "Produced by" column names the
+command run for each phase (decisions.md, Evidence for goal item 6).
 
 | Phase | Exit criterion | Produced by (spec-kit command and its script output) | Evidence | Result |
 |---|---|---|---|---|
