@@ -207,3 +207,10 @@ gitlab (1155, 894, 129) -> (1155, 903, 120), equal to D-IM-18's measured 903 and
 deletions). decisions.md at HEAD, lines 829-832: "Scripts note: the GOAL 11 edits to scripts/gen-args.py and the new
 scripts/gen-args-gitlab.py (commits 0f558d7, fe272c7) were made before CLAUDE.md listed scripts/ among the folders whose
 code may change test first". Result: pass.
+
+GOAL 12 items 5 and 8, further evidence: decisions.md appends the line "D-RC-04 record (GOAL 12 item 5): the GOAL 11
+edits to scripts/gen-args.py (commits 0f558d7 and fe272c7) were made before CLAUDE.md covered scripts/". Constitution
+check of the analyze run (item 8), with the constitution read in full (4,222 bytes, principles I-V, Constraints,
+Development Workflow, Governance): `mcp__parallax__grounded_verify` of spec.md against the constitution: supported,
+confidence 1, 0 findings; of plan.md and tasks.md against the constitution: supported, confidence 1, 0 findings. 0
+CRITICAL, 0 HIGH stands. Result: pass.

@@ -830,3 +830,5 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   fe272c7) were made before CLAUDE.md listed scripts/ among the folders whose code may change test first; scripts/ was
   then outside that rule, and its files were new or generator code written for the D-IM-14 and D-IM-16 decisions,
   checked by the SDK args tests rather than tests of their own.
+- D-RC-04 record (GOAL 12 item 5): the GOAL 11 edits to scripts/gen-args.py (commits 0f558d7 and fe272c7) were made
+  before CLAUDE.md covered scripts/.
