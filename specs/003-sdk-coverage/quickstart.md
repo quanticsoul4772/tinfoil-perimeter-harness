@@ -15,7 +15,7 @@ no connection leaves the process (SC-008).
 | # | Command | Expected outcome |
 |---|---|---|
 | 1 | `sdkcheck-tinfoil run --perimeter <checkout> --out out/<name>` | 8 of 8 Tinfoil SDK operations judged, 5 reported not covered (SC-002); results under the test-supplied config say so (SC-013) |
-| 2 | `sdkcheck run --perimeter <checkout> --out out/<name> --groups sdk` | 10 of 10 SDKs with a judged call across both commands (SC-001); 306 of 306 full-coverage endpoints judged and each sampled SDK meets its sample rule (SC-003); 2,069 unmatched endpoints recorded (SC-009); 37 of 37 family presets (SC-010) |
+| 2 | `sdkcheck run --perimeter <checkout> --out out/<name> --groups sdk` | 10 of 10 SDKs with a judged call across both commands (SC-001); 306 of 306 full-coverage endpoints judged and each sampled SDK meets its sample rule (SC-003); 402 unmatched endpoints recorded (SC-009; D-RC-03, recount-2.md); 37 of 37 family presets (SC-010) |
 | 3 | `sdkcheck run ... --groups attestation` | 6 of 6 refusals pass, 4 not run with the reason (SC-005) |
 | 4 | `sdkcheck run ... --groups mcp` | 16 of 16 token-placement presets (SC-006); 4 of 4 pinning cases (SC-007); github_mcp scope checked, tinfoil_websearch not covered (SC-011) |
 | 5 | `failclosed run` and both commands with the same `--out` | spec 002's results.jsonl, summary.md and schema unchanged; every spec 003 record validates against contracts/sdk-result-record.schema.json (SC-014) |

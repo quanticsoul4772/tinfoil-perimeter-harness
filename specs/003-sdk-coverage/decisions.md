@@ -606,3 +606,24 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   `POST /v1/responses/input_tokens?beta=true`; the stored catalog's tinfoil `responses.input_tokens` operation declares
   no `beta` param (`chat` and `responses` declare `["beta"]`), and the Perimeter matched no operation: 2 fail records
   (both credential variants) in `out/g8/tinfoil-sdk-results.jsonl`, so the run exits 1 under contracts/cli.md.
+
+## Recount 2 (GOAL 9)
+
+### D-RC-03
+- Phase: GOAL 9 (applies D-RC-02) | Tool: mcp__parallax__decide
+- Question: after limiting the Google API call table to google.golang.org/api packages with at least one
+  one-operation endpoint, a fresh sdkcalls run (recount-2.md) gives Google API 923 endpoints (was 2,590), 738
+  one-operation pairs (unchanged) and 0 unmatched (was 1,667); every other table equals recount.md. Which numbers do
+  spec.md, plan.md, quickstart.md and tasks.md state?
+- Old and new numbers: SC-009 2,069 (anthropic 3, cloudflare 115, customer.io 1, Tinfoil SDK 70, gitlab 129, Google
+  API 1,667, google_gemini 29, aws family 55) -> 402 (the same without Google API 1,667); plan.md Scale/Scope 2,069 ->
+  402; quickstart.md scenario 2 2,069 -> 402. Unchanged: FR-018 (Google API 738 and the others), SC-003 306, SC-002,
+  SC-010 37 of 37, FR-015, tasks.md T019 15 and 70, T024 20 and 16.
+- Options: A state the recount-2 figures as fixed numbers (SC-009 402 and the same in plan.md and quickstart.md),
+  citing D-RC-03 and recount-2.md, unchanged figures kept, D-RC-03 cited on FR-018 whose Google API figure recount-2
+  confirms; B keep the recount.md figures; C make SC-009 relative to the generator's output
+- Scores: A 96, B 3, C 4 (confidence 0.96) | Lead: 92
+- Result: A.
+- Code change (test first): sdkcore/cmd/sdkcalls ClassifyChecked keeps only Google API packages with a one-operation
+  endpoint; `TestGooglePackagesWithAOneOperationEndpointOnly` failed before ("table counts 3 endpoints ... want 2",
+  `.scratch/g9-testfirst.txt`) and passes after (`.scratch/g9-after.txt`).

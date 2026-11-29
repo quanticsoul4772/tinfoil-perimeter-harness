@@ -189,3 +189,40 @@ func TestTemplatedOriginPresetHosts(t *testing.T) {
 		}
 	}
 }
+
+// The Google API table keeps only packages with at least one one-operation endpoint (decisions.md D-RC-02, D-RC-03):
+// drive/v2 is on www.googleapis.com, a google_drive host, but none of its endpoints matches a google_drive
+// operation, so it is excluded; drive/v3 has one-operation endpoints and is kept whole.
+func TestGooglePackagesWithAOneOperationEndpointOnly(t *testing.T) {
+	cat, err := expect.Load("../../../harness/oracle/catalog-f3cbf08.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	eps, err := Extract("google", "testdata/google-matched", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(eps) != 3 {
+		t.Fatalf("extracted %d endpoints, want 3 (2 in drive/v3, 1 in drive/v2)", len(eps))
+	}
+	for _, e := range eps {
+		if e.Host != "www.googleapis.com" {
+			t.Fatalf("endpoint %+v is not on www.googleapis.com", e)
+		}
+	}
+	sdk := SDK{Name: "googleapi", Module: "google.golang.org/api", Version: "v0.317.0", Kind: "google",
+		Presets: []string{"google_drive"}}
+	tab, err := ClassifyChecked(sdk, eps, cat)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if tab.Endpoints != 2 || tab.OneOperation == 0 {
+		t.Errorf("table counts %d endpoints and %d one-operation pairs, want 2 endpoints (drive/v2 excluded) and at least 1",
+			tab.Endpoints, tab.OneOperation)
+	}
+	for _, r := range tab.Rows {
+		if strings.HasPrefix(r.Source, "drive/v2/") {
+			t.Errorf("row from drive/v2, a package with no one-operation endpoint: %+v", r)
+		}
+	}
+}

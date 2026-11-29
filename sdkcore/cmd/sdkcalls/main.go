@@ -347,7 +347,8 @@ func presetHosts(cat *expect.Catalog, preset string) (map[string]bool, error) {
 }
 
 // ClassifyChecked classifies an SDK's endpoints; for the Google API it first keeps only the endpoints of packages on
-// the host of one of the SDK's presets (decisions.md D-IM-08).
+// the host of one of the SDK's presets (decisions.md D-IM-08) and that have at least one one-operation endpoint
+// (decisions.md D-RC-02, D-RC-03).
 func ClassifyChecked(sdk SDK, eps []Endpoint, cat *expect.Catalog) (calltable.Table, error) {
 	if sdk.Kind != "google" {
 		return Classify(sdk, eps, cat), nil
@@ -362,13 +363,38 @@ func ClassifyChecked(sdk SDK, eps []Endpoint, cat *expect.Catalog) (calltable.Ta
 			allowed[h] = true
 		}
 	}
-	var kept []Endpoint
+	var onHost []Endpoint
 	for _, e := range eps {
 		if allowed[e.Host] {
+			onHost = append(onHost, e)
+		}
+	}
+	// Only packages with at least one one-operation endpoint (decisions.md D-RC-02, D-RC-03).
+	withOne := map[string]bool{}
+	for _, e := range onHost {
+		for _, p := range sdk.Presets {
+			if cat.ByPath(p, e.Method, e.Host, e.Path).Match == expect.One {
+				withOne[sourcePackage(e.Source)] = true
+				break
+			}
+		}
+	}
+	var kept []Endpoint
+	for _, e := range onHost {
+		if withOne[sourcePackage(e.Source)] {
 			kept = append(kept, e)
 		}
 	}
 	return Classify(sdk, kept, cat), nil
+}
+
+// sourcePackage is the package directory of an endpoint's source file:line.
+func sourcePackage(source string) string {
+	file := source
+	if i := strings.LastIndex(source, ":"); i >= 0 {
+		file = source[:i]
+	}
+	return path.Dir(filepath.ToSlash(file))
 }
 
 func googlePresets() []string {

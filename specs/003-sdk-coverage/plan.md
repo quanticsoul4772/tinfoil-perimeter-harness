@@ -43,8 +43,8 @@ network isolation, since no connection leaves the process (SC-008)
 **Constraints**: spec 002's files, build list, records file, summary and schema unchanged (FR-019, D-PL-01); the
 Perimeter checkout read-only; no request to a real service or enclave (constitution IV); SDK versions pinned (FR-020)
 
-**Scale/Scope**: 10 SDKs; 306 one-operation endpoints sent in full plus the samples of 4 SDKs (FR-018); 2,069 endpoints
-with no preset operation (SC-009); 10 attestation refusals (6 judged, 4 not run); MCP: gating, 16 token-placement
+**Scale/Scope**: 10 SDKs; 306 one-operation endpoints sent in full plus the samples of 4 SDKs (FR-018); 402 endpoints
+with no preset operation (SC-009; D-RC-03, recount-2.md); 10 attestation refusals (6 judged, 4 not run); MCP: gating, 16 token-placement
 presets, github_mcp scope, 4 pinning cases
 
 ## Constitution Check
