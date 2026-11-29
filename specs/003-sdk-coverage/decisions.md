@@ -501,3 +501,43 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   D-IM-03; B a hand-written alias table; C report them as none
 - Scores: A 92, B 25, C 8 (confidence 0.835) | Lead: 67
 - Result: A.
+
+## Recount (GOAL 7)
+
+### D-IM-07
+- Phase: GOAL 7 item 1 (sdkcalls) | Tool: mcp__parallax__decide
+- Question: s3@v1.116.2 is classified against aws_s3 and s3, so the aws-s3 call table counted 212 one-operation pairs
+  for 112 endpoints (108 aws_s3 + 104 s3), passed the 200 threshold and was sampled to 8 rows (2 sample rows per preset
+  and the 4 endpoints matching neither); the table must have one row per endpoint. How does the generator handle a
+  module matched against several presets?
+- Options: A one call table per module and preset (aws-s3 for aws_s3, s3 for s3), each one row per endpoint, the 200
+  threshold counted per table, so both are sent in full, which FR-018's "at least" allows; B one aws-s3 table matched
+  against aws_s3 only; C one table with a row per endpoint and preset and AWS exempt from sampling
+- Scores: A 88, B 15, C 30 (confidence 0.79) | Lead: 58
+- Result: A.
+
+### D-IM-08
+- Phase: GOAL 7 item 2 (sdkcalls) | Tool: mcp__parallax__decide
+- Question: where each preset's host comes from when the Google API table is limited to packages on a preset's host.
+- Options: A the hosts of the preset's operation origins in the stored catalog, plus, for operations whose origin is
+  {origin}, the hosts of the preset's shipped connection-config slot origins (google_big_query:
+  bigquery.googleapis.com, google_firebase_cloud_firestore: firestore.googleapis.com); B operation origins only; C a
+  hand-written host list
+- Scores: A 93, B 35, C 12 (confidence 0.79) | Lead: 58
+- Result: A.
+
+### D-RC-01
+- Phase: GOAL 7 recount | Tool: mcp__parallax__decide
+- Question: which numbers spec.md, plan.md, quickstart.md and tasks.md state, after a fresh call-table generator run
+  (recount.md) counted figures different from the research.
+- Old and new numbers: SC-003 286 (Tinfoil SDK 8, anthropic 135, openai 90, cohere 16, customer.io 10, Google GenAI
+  27) -> 306 (15, 141, 96, 16, 10, 28); SC-009 346 (anthropic 3, cloudflare 114, customer.io 1, Tinfoil SDK 66, gitlab
+  96, google_gemini 11, aws family 55) -> 2,069 (anthropic 3, cloudflare 115, customer.io 1, Tinfoil SDK 70, gitlab
+  129, Google API 1,667, google_gemini 29, aws family 55); FR-018 full 8, 135, 90, 16, 10, 27 -> 15, 141, 96, 16, 10,
+  28 and other cloudflare 2,699 -> 2,727, gitlab 868 -> 894, Google API 730 -> 738, AWS 1,122 -> 1,254; tasks.md T019
+  and plan.md 8 + 66 -> 15 + 70. Unchanged: SC-002 8 of 8 and 5 of 5, SC-010 37 of 37 over 38, FR-015 21 of 22 and
+  16 of 16, T024 20 and 16.
+- Options: A state the recount figures as fixed numbers, citing recount.md and this decision, unchanged figures kept;
+  B keep the research figures; C make the criteria relative to the generator's output
+- Scores: A 96, B 4, C 8 (confidence 0.94) | Lead: 88
+- Result: A.

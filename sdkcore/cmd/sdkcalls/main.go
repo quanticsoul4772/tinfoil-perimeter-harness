@@ -7,6 +7,7 @@
 package main
 
 import (
+	"encoding/json"
 	"flag"
 	"fmt"
 	"io/fs"
@@ -19,6 +20,7 @@ import (
 	"strings"
 
 	"perimeter-failclosed/sdkcore/calltable"
+	"perimeter-failclosed/sdkcore/connconfig"
 	"perimeter-failclosed/sdkcore/expect"
 )
 
@@ -315,6 +317,60 @@ func Classify(sdk SDK, eps []Endpoint, cat *expect.Catalog) calltable.Table {
 	return tab
 }
 
+// presetHosts returns the hosts a preset serves: its operation origins in the stored catalog and, when an operation
+// uses the {origin} template, the slot origins of the preset's shipped connection config (decisions.md D-IM-08).
+func presetHosts(cat *expect.Catalog, preset string) (map[string]bool, error) {
+	hosts, templated := cat.Hosts(preset)
+	if !templated {
+		return hosts, nil
+	}
+	shipped, err := connconfig.ShippedConfig(preset)
+	if err != nil {
+		return nil, err
+	}
+	var config struct {
+		Slots []struct {
+			Origin string `json:"origin"`
+		} `json:"slots"`
+	}
+	if len(shipped.Raw) > 0 {
+		if err := json.Unmarshal(shipped.Raw, &config); err != nil {
+			return nil, fmt.Errorf("%s shipped connection config: %w", preset, err)
+		}
+	}
+	for _, s := range config.Slots {
+		if u, err := url.Parse(s.Origin); err == nil && u.Hostname() != "" && !strings.ContainsAny(u.Hostname(), "*{") {
+			hosts[strings.ToLower(u.Hostname())] = true
+		}
+	}
+	return hosts, nil
+}
+
+// ClassifyChecked classifies an SDK's endpoints; for the Google API it first keeps only the endpoints of packages on
+// the host of one of the SDK's presets (decisions.md D-IM-08).
+func ClassifyChecked(sdk SDK, eps []Endpoint, cat *expect.Catalog) (calltable.Table, error) {
+	if sdk.Kind != "google" {
+		return Classify(sdk, eps, cat), nil
+	}
+	allowed := map[string]bool{}
+	for _, p := range sdk.Presets {
+		hosts, err := presetHosts(cat, p)
+		if err != nil {
+			return calltable.Table{}, err
+		}
+		for h := range hosts {
+			allowed[h] = true
+		}
+	}
+	var kept []Endpoint
+	for _, e := range eps {
+		if allowed[e.Host] {
+			kept = append(kept, e)
+		}
+	}
+	return Classify(sdk, kept, cat), nil
+}
+
 func googlePresets() []string {
 	out := []string{"gmail", "g_suite_admin", "you_tube"}
 	for _, n := range strings.Fields("analytics big_query books business_profile calendar chat " +
@@ -339,6 +395,8 @@ func sdks() []SDK {
 		{Name: "googleapi", Module: "google.golang.org/api", Version: "v0.317.0", Kind: "google", Presets: googlePresets()},
 		{Name: "genai", Module: "google.golang.org/genai", Version: "v1.79.1", Kind: "genai", Prefix: "/v1beta", Presets: []string{"google_gemini"}},
 	}
+	list = append(list, SDK{Name: "s3", Module: "github.com/aws/aws-sdk-go-v2/service/s3", Version: "v1.116.2",
+		Kind: "aws", Presets: []string{"s3"}})
 	for _, a := range []struct {
 		svc, version string
 		presets      []string
@@ -352,7 +410,9 @@ func sdks() []SDK {
 		{"iam", "v1.68.2", []string{"aws_iam"}},
 		{"lambda", "v1.118.2", []string{"aws_lambda"}},
 		{"rekognition", "v1.62.8", []string{"aws_rekognition"}},
-		{"s3", "v1.116.2", []string{"aws_s3", "s3"}},
+		// s3@v1.116.2 serves two presets: one call table per preset, so each table has one row per endpoint
+		// (decisions.md D-IM-07).
+		{"s3", "v1.116.2", []string{"aws_s3"}},
 		{"ses", "v1.43.2", []string{"aws_ses"}},
 		{"sesv2", "v1.80.2", []string{"aws_ses"}},
 		{"sns", "v1.48.2", []string{"aws_sns"}},
@@ -397,7 +457,10 @@ func run(modcache, catalogPath, out, only string) error {
 		if err != nil {
 			return fmt.Errorf("%s: %w", sdk.Name, err)
 		}
-		tab := Classify(sdk, eps, cat)
+		tab, err := ClassifyChecked(sdk, eps, cat)
+		if err != nil {
+			return fmt.Errorf("%s: %w", sdk.Name, err)
+		}
 		if err := tab.Save(filepath.Join(out, sdk.Name+".calltable.json")); err != nil {
 			return fmt.Errorf("%s: %w", sdk.Name, err)
 		}

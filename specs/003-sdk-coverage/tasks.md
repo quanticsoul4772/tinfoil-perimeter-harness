@@ -103,7 +103,7 @@ SC-013, SC-015, SC-016 read from the summaries.
 ### Tinfoil SDK first (D-S0-01)
 
 - [ ] T019 [US1] Generate `sdktinfoil/calls/calltable.json` with sdkcalls from openai-go v3.42.0 against the tinfoil
-  preset (8 one-operation endpoints, 66 with no operation; F-S3-03, F-S6-06)
+  preset (15 one-operation endpoints, 70 with no operation; F-S3-03, F-S6-06, D-RC-01)
 - [ ] T020 [US1] Write `sdktinfoil/calls/args_test.go`: every call-table row gets arguments or a not-run reason
   (FR-021); base URL `https://inference.tinfoil.sh/v1/`, `option.WithHTTPClient` with the capture client, plain
   requests only (F-S3-07, D-SP-04)

@@ -2,6 +2,8 @@ package main
 
 import (
 	"reflect"
+	"strings"
+
 	"testing"
 
 	"perimeter-failclosed/sdkcore/calltable"
@@ -107,5 +109,83 @@ func TestClassifyAWSByName(t *testing.T) {
 	tab := Classify(sdk, []Endpoint{{Name: "ListBuckets", Source: "api_op_ListBuckets.go:1", Func: "Client.ListBuckets"}}, cat)
 	if len(tab.Rows) == 0 || tab.Rows[0].OperationID != "ListBuckets" || tab.Rows[0].Match != calltable.MatchOne {
 		t.Fatalf("rows = %+v, want ListBuckets one", tab.Rows)
+	}
+}
+
+// A module matched against several presets gets one call table per preset, so each table has one row per endpoint:
+// s3@v1.116.2 was classified against aws_s3 and s3 in one table, which counted two pairs per endpoint and was
+// sampled down (decisions.md D-IM-07).
+func TestOneRowPerEndpointPerTable(t *testing.T) {
+	cat, err := expect.Load("../../../harness/oracle/catalog-f3cbf08.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	eps, err := Extract("aws", "testdata/aws", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	covered := map[string]bool{}
+	for _, sdk := range sdks() {
+		if sdk.Module != "github.com/aws/aws-sdk-go-v2/service/s3" {
+			continue
+		}
+		tab := Classify(sdk, eps, cat)
+		if len(tab.Rows) != len(eps) {
+			t.Errorf("%s: %d rows for %d endpoints, want one row per endpoint", sdk.Name, len(tab.Rows), len(eps))
+		}
+		for _, p := range sdk.Presets {
+			covered[p] = true
+		}
+	}
+	if !covered["aws_s3"] || !covered["s3"] {
+		t.Fatalf("presets with an s3 call table: %v, want aws_s3 and s3", covered)
+	}
+}
+
+// The Google API table covers only packages on the host of one of its presets; a package on no preset host is
+// excluded, endpoints and rows alike (decisions.md D-IM-08).
+func TestGooglePackagesOnPresetHostsOnly(t *testing.T) {
+	cat, err := expect.Load("../../../harness/oracle/catalog-f3cbf08.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	eps, err := Extract("google", "testdata/google-hosts", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(eps) != 3 {
+		t.Fatalf("extracted %d endpoints, want 3 (2 on www.googleapis.com, 1 on unrelated.googleapis.com)", len(eps))
+	}
+	sdk := SDK{Name: "googleapi", Module: "google.golang.org/api", Version: "v0.317.0", Kind: "google",
+		Presets: []string{"google_drive"}}
+	tab, err := ClassifyChecked(sdk, eps, cat)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if tab.Endpoints != 2 {
+		t.Errorf("table counts %d endpoints, want 2 (unrelated.googleapis.com excluded)", tab.Endpoints)
+	}
+	for _, r := range tab.Rows {
+		if strings.Contains(r.Source, "other-gen.go") {
+			t.Errorf("row from a package on no preset host: %+v", r)
+		}
+	}
+}
+
+// Presets whose operations use the {origin} template take their hosts from the shipped connection config.
+func TestTemplatedOriginPresetHosts(t *testing.T) {
+	cat, err := expect.Load("../../../harness/oracle/catalog-f3cbf08.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for preset, host := range map[string]string{"google_big_query": "bigquery.googleapis.com",
+		"google_firebase_cloud_firestore": "firestore.googleapis.com", "google_drive": "www.googleapis.com"} {
+		hosts, err := presetHosts(cat, preset)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !hosts[host] {
+			t.Errorf("hosts of %s = %v, want %s", preset, hosts, host)
+		}
 	}
 }

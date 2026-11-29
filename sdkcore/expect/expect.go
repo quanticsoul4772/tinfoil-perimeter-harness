@@ -212,6 +212,19 @@ func expectation(hits []op, reason string) Expectation {
 	return e
 }
 
+// Hosts returns the hosts of the preset's operation origins, and whether any operation uses the {origin} template.
+func (c *Catalog) Hosts(preset string) (map[string]bool, bool) {
+	hosts, templated := map[string]bool{}, false
+	for _, o := range c.presets[preset] {
+		if o.host != "" {
+			hosts[o.host] = true
+		} else if strings.HasPrefix(o.Origin, "{") {
+			templated = true
+		}
+	}
+	return hosts, templated
+}
+
 // Request is what the SDK sent, as far as the operations' other matchers look at it.
 type Request struct {
 	Query    url.Values

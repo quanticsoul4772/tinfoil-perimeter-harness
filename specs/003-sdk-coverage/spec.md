@@ -197,12 +197,12 @@ pinning cases have results.
   MUST be sent through a test-supplied connection config for the same preset that serves the SDK's host; each such
   result MUST state that the config was test-supplied, and the result under the shipped config MUST be recorded as
   observed (D-CL-01).
-- **FR-018**: For each SDK with fewer than 200 one-operation endpoints (Tinfoil SDK 8, anthropic 135, openai 90,
-  cohere 16, customer.io 10, Google GenAI 27), every one-operation endpoint MUST be sent and judged. For each other
-  SDK (cloudflare 2,699, gitlab 868, Google API 730, AWS 1,122), the calls sent MUST include at least one read-only and
+- **FR-018**: For each SDK with fewer than 200 one-operation endpoints (Tinfoil SDK 15, anthropic 141, openai 96,
+  cohere 16, customer.io 10, Google GenAI 28), every one-operation endpoint MUST be sent and judged. For each other
+  SDK (cloudflare 2,727, gitlab 894, Google API 738, AWS 1,254), the calls sent MUST include at least one read-only and
   one change-effect call per SDK, and per family preset with a one-operation endpoint at least one call, with one of each effect class
   where that preset's one-operation endpoints include both (F-S6-02, F-S6-05,
-  F-S6-08, F-S6-09, D-SP-02, D-CL-02).
+  F-S6-08, F-S6-09, D-SP-02, D-CL-02, D-RC-01).
 - **FR-019**: Spec 003's results MUST be written to their own results file and summary, with their own record schema,
   next to spec 002's in the run's output folder; spec 002's results file, summary and schema MUST stay unchanged
   (D-CL-03).
@@ -237,10 +237,10 @@ pinning cases have results.
   (F-S1-06, F-S6-02, F-S6-05, F-S6-08, F-S6-09, D-SP-02).
 - **SC-002**: Tinfoil SDK: 8 of 8 operations with an SDK call are judged, and 5 of 5 without one are reported not
   covered (F-S3-03).
-- **SC-003**: 286 of 286 one-operation endpoints of the SDKs sent in full have a judged result (Tinfoil SDK 8,
-  anthropic 135, openai 90, cohere 16, customer.io 10, Google GenAI 27), and each sampled SDK (cloudflare, gitlab,
+- **SC-003**: 306 of 306 one-operation endpoints of the SDKs sent in full have a judged result (Tinfoil SDK 15,
+  anthropic 141, openai 96, cohere 16, customer.io 10, Google GenAI 28), and each sampled SDK (cloudflare, gitlab,
   Google API, AWS) meets FR-018's sample rule: pass/fail per SDK (F-S6-02, F-S6-05, F-S6-08, F-S6-09, D-SP-02,
-  D-CL-02).
+  D-CL-02, D-RC-01).
 - **SC-004**: Each SDK whose matched endpoints include both read-only and change-effect operations has at least one
   judged call of each: pass/fail per SDK (F-S6-02, F-S6-04).
 - **SC-005**: 6 of 6 stub-reachable attestation refusals pass under FR-008, and 4 of 4 others are recorded not run with
@@ -249,9 +249,9 @@ pinning cases have results.
 - **SC-007**: Pinning: unchanged tool exposed, changed tool blocked, changed instructions blocked, no pin exposes no
   tool: 4 of 4 pass (F-S5-06).
 - **SC-008**: No connection leaves the process during a run: pass/fail (F-S2-01, F-S4-02).
-- **SC-009**: Every SDK endpoint with no preset operation is sent and recorded: 346 endpoints (anthropic 3, cloudflare
-  114, customer.io 1, Tinfoil SDK 66, gitlab 96, google_gemini 11, aws family 55) (F-S6-05, F-S6-06, F-S6-09,
-  D-SP-02).
+- **SC-009**: Every SDK endpoint with no preset operation is sent and recorded: 2,069 endpoints (anthropic 3, cloudflare
+  115, customer.io 1, Tinfoil SDK 70, gitlab 129, Google API 1,667, google_gemini 29, aws family 55) (F-S6-05, F-S6-06,
+  F-S6-09, D-SP-02, D-RC-01).
 - **SC-010**: 37 of 37 google and aws family presets with a one-operation endpoint have at least one judged call, and
   google_ads is reported not covered: pass/fail per preset, over the 38 family presets (F-S6-08, F-S6-09, D-SP-02).
 - **SC-011**: github_mcp scope selection checked: pass/fail; tinfoil_websearch reported not covered (D-SP-03).
