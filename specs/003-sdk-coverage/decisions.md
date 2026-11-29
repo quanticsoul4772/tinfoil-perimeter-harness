@@ -435,3 +435,11 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
 - Method: `mcp__parallax__grounded_verify` on spec.md, tasks.md, plan.md and the constitution: supported, confidence 1,
   3 passes, 0 findings.
 - Findings: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (A5, SC-018 ordering, left).
+
+### D-ST-08
+- Phase: after GOAL 5 RE-CHECK | Tool: mcp__parallax__decide
+- Question: what happens to b76ec9d.
+- Options: restore-from-25fdf4e 80 / keep and add a floor 30 / keep as is 5
+- Lead: 50
+- Result: restore. spec.md, plan.md, quickstart.md and tasks.md restored from 25fdf4e. D-CK-02, D-CL-05 and D-CL-06 are
+  superseded.

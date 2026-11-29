@@ -86,11 +86,7 @@ Go commands use the environment in `README.md` with `GOWORK` set to `.scratch/go
 - [ ] T017 Write `sdkcore/cmd/sdkcalls/sdkcalls_test.go`: on fixture snippets of each SDK's source pattern (stainless
   `path :=`, cohere `baseURL+`, gitlab `route(...)`+`withMethod`, google `ResolveRelative`+`http.NewRequest`, genai
   `InternalFormatMap`+`sendRequest`, aws `api_op_<Name>.go`, customer.io literals), the generator emits the endpoint,
-  file:line and method (research.md R-08; F-S6-02, F-S6-05, F-S6-08, F-S6-09, D-SP-02); and a fixed known-call set,
-  `sdkcore/cmd/sdkcalls/testdata/known_calls.json`, of real calls from each pinned SDK (method, path or AWS operation
-  name, source file:line), at least 3 per SDK: a plain path, a path parameter and a change-effect method, plus a genai
-  whole-resource-name parameter and an s3 virtual-hosted call, that the generator must reproduce exactly (FR-024,
-  SC-018, D-CK-02, D-CL-06)
+  file:line and method (research.md R-08; F-S6-02, F-S6-05, F-S6-08, F-S6-09, D-SP-02)
 - [ ] T018 Implement `sdkcore/cmd/sdkcalls/main.go` to pass T017; it reads the pinned SDK source from the module cache
   and writes one call table per SDK, classifying each row `one`, `several` or `none` against the stored catalog (FR-005,
   D-PL-07)
@@ -107,7 +103,7 @@ SC-013, SC-015, SC-016 read from the summaries.
 ### Tinfoil SDK first (D-S0-01)
 
 - [ ] T019 [US1] Generate `sdktinfoil/calls/calltable.json` with sdkcalls from openai-go v3.42.0 against the tinfoil
-  preset (research estimates: 8 one-operation endpoints, 66 with no operation; F-S3-03, F-S6-06, D-CK-02)
+  preset (8 one-operation endpoints, 66 with no operation; F-S3-03, F-S6-06)
 - [ ] T020 [US1] Write `sdktinfoil/calls/args_test.go`: every call-table row gets arguments or a not-run reason
   (FR-021); base URL `https://inference.tinfoil.sh/v1/`, `option.WithHTTPClient` with the capture client, plain
   requests only (F-S3-07, D-SP-04)
@@ -115,15 +111,15 @@ SC-013, SC-015, SC-016 read from the summaries.
 - [ ] T022 [US1] Write `sdktinfoil/cmd/sdkcheck-tinfoil/main_test.go`: `run --perimeter --out` writes
   `tinfoil-sdk-results.jsonl` and `tinfoil-sdk-summary.md`; each request runs with credential variants `unrecognized`
   and `placeholder` (FR-006, F-S2-05); the shipped config result and the test-supplied config result are both recorded
-  (FR-017); the first request is judged and further requests counted (FR-016); the tinfoil operations without a call in the
-  generated call table (research estimate 5) are reported not covered (FR-002); the summary has the commit and mismatch line and the build-list differences with
+  (FR-017); the first request is judged and further requests counted (FR-016); the 5 operations without an SDK call
+  are reported not covered (FR-002); the summary has the commit and mismatch line and the build-list differences with
   drift marked (FR-022, constitution III); exit status per contracts/cli.md
 - [ ] T023 [US1] Implement `sdktinfoil/cmd/sdkcheck-tinfoil/main.go` to pass T022
 
 ### Vendor SDKs
 
 - [ ] T024 [US1] Generate the call tables `sdkharness/sdk/<name>/calltable.json` for anthropic, openai, cloudflare,
-  cohere, gitlab, customerio, googleapi (the google family presets with a package; research estimate 20), genai (google_gemini) and aws
+  cohere, gitlab, customerio, googleapi (the 20 google family presets with a package), genai (google_gemini) and aws
   (the 16 aws family presets) with sdkcalls (F-S6-02, F-S6-05, F-S6-08, F-S6-09, D-SP-02)
 - [ ] T025 [P] [US1] anthropic: write `sdkharness/sdk/anthropic/args_test.go` (every row gets arguments or a not-run
   reason; base URL and HTTP client options per F-S1-02), then `sdkharness/sdk/anthropic/args.go`
@@ -203,7 +199,7 @@ SC-013, SC-015, SC-016 read from the summaries.
   `specs/002-perimeter-failclosed-harness/contracts/result-record.schema.json`, then run `sdkcheck run` and
   `sdkcheck-tinfoil run` with the same `--out` and compare the hashes again (SC-014); validate every spec 003 record against the schema; write the command outputs to `.scratch/` and the counts to
   `specs/003-sdk-coverage/status.md` (append)
-- [ ] T047 Record per success criterion SC-001 to SC-018 the measured count or pass/fail with its evidence in
+- [ ] T047 Record per success criterion SC-001 to SC-017 the measured count or pass/fail with its evidence in
   `specs/003-sdk-coverage/status.md` (append)
 
 ## Dependencies & Execution Order
@@ -272,7 +268,6 @@ US1 → US2 (attestation) → US3 (MCP), each adding one group to `sdkcheck` and
 | FR-021 | T013, T020, T025-T033 |
 | FR-022 | T015, T016, T022, T036 |
 | FR-023 | T005, T006 |
-| FR-024 | T017, T018 |
 
 | Success criterion | Measured in |
 |---|---|
@@ -282,7 +277,6 @@ US1 → US2 (attestation) → US3 (MCP), each adding one group to `sdkcheck` and
 | SC-008 | T005 (unserved dial recorded), T047 |
 | SC-014 | T046 |
 | SC-017 | T015, T047 |
-| SC-018 | T017, T047 |
 
 ## Notes
 

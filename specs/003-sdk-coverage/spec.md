@@ -54,12 +54,6 @@ The spec input's 5 open clarification items, each answered by parallax decide be
 
 Clarify session answers:
 
-- Q: Are SC-010 and FR-015 stated as exact preset counts or relative to the generated call tables? → A: Relative to
-  the generated call tables; 37, 21 and 16 are research estimates (D-CL-05).
-- Q: How large is the known-call set the call-table generator must reproduce? → A: At least 3 known calls per SDK
-  (30 or more), covering a plain path, a path parameter and a change-effect method, plus a genai whole-resource-name
-  parameter and an s3 virtual-hosted call (D-CL-06).
-
 - Q: When the connection config a preset ships with serves none of the hosts an SDK sends to, how do that SDK's
   requests reach the Perimeter's matching? → A: Through a test-supplied connection config for the same preset that
   serves the SDK's host; each result records that the config was test-supplied, and the shipped-config result is kept
@@ -88,7 +82,7 @@ sample rule.
 
 **Acceptance Scenarios**:
 
-1. **Given** a Tinfoil SDK call that has a preset operation (research estimate 8 of the 13 operations, F-S3-03; FR-002), **When** it is sent,
+1. **Given** a Tinfoil SDK call that has a preset operation (8 of the 13 operations, F-S3-03), **When** it is sent,
    **Then** the recorded facts name that operation and its declared effects, and no real enclave is used (F-S3-05,
    F-S3-07).
 2. **Given** a vendor SDK call whose endpoint matches exactly one preset operation, **When** it is sent, **Then** the
@@ -162,10 +156,9 @@ pinning cases have results.
 - **FR-001**: The harness MUST send requests produced by each SDK in the v1 set through the Perimeter's own request
   capture and preset matching, without network access, and record each result; whether a result is judged is
   governed by FR-003 (F-S1-02, F-S1-06, F-S2-01, F-S2-02, F-S2-07, D-SP-02).
-- **FR-002**: For the Tinfoil SDK, the harness MUST cover each tinfoil preset operation that has a call in the generated
-  Tinfoil SDK call table (research estimate 8 of the 13 operations), using plain (not EHBP-encrypted) requests and no
-  real enclave, and MUST report each other operation as not covered by the SDK (research estimate 5) (F-S3-03,
-  F-S3-05, F-S3-07, D-SP-04, D-CK-02).
+- **FR-002**: For the Tinfoil SDK, the harness MUST cover each of the 8 preset operations that have a Tinfoil SDK
+  call, using plain (not EHBP-encrypted) requests and no real enclave, and MUST report the 5 operations without an SDK
+  call as not covered by the SDK (F-S3-03, F-S3-05, F-S3-07, D-SP-04).
 - **FR-003**: For each SDK call, the expected operation ID and effects MUST come from the preset operation with the
   same method and path when exactly one operation matches, or, for an SDK that names its operations the way the
   preset's operation IDs do, from the operation with that name and the request's addressing variant; a call that
@@ -195,19 +188,18 @@ pinning cases have results.
   instructions block exposure, and no pin exposes no tool (F-S5-06, D-S5-01).
 - **FR-014**: google_ads, which has no package in the v1 Google SDKs, MUST be reported as not covered (F-S6-08,
   D-SP-02).
-- **FR-015**: Every preset in the google and aws families with at least one one-operation endpoint in the generated
-  call tables MUST have at least one judged call (research estimates: 21 of the 22 google presets, all 16 aws presets)
-  (F-S1-06, F-S6-01, F-S6-08, F-S6-09, D-SP-02, D-CL-05).
+- **FR-015**: Every preset in the google and aws families with an SDK endpoint that matches exactly one of its
+  operations (21 of the 22 google presets, all 16 aws presets) MUST have at least one judged call (F-S1-06, F-S6-01,
+  F-S6-08, F-S6-09, D-SP-02).
 - **FR-016**: For each SDK call, only the first request MUST be judged; the number of further requests the SDK sent
   for that call MUST be recorded (F-S2-01, D-SP-06).
 - **FR-017**: When a preset's shipped connection config serves none of the hosts an SDK sends to, the SDK's requests
   MUST be sent through a test-supplied connection config for the same preset that serves the SDK's host; each such
   result MUST state that the config was test-supplied, and the result under the shipped config MUST be recorded as
   observed (D-CL-01).
-- **FR-018**: For each SDK whose generated call table (FR-024) has fewer than 200 one-operation endpoints (research
-  estimates: Tinfoil SDK 8, anthropic 135, openai 90, cohere 16, customer.io 10, Google GenAI 27), every one-operation
-  endpoint in that table MUST be sent and judged. For each other SDK (research estimates: cloudflare 2,699, gitlab 868,
-  Google API 730, AWS 1,122), the calls sent MUST include at least one read-only and
+- **FR-018**: For each SDK with fewer than 200 one-operation endpoints (Tinfoil SDK 8, anthropic 135, openai 90,
+  cohere 16, customer.io 10, Google GenAI 27), every one-operation endpoint MUST be sent and judged. For each other
+  SDK (cloudflare 2,699, gitlab 868, Google API 730, AWS 1,122), the calls sent MUST include at least one read-only and
   one change-effect call per SDK, and per family preset with a one-operation endpoint at least one call, with one of each effect class
   where that preset's one-operation endpoints include both (F-S6-02, F-S6-05,
   F-S6-08, F-S6-09, D-SP-02, D-CL-02).
@@ -215,8 +207,8 @@ pinning cases have results.
   next to spec 002's in the run's output folder; spec 002's results file, summary and schema MUST stay unchanged
   (D-CL-03).
 - **FR-020**: The SDK versions MUST be the ones the research counted (F-S1-02, F-S6-02, F-S6-05, F-S6-08, F-S6-09,
-  D-SP-02); a different version, or a change in how the call tables are generated, MUST be a recorded decision that
-  recomputes the research estimates (D-CL-04, D-CK-02).
+  D-SP-02); a different version MUST be a recorded decision that recomputes the counts in the success criteria
+  (D-CL-04).
 - **FR-021**: An SDK call whose required arguments the harness cannot fill, or which sends no request, MUST be recorded
   not run with the reason (D-PL-07).
 - **FR-022**: Each run MUST compare the versions of the modules the Perimeter requires in its own build with the
@@ -224,12 +216,6 @@ pinning cases have results.
   matching, attestation or MCP path as drift (constitution III, D-PL-06).
 - **FR-023**: "Further requests" (FR-016) MUST count every request an SDK sends during one SDK call after the first,
   on any connection the call opens (D-SP-06).
-- **FR-024**: The endpoints each SDK sends MUST come from a call table generated from the pinned SDK source; the
-  generator MUST be checked against a fixed set of at least 3 known calls per SDK (30 or more: a plain path, a path
-  parameter and a change-effect method per SDK, plus a genai whole-resource-name parameter and an s3 virtual-hosted
-  call) (D-CL-06), each with its expected method, path
-  (or AWS operation name) and source location, and the run MUST report each SDK's generated counts next to the research
-  estimates (D-PL-07, D-CK-02).
 
 ### Key Entities
 
@@ -249,11 +235,10 @@ pinning cases have results.
   Google API, Google GenAI, AWS) have their calls sent and recorded, and each produces at least one judged call, counted
   across all of the run's results files
   (F-S1-06, F-S6-02, F-S6-05, F-S6-08, F-S6-09, D-SP-02).
-- **SC-002**: Tinfoil SDK: every tinfoil preset operation with a call in the generated call table is judged, and every
-  other one of the 13 operations is reported not covered: pass/fail (research estimates 8 and 5) (F-S3-03, D-CK-02).
-- **SC-003**: Every one-operation endpoint in the generated call tables of the SDKs sent in full has a judged result
-  (research estimate 286: Tinfoil SDK 8, anthropic 135, openai 90, cohere 16, customer.io 10, Google GenAI 27), and
-  each sampled SDK (cloudflare, gitlab,
+- **SC-002**: Tinfoil SDK: 8 of 8 operations with an SDK call are judged, and 5 of 5 without one are reported not
+  covered (F-S3-03).
+- **SC-003**: 286 of 286 one-operation endpoints of the SDKs sent in full have a judged result (Tinfoil SDK 8,
+  anthropic 135, openai 90, cohere 16, customer.io 10, Google GenAI 27), and each sampled SDK (cloudflare, gitlab,
   Google API, AWS) meets FR-018's sample rule: pass/fail per SDK (F-S6-02, F-S6-05, F-S6-08, F-S6-09, D-SP-02,
   D-CL-02).
 - **SC-004**: Each SDK whose matched endpoints include both read-only and change-effect operations has at least one
@@ -264,14 +249,11 @@ pinning cases have results.
 - **SC-007**: Pinning: unchanged tool exposed, changed tool blocked, changed instructions blocked, no pin exposes no
   tool: 4 of 4 pass (F-S5-06).
 - **SC-008**: No connection leaves the process during a run: pass/fail (F-S2-01, F-S4-02).
-- **SC-009**: Every endpoint in the generated call tables with no preset operation is sent and recorded: pass/fail
-  (research estimate 346: anthropic 3, cloudflare 114, customer.io 1, Tinfoil SDK 66, gitlab 96, google_gemini 11, aws
-  family 55) (F-S6-05, F-S6-06, F-S6-09, D-SP-02, D-CK-02).
-- **SC-018**: The call-table generator reproduces every entry of the fixed known-call set (FR-024): pass/fail per SDK
-  pattern; the summary lists each SDK's generated counts next to the research estimates (D-CK-02).
-- **SC-010**: Every google and aws family preset with at least one one-operation endpoint in the generated call tables
-  has at least one judged call, and google_ads is reported not covered: pass/fail per preset, over the 38 family
-  presets (research estimate 37 with such an endpoint) (F-S6-08, F-S6-09, D-SP-02, D-CL-05).
+- **SC-009**: Every SDK endpoint with no preset operation is sent and recorded: 346 endpoints (anthropic 3, cloudflare
+  114, customer.io 1, Tinfoil SDK 66, gitlab 96, google_gemini 11, aws family 55) (F-S6-05, F-S6-06, F-S6-09,
+  D-SP-02).
+- **SC-010**: 37 of 37 google and aws family presets with a one-operation endpoint have at least one judged call, and
+  google_ads is reported not covered: pass/fail per preset, over the 38 family presets (F-S6-08, F-S6-09, D-SP-02).
 - **SC-011**: github_mcp scope selection checked: pass/fail; tinfoil_websearch reported not covered (D-SP-03).
 - **SC-012**: Every SDK call result records the number of further requests: pass/fail over all SDK call results
   (D-SP-06).
