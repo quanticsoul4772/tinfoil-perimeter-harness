@@ -167,3 +167,19 @@ Evidence produced after GOAL 10 was set, on branch 003-sdk-coverage. Commits 510
 | 4 tasks.md | grep: T001-T026, T028, T030, T032 checked, 29 lines; T027, T029, T031, T033-T047 unchecked, 18 lines | pass |
 | 5 tests | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/... ./sdkharness/...`: 12 packages ok, exit 0; `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: 3 packages ok, exit 0 (`.scratch/g10-gotest.txt`) | pass |
 | 6 unchanged | `git diff 93d59eb HEAD` on spec.md, plan.md, quickstart.md: 0 lines; `git diff 23b4c9f HEAD -- harness`: 0 lines | pass |
+
+## GOAL 11 (2026-11-29): sampled vendor SDKs (T027, T029, T031, T033)
+
+Evidence produced after GOAL 11 was set, on branch 003-sdk-coverage. Commits 0f558d7 (T027, D-IM-16, D-IM-17),
+fe272c7 (T029, D-IM-18), 7c39d4c (T031/T033, D-IM-19, tasks.md), da194f0 (D-IM-19 decide record). AWS: all 1,309 rows
+built and sent per the call table's send column (D-IM-17, superseding T033's "sampled per preset"; meets FR-018's
+minimum).
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 builders | cloudflare, gitlab, Google API and AWS builders written by scripts/gen-args.py (modes stainless with pointer client, gitlab, googleapi, aws; D-IM-16); each args_test.go failed before args.go existed (`.scratch/g11-{cloudflare,gitlab,googleapi,aws}-testfirst.txt`) and passes after (`.scratch/g11-cloudflare-after.txt`, `.scratch/g11-gitlab-after.txt`, `.scratch/g11-googleapi-run1.txt`, `.scratch/g11-aws-run6.txt`); each asserts through argcheck.Check that every row gets arguments or a not-run reason (FR-021) and that every call fills and sends each required parameter (D-IM-11), and names its source of "required": api:"required" struct tags plus the SDK's account-or-zone check (cloudflare), positional arguments (gitlab), the call constructor's positional arguments (Google API), Input members documented "This member is required." and enforced by the SDK's validation (AWS). gitlab: 18 rows whose recorded method is wrong are checked with the SDK's own method (D-IM-18; extractor fix deferred to the next recount, measured effect 903 one-operation, 120 unmatched) | pass |
+| 2 counts | rows with arguments / not-run reason: cloudflare 117/0, gitlab 131/0, googleapi 38/0, aws 1309/0; sample rows 2 + 2 + 38 = 42, AWS one-operation rows 1,254 and unmatched rows 115 + 129 + 55 = 299 all with arguments; no not-run reason needed (`.scratch/g11-counts.txt`) | pass |
+| 3 family classes | `TestFamilyEffectClasses` (sdkharness/sdk/aws, sdkharness/sdk/googleapi): each of the 16 aws presets and each of the 20 google presets with a Google API package has a row with arguments of each effect class its one-operation endpoints have (google classes before sampling from the call table's classes field, D-IM-19; `.scratch/g11-family.txt`) | pass |
+| 4 tasks.md | grep: T001-T033 checked, 33 lines; T034-T047 unchecked, 14 lines | pass |
+| 5 tests | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/... ./sdkharness/...`: 16 packages ok, exit 0; `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: 3 packages ok, exit 0 (`.scratch/g11-gotest.txt`) | pass |
+| 6 unchanged | `git diff 93d59eb HEAD` on spec.md, plan.md, quickstart.md: 0 lines; `git diff 23b4c9f HEAD -- harness`: 0 lines | pass |
