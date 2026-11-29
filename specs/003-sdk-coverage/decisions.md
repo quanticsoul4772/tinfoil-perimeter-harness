@@ -274,3 +274,15 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
 - Result: A. Spec-kit artifacts (goal item 6) were written by the agent while each command ran, as the commands'
   SKILL.md instructions direct (specify line 144, plan lines 68-69, checklist line 146, tasks line 79, constitution
   line 129); no alternative production path exists.
+
+### D-ST-02
+- Phase: status (goal item 11), after the user's instruction "You will continue until goal 5 is done" | Tool:
+  mcp__parallax__decide
+- Question: whether specs/003-sdk-coverage/status.md may be rewritten to hold a single phase table.
+- Context: CLAUDE.md's append-only rule is listed under "Existing files you may change"; this status.md did not exist
+  when Goal 5 began (created during Goal 5, first committed in b38a03c). D-ST-01 had not considered that scope.
+- Options: A rewrite to one table (the rule governs files that existed before the goal), record the decision, keep the
+  earlier versions in git history; B keep both tables (D-ST-01); C rewrite and record a deviation from CLAUDE.md
+- Scores: A 92, B 12, C 45 (confidence 0.735) | Lead: 47
+- Result: A; supersedes D-ST-01. status.md now holds one table written after analyze run 5, with a column naming the
+  spec-kit command and script output that produced each phase's artifacts (goal item 6).
