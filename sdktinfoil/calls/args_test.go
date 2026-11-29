@@ -5,7 +5,10 @@ import (
 	"context"
 	"encoding/json"
 	"io"
+	"mime"
+	"mime/multipart"
 	"net/http"
+	"reflect"
 	"strings"
 	"sync"
 	"testing"
@@ -104,6 +107,94 @@ func TestCallsSendTheRowRequest(t *testing.T) {
 				t.Errorf("%s: JSON body does not decode: %v", r.SDKMethod, err)
 			} else if m, _ := body["model"].(string); m == "" && r.Match == calltable.MatchOne && r.OperationID != "audio.transcriptions" {
 				t.Errorf("%s: JSON body has no model: %s", r.SDKMethod, bytes.TrimSpace(rec.body[0]))
+			}
+		}
+	}
+}
+
+// bodyKeys returns the top-level keys of a JSON body or the field names of a multipart body.
+func bodyKeys(t *testing.T, req *http.Request, body []byte) map[string]bool {
+	t.Helper()
+	keys := map[string]bool{}
+	ct, params, _ := mime.ParseMediaType(req.Header.Get("Content-Type"))
+	switch {
+	case ct == "application/json":
+		var m map[string]json.RawMessage
+		if err := json.Unmarshal(body, &m); err != nil {
+			t.Fatalf("JSON body does not decode: %v", err)
+		}
+		for k, v := range m {
+			if string(v) != "null" {
+				keys[k] = true
+			}
+		}
+	case strings.HasPrefix(ct, "multipart/"):
+		r := multipart.NewReader(bytes.NewReader(body), params["boundary"])
+		for {
+			part, err := r.NextPart()
+			if err != nil {
+				break
+			}
+			name := part.FormName()
+			if i := strings.IndexByte(name, '['); i > 0 {
+				name = name[:i]
+			}
+			keys[name] = true
+		}
+	}
+	return keys
+}
+
+// Every call fills each field its openai-go v3.42.0 params type marks api:"required" with a fixed placeholder value,
+// and the request carries it (research R-08; decisions.md D-IM-11).
+func TestRequiredParamsFilled(t *testing.T) {
+	for _, r := range table(t).Rows {
+		call, _ := Build(r)
+		if call == nil {
+			continue
+		}
+		p := Params(r)
+		if p == nil {
+			continue // the call takes no params, for example ModelService.List
+		}
+		v := reflect.ValueOf(p)
+		var required, query []string
+		for i := 0; i < v.NumField(); i++ {
+			f := v.Type().Field(i)
+			if f.Tag.Get("api") != "required" {
+				continue
+			}
+			name, _, _ := strings.Cut(f.Tag.Get("json"), ",")
+			if q, _, _ := strings.Cut(f.Tag.Get("query"), ","); name == "-" && q != "" {
+				query = append(query, q)
+				name = q
+			} else {
+				required = append(required, name)
+			}
+			if v.Field(i).IsZero() {
+				t.Errorf("%s: required field %s (%s) is not filled", r.SDKMethod, f.Name, name)
+			}
+		}
+		if len(required) == 0 && len(query) == 0 {
+			continue
+		}
+		rec := &recorder{}
+		_ = call(context.Background(), NewClient(&http.Client{Transport: rec}, "harness-key"))
+		if len(rec.reqs) == 0 {
+			t.Errorf("%s: sent no request", r.SDKMethod)
+			continue
+		}
+		if len(required) > 0 {
+			keys := bodyKeys(t, rec.reqs[0], rec.body[0])
+			for _, name := range required {
+				if !keys[name] {
+					t.Errorf("%s: request body lacks required %s", r.SDKMethod, name)
+				}
+			}
+		}
+		for _, name := range query {
+			if rec.reqs[0].URL.Query().Get(name) == "" {
+				t.Errorf("%s: request query lacks required %s", r.SDKMethod, name)
 			}
 		}
 	}

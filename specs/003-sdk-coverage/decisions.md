@@ -627,3 +627,22 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
 - Code change (test first): sdkcore/cmd/sdkcalls ClassifyChecked keeps only Google API packages with a one-operation
   endpoint; `TestGooglePackagesWithAOneOperationEndpointOnly` failed before ("table counts 3 endpoints ... want 2",
   `.scratch/g9-testfirst.txt`) and passes after (`.scratch/g9-after.txt`).
+
+## Tinfoil SDK builder: required parameters (after GOAL 9, side-agent note)
+
+### D-IM-11
+- Phase: after GOAL 9 (T020/T021 rework) | Tool: mcp__parallax__decide
+- Question: sdktinfoil/calls/args.go sent 76 of 83 calls with zero-value params (only the model placed through
+  option.WithJSONSet; 7 calls set a file or model), against research R-08 ("a hand-written argument builder per SDK
+  fills required parameters with fixed placeholder values"); args_test.go checked only that a JSON body has a model.
+  What is done about it?
+- Options: A fix now, test first: args_test.go asserts that every call fills each field its openai-go v3.42.0 params
+  type marks api:"required" and that the request carries it; args.go fills them with fixed placeholder values; calls
+  that cannot be filled are not run with the reason; rerun quickstart scenario 1; B record the gap and apply the fix
+  under the next goal, before T025-T033; C fill only the 15 one-operation calls; D leave args.go as is and record it
+- Scores: A 92, B 40, C 12, D 5 (confidence 0.76) | Lead: 52
+- Result: A. `TestRequiredParamsFilled` failed before (undefined: Params, `.scratch/g10-testfirst.txt`; then 11
+  usage calls with the required query parameter start_time unfilled) and passes after (`.scratch/g10-after.txt`).
+  args.go builds each call's params afresh per call (upload readers are read once) and fills every required field;
+  no call is not run. Quickstart scenario 1 rerun (`out/g10`, `.scratch/g10-run.txt`): 28 pass, 2 fail (the same
+  BetaResponseInputTokenService.Count `?beta=true` finding), 310 not_judged, 5 not_covered, 345 records valid, exit 1.
