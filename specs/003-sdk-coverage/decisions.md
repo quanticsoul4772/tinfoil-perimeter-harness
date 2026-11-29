@@ -374,3 +374,64 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
 - Options: A add the section and commit; B no change
 - Scores: A 88, B 15 (confidence 0.865) | Lead: 73
 - Result: A (status.md section "Goal 5 item check").
+
+### D-CK-02
+- Phase: side-agent note after GOAL 5 RE-CHECK (exact counts in SC-003 and SC-009) | Tools: mcp__parallax__grounded_verify,
+  mcp__parallax__decide
+- Claim verified (spec.md, .scratch/s7_genai.py, .scratch/s6_family.py, decisions.md lines 1-40): SC-003 (286) and
+  SC-009 (346) are exact counts from approximate text-pattern scripts, and FR-020 allows recounting only on an SDK
+  version change, so a generator that counts differently would fail both as written. Verdict: supported, confidence
+  1, 3 passes.
+- Question: how spec 003 handles these targets, and when.
+- Options: A after GOAL 5 RE-CHECK ends, reword SC-003 and SC-009 to every endpoint in the generated call table for the
+  pinned version, keep 286 and 346 as research estimates, add a generator check against a fixed set of known SDK calls,
+  extend FR-020 so a counting-method change is a recorded recount, then rerun clarify and analyze; B keep the exact
+  counts and extend FR-020; C keep the spec as is; D change it inside the active goal
+- Scores: A 93, B 35, C 8, D 6 (confidence 0.79) | Lead: 58
+- Result: A. Applied after GOAL 5 RE-CHECK cleared: spec FR-018, FR-020, new FR-024, SC-003, SC-009; tasks T017 and
+  Requirement Coverage.
+
+### D-CL-05
+- Phase: clarify after D-CK-02 | Tool: mcp__parallax__decide
+- Question: whether SC-010 (37 of 37 family presets) and FR-015 (21 of 22 google, 16 aws) are also stated relative to
+  the generated call tables, since their counts come from the same approximate scripts.
+- Options: A yes, every family preset with at least one one-operation endpoint in the generated call tables has a
+  judged call, pass/fail per preset, 37, 21 and 16 kept as research estimates, google_ads reported not covered; B keep
+  the exact counts
+- Scores: A 90, B 12 (confidence 0.89) | Lead: 78
+- Result: A.
+
+### D-CL-06
+- Phase: clarify after D-CK-02 | Tool: mcp__parallax__decide
+- Question: how large FR-024's fixed known-call set must be.
+- Options: A at least 3 known calls per SDK (30 or more): one plain path, one with a path parameter, one change-effect
+  method; for genai at least one whole-resource-name parameter, for AWS at least one s3 virtual-hosted call; B at least
+  1 per source pattern (7 or more); C at least 10 per SDK (100 or more)
+- Scores: A 85, B 35, C 55 (confidence 0.65) | Lead: 30
+- Result: A.
+
+### Analyze run 6 (2026-11-29, after D-CK-02, D-CL-05, D-CL-06)
+- Method: check-prerequisites.ps1 -RequireSpec -RequireTasks -IncludeTasks; placeholders 0 in spec, plan, tasks; 24 FR
+  with 24 coverage rows; 18 SC; `mcp__parallax__grounded_verify` on spec.md, tasks.md, plan.md and the constitution:
+  refuted, 3 passes.
+- Findings: 0 CRITICAL, 2 HIGH, 1 MEDIUM, 2 LOW.
+  - A1 HIGH: tasks.md T047 recorded SC-001 to SC-017; SC-018 had no recording task.
+  - A2 HIGH: FR-002, SC-002 (8 of 8, 5 of 5), T019 and plan.md (8 + 66) kept exact Tinfoil SDK research counts.
+  - A3 MEDIUM: tasks.md T024 "the 20 google family presets with a package" is a research count ("38 family presets"
+    and "16 aws family presets" are catalog preset counts, left).
+  - A4 LOW: plan.md Summary decision range out of date.
+  - A5 LOW: SC-018 listed between SC-009 and SC-010; left (ordering only).
+- Fixes A1-A4 applied following the recommendations (as in D-AN-01's handling of analyze findings).
+
+### Analyze run 7 (2026-11-29)
+- Method: placeholders 0 in spec, plan, tasks; `mcp__parallax__grounded_verify` on spec.md, tasks.md, plan.md and the
+  constitution: refuted, 3 passes.
+- Findings: 0 CRITICAL, 1 HIGH, 1 MEDIUM.
+  - B1 HIGH: tasks.md T022 held a garbled clause left by the run 6 A2 edit and the fixed count "5".
+  - B2 MEDIUM: spec.md User Story 1 scenario 1 stated "8 of the 13 operations" as a fixed count.
+- Fixes B1 and B2 applied.
+
+### Analyze run 8 (2026-11-29)
+- Method: `mcp__parallax__grounded_verify` on spec.md, tasks.md, plan.md and the constitution: supported, confidence 1,
+  3 passes, 0 findings.
+- Findings: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (A5, SC-018 ordering, left).

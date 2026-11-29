@@ -12,7 +12,7 @@ f3cbf08 catalog declares for that SDK endpoint (F-S6-03). The Tinfoil attestatio
 produced by calling `connector/tinfoil.Attest` directly (F-S4-01, F-S4-04), and the MCP checks run an agent-side
 go-sdk client through `connector/mcp` `Session.Serve` to a go-sdk server upstream, all over `net.Pipe` (F-S5-03,
 F-S5-04). Results go to spec 003's own records file and summary next to spec 002's (D-CL-03, D-PL-02). Decisions:
-decisions.md D-SP-01 to D-PL-07; research: research.md.
+decisions.md (D-SP, D-CL, D-CO, D-PL, D-CK, D-AN and D-ST entries); research: research.md.
 
 ## Technical Context
 
@@ -43,8 +43,8 @@ network isolation, since no connection leaves the process (SC-008)
 **Constraints**: spec 002's files, build list, records file, summary and schema unchanged (FR-019, D-PL-01); the
 Perimeter checkout read-only; no request to a real service or enclave (constitution IV); SDK versions pinned (FR-020)
 
-**Scale/Scope**: 10 SDKs; 286 one-operation endpoints sent in full plus the samples of 4 SDKs (FR-018); 346 endpoints
-with no preset operation (SC-009); 10 attestation refusals (6 judged, 4 not run); MCP: gating, 16 token-placement
+**Scale/Scope**: 10 SDKs; the one-operation endpoints of the generated call tables sent in full (research estimate 286; FR-024, D-CK-02) plus the samples of 4 SDKs (FR-018); the endpoints with no preset operation (research estimate 346;
+SC-009); 10 attestation refusals (6 judged, 4 not run); MCP: gating, 16 token-placement
 presets, github_mcp scope, 4 pinning cases
 
 ## Constitution Check
@@ -104,7 +104,7 @@ sdkharness/                    # module perimeter-failclosed/sdkharness: vendor 
 sdktinfoil/                    # module perimeter-failclosed/sdktinfoil: openai-go v3.42.0 (D-PL-05)
 ├── go.mod
 ├── cmd/sdkcheck-tinfoil/      # `sdkcheck-tinfoil run`
-└── calls/                     # call table + argument builder for the 8 + 66 endpoints (F-S3-03, F-S6-06)
+└── calls/                     # call table + argument builder (research estimate 8 + 66 endpoints; F-S3-03, F-S6-06)
 
 scripts/make-go-work-003.sh    # writes .scratch/go.work.003 and .scratch/go.work.003-tinfoil with absolute paths (uncommitted; the root .gitignore is read-only)
 ```
