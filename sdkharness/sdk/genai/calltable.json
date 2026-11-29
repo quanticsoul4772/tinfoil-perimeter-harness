@@ -1,0 +1,715 @@
+{
+  "sdk": "genai",
+  "endpoints": 57,
+  "one_operation": 28,
+  "rows": [
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:batchGenerateContent",
+      "source": "batches.go:1019",
+      "sdk_method": "Batches.create",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.batchGenerateContent",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:asyncBatchEmbedContent",
+      "source": "batches.go:1102",
+      "sdk_method": "Batches.createEmbeddings",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.asyncBatchEmbedContent",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/batches/{name}",
+      "source": "batches.go:1185",
+      "sdk_method": "Batches.Get",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "batches.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/batches/{name}:cancel",
+      "source": "batches.go:1265",
+      "sdk_method": "Batches.Cancel",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "batches.cancel",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/batches",
+      "source": "batches.go:1327",
+      "sdk_method": "Batches.list",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "batches.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "DELETE /v1beta/batches/{name}",
+      "source": "batches.go:1400",
+      "sdk_method": "Batches.Delete",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "batches.delete",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/cachedContents",
+      "source": "caches.go:539",
+      "sdk_method": "Caches.Create",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "cachedContents.create",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/cachedContents",
+      "source": "caches.go:824",
+      "sdk_method": "Caches.list",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "cachedContents.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/files",
+      "source": "files.go:222",
+      "sdk_method": "Files.list",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "files.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /upload/v1beta/files",
+      "source": "files.go:295",
+      "sdk_method": "Files.create",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "media.upload.upload",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/files/{file}",
+      "source": "files.go:367",
+      "sdk_method": "Files.Get",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "files.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "DELETE /v1beta/files/{file}",
+      "source": "files.go:434",
+      "sdk_method": "Files.Delete",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "files.delete",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/files:register",
+      "source": "files.go:507",
+      "sdk_method": "Files.registerFiles",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "files.register",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/fileSearchStores",
+      "source": "filesearchstores.go:360",
+      "sdk_method": "FileSearchStores.Create",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "fileSearchStores.create",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/fileSearchStores",
+      "source": "filesearchstores.go:573",
+      "sdk_method": "FileSearchStores.list",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "fileSearchStores.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:generateContent",
+      "source": "models.go:4376",
+      "sdk_method": "Models.generateContent",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.generateContent",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:streamGenerateContent",
+      "source": "models.go:4442",
+      "sdk_method": "Models.generateContentStream",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.streamGenerateContent",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:embedContent",
+      "source": "models.go:4511",
+      "sdk_method": "Models.embedContent",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.embedContent",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:predict",
+      "source": "models.go:4513",
+      "sdk_method": "Models.embedContent",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.predict",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:batchEmbedContents",
+      "source": "models.go:4516",
+      "sdk_method": "Models.embedContent",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.batchEmbedContents",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:predict",
+      "source": "models.go:4588",
+      "sdk_method": "Models.generateImages",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.predict",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:predict",
+      "source": "models.go:4662",
+      "sdk_method": "Models.editImage",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.predict",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:predict",
+      "source": "models.go:4736",
+      "sdk_method": "Models.upscaleImage",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.predict",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:predict",
+      "source": "models.go:4812",
+      "sdk_method": "Models.RecontextImage",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.predict",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:predict",
+      "source": "models.go:4896",
+      "sdk_method": "Models.SegmentImage",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.predict",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:countTokens",
+      "source": "models.go:5290",
+      "sdk_method": "Models.CountTokens",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.countTokens",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:predictLongRunning",
+      "source": "models.go:5435",
+      "sdk_method": "Models.generateVideos",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.predictLongRunning",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/tunedModels",
+      "source": "tunings.go:1739",
+      "sdk_method": "Tunings.tuneMldev",
+      "preset": "google_gemini",
+      "match": "one",
+      "send": "full",
+      "operation_id": "tunedModels.create",
+      "effects": [
+        "execute"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/batchPredictionJobs",
+      "source": "batches.go:1017",
+      "sdk_method": "Batches.create",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/batchPredictionJobs/{name}",
+      "source": "batches.go:1183",
+      "sdk_method": "Batches.Get",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/batchPredictionJobs/{name}:cancel",
+      "source": "batches.go:1263",
+      "sdk_method": "Batches.Cancel",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/batchPredictionJobs",
+      "source": "batches.go:1325",
+      "sdk_method": "Batches.list",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "DELETE /v1beta/batchPredictionJobs/{name}",
+      "source": "batches.go:1398",
+      "sdk_method": "Batches.Delete",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/{name}",
+      "source": "caches.go:611",
+      "sdk_method": "Caches.Get",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "DELETE /v1beta/{name}",
+      "source": "caches.go:684",
+      "sdk_method": "Caches.Delete",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "PATCH /v1beta/{name}",
+      "source": "caches.go:752",
+      "sdk_method": "Caches.Update",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/{name}",
+      "source": "documents.go:169",
+      "sdk_method": "Documents.Get",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "DELETE /v1beta/{name}",
+      "source": "documents.go:243",
+      "sdk_method": "Documents.Delete",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/{parent}/documents",
+      "source": "documents.go:306",
+      "sdk_method": "Documents.list",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/{name}",
+      "source": "filesearchstores.go:436",
+      "sdk_method": "FileSearchStores.Get",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "DELETE /v1beta/{name}",
+      "source": "filesearchstores.go:510",
+      "sdk_method": "FileSearchStores.Delete",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /upload/v1beta/{file_search_store_name}:uploadToFileSearchStore",
+      "source": "filesearchstores.go:656",
+      "sdk_method": "FileSearchStores.uploadToFileSearchStore",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/{file_search_store_name}:importFile",
+      "source": "filesearchstores.go:729",
+      "sdk_method": "FileSearchStores.ImportFile",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/{name}",
+      "source": "models.go:4978",
+      "sdk_method": "Models.Get",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "PATCH /v1beta/models/{model}",
+      "source": "models.go:5139",
+      "sdk_method": "Models.Update",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "PATCH /v1beta/{name}",
+      "source": "models.go:5141",
+      "sdk_method": "Models.Update",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "DELETE /v1beta/{name}",
+      "source": "models.go:5221",
+      "sdk_method": "Models.Delete",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/models/{model}:computeTokens",
+      "source": "models.go:5361",
+      "sdk_method": "Models.ComputeTokens",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/{operationName}",
+      "source": "operations.go:271",
+      "sdk_method": "Operations.getVideosOperation",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/{resourceName}:fetchPredictOperation",
+      "source": "operations.go:351",
+      "sdk_method": "Operations.fetchPredictVideosOperation",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/{operationName}",
+      "source": "operations.go:432",
+      "sdk_method": "Operations.getUploadToFileSearchStoreOperation",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/{operationName}",
+      "source": "operations.go:510",
+      "sdk_method": "Operations.getImportFileOperation",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/{name}",
+      "source": "tunings.go:1452",
+      "sdk_method": "Tunings.get",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "GET /v1beta/tuningJobs",
+      "source": "tunings.go:1522",
+      "sdk_method": "Tunings.list",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/{name}:cancel",
+      "source": "tunings.go:1594",
+      "sdk_method": "Tunings.Cancel",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/tuningJobs",
+      "source": "tunings.go:1664",
+      "sdk_method": "Tunings.tune",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "google.golang.org/genai",
+      "sdk_version": "v1.79.1",
+      "endpoint": "POST /v1beta/{parent}/tuningJobs:validateReinforcementTuningReward",
+      "source": "tunings.go:1810",
+      "sdk_method": "Tunings.ValidateReward",
+      "preset": "google_gemini",
+      "match": "none",
+      "send": "unmatched"
+    }
+  ]
+}

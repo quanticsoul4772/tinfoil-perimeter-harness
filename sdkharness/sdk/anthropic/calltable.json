@@ -1,0 +1,4743 @@
+{
+  "sdk": "anthropic",
+  "endpoints": 337,
+  "one_operation": 141,
+  "rows": [
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/agents",
+      "source": "betaagent.go:63",
+      "sdk_method": "BetaAgentService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateAgent",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/agents/{}",
+      "source": "betaagent.go:90",
+      "sdk_method": "BetaAgentService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetAgent",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/agents/{}",
+      "source": "betaagent.go:117",
+      "sdk_method": "BetaAgentService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaUpdateAgent",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/agents",
+      "source": "betaagent.go:141",
+      "sdk_method": "BetaAgentService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListAgents",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/agents/{}/archive",
+      "source": "betaagent.go:181",
+      "sdk_method": "BetaAgentService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaArchiveAgent",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/agents/{}/versions",
+      "source": "betaagentversion.go:60",
+      "sdk_method": "BetaAgentVersionService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListAgentVersions",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/deployments",
+      "source": "betadeployment.go:59",
+      "sdk_method": "BetaDeploymentService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateDeployment",
+      "effects": [
+        "execute"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/deployments/{}",
+      "source": "betadeployment.go:86",
+      "sdk_method": "BetaDeploymentService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetDeployment",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/deployments/{}",
+      "source": "betadeployment.go:113",
+      "sdk_method": "BetaDeploymentService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaUpdateDeployment",
+      "effects": [
+        "execute"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/deployments",
+      "source": "betadeployment.go:137",
+      "sdk_method": "BetaDeploymentService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListDeployments",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/deployments/{}/archive",
+      "source": "betadeployment.go:177",
+      "sdk_method": "BetaDeploymentService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaArchiveDeployment",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/deployments/{}/pause",
+      "source": "betadeployment.go:204",
+      "sdk_method": "BetaDeploymentService.Pause",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaPauseDeployment",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/deployments/{}/run",
+      "source": "betadeployment.go:231",
+      "sdk_method": "BetaDeploymentService.Run",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaRunDeploymentNow",
+      "effects": [
+        "execute",
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/deployments/{}/unpause",
+      "source": "betadeployment.go:258",
+      "sdk_method": "BetaDeploymentService.Unpause",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaUnpauseDeployment",
+      "effects": [
+        "execute"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/deployment_runs/{}",
+      "source": "betadeploymentrun.go:63",
+      "sdk_method": "BetaDeploymentRunService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetDeploymentRun",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/deployment_runs",
+      "source": "betadeploymentrun.go:87",
+      "sdk_method": "BetaDeploymentRunService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListDeploymentRuns",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/dreams",
+      "source": "betadream.go:69",
+      "sdk_method": "BetaDreamService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateDream",
+      "effects": [
+        "generate",
+        "pay"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/dreams/{}",
+      "source": "betadream.go:102",
+      "sdk_method": "BetaDreamService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetDream",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/dreams",
+      "source": "betadream.go:132",
+      "sdk_method": "BetaDreamService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListDreams",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/dreams/{}/archive",
+      "source": "betadream.go:187",
+      "sdk_method": "BetaDreamService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaArchiveDream",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/dreams/{}/cancel",
+      "source": "betadream.go:223",
+      "sdk_method": "BetaDreamService.Cancel",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCancelDream",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/environments",
+      "source": "betaenvironment.go:62",
+      "sdk_method": "BetaEnvironmentService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_create_environment_v1_environments_post",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/environments/{}",
+      "source": "betaenvironment.go:89",
+      "sdk_method": "BetaEnvironmentService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_environment_v1_environments__environment_id__get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/environments/{}",
+      "source": "betaenvironment.go:116",
+      "sdk_method": "BetaEnvironmentService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_update_environment_v1_environments__environment_id__post",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/environments",
+      "source": "betaenvironment.go:140",
+      "sdk_method": "BetaEnvironmentService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_list_environments_v1_environments_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/environments/{}",
+      "source": "betaenvironment.go:180",
+      "sdk_method": "BetaEnvironmentService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_delete_environment_v1_environments__environment_id__delete",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/environments/{}/archive",
+      "source": "betaenvironment.go:208",
+      "sdk_method": "BetaEnvironmentService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_archive_environment_v1_environments__environment_id__archive_post",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/environments/{}/work/{}",
+      "source": "betaenvironmentwork.go:72",
+      "sdk_method": "BetaEnvironmentWorkService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_work_v1_environments__environment_id__work__work_id__get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/environments/{}/work/{}",
+      "source": "betaenvironmentwork.go:108",
+      "sdk_method": "BetaEnvironmentWorkService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_update_work_v1_environments__environment_id__work__work_id__post",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/environments/{}/work",
+      "source": "betaenvironmentwork.go:138",
+      "sdk_method": "BetaEnvironmentWorkService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_list_work_v1_environments__environment_id__work_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/environments/{}/work/{}/ack",
+      "source": "betaenvironmentwork.go:190",
+      "sdk_method": "BetaEnvironmentWorkService.Ack",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_acknowledge_work_v1_environments__environment_id__work__work_id__ack_post",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/environments/{}/work/{}/heartbeat",
+      "source": "betaenvironmentwork.go:223",
+      "sdk_method": "BetaEnvironmentWorkService.Heartbeat",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_record_heartbeat_v1_environments__environment_id__work__work_id__heartbeat_post",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/environments/{}/work/poll",
+      "source": "betaenvironmentwork.go:255",
+      "sdk_method": "BetaEnvironmentWorkService.Poll",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_poll_work_v1_environments__environment_id__work_poll_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/environments/{}/work/stats",
+      "source": "betaenvironmentwork.go:282",
+      "sdk_method": "BetaEnvironmentWorkService.Stats",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_environment_stats_v1_environments__environment_id__work_stats_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/environments/{}/work/{}/stop",
+      "source": "betaenvironmentwork.go:318",
+      "sdk_method": "BetaEnvironmentWorkService.Stop",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_stop_work_v1_environments__environment_id__work__work_id__stop_post",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/files",
+      "source": "betafile.go:64",
+      "sdk_method": "BetaFileService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_files_v1_files_get",
+        "list_files_v1_files_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/files/{}",
+      "source": "betafile.go:103",
+      "sdk_method": "BetaFileService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_file_v1_files__file_id__delete",
+        "delete_file_v1_files__file_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/files/{}/content",
+      "source": "betafile.go:130",
+      "sdk_method": "BetaFileService.Download",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_download_file_v1_files__file_id__content_get",
+        "download_file_v1_files__file_id__content_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/files/{}",
+      "source": "betafile.go:156",
+      "sdk_method": "BetaFileService.GetMetadata",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_file_metadata_v1_files__file_id__get",
+        "get_file_metadata_v1_files__file_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/files",
+      "source": "betafile.go:178",
+      "sdk_method": "BetaFileService.Upload",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_upload_file_v1_files_post",
+        "upload_file_v1_files_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/memory_stores",
+      "source": "betamemorystore.go:62",
+      "sdk_method": "BetaMemoryStoreService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateMemoryStore",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/memory_stores/{}",
+      "source": "betamemorystore.go:89",
+      "sdk_method": "BetaMemoryStoreService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetMemoryStore",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/memory_stores/{}",
+      "source": "betamemorystore.go:116",
+      "sdk_method": "BetaMemoryStoreService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaUpdateMemoryStore",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/memory_stores",
+      "source": "betamemorystore.go:140",
+      "sdk_method": "BetaMemoryStoreService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListMemoryStores",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/memory_stores/{}",
+      "source": "betamemorystore.go:180",
+      "sdk_method": "BetaMemoryStoreService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaDeleteMemoryStore",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/memory_stores/{}/archive",
+      "source": "betamemorystore.go:207",
+      "sdk_method": "BetaMemoryStoreService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaArchiveMemoryStore",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/memory_stores/{}/memories",
+      "source": "betamemorystorememory.go:63",
+      "sdk_method": "BetaMemoryStoreMemoryService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateMemory",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/memory_stores/{}/memories/{}",
+      "source": "betamemorystorememory.go:94",
+      "sdk_method": "BetaMemoryStoreMemoryService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetMemory",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/memory_stores/{}/memories/{}",
+      "source": "betamemorystorememory.go:125",
+      "sdk_method": "BetaMemoryStoreMemoryService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaUpdateMemory",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/memory_stores/{}/memories",
+      "source": "betamemorystorememory.go:153",
+      "sdk_method": "BetaMemoryStoreMemoryService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListMemories",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/memory_stores/{}/memories/{}",
+      "source": "betamemorystorememory.go:198",
+      "sdk_method": "BetaMemoryStoreMemoryService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaDeleteMemory",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/memory_stores/{}/memory_versions/{}",
+      "source": "betamemorystorememoryversion.go:68",
+      "sdk_method": "BetaMemoryStoreMemoryVersionService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetMemoryVersion",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/memory_stores/{}/memory_versions",
+      "source": "betamemorystorememoryversion.go:96",
+      "sdk_method": "BetaMemoryStoreMemoryVersionService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListMemoryVersions",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/memory_stores/{}/memory_versions/{}/redact",
+      "source": "betamemorystorememoryversion.go:140",
+      "sdk_method": "BetaMemoryStoreMemoryVersionService.Redact",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaRedactMemoryVersion",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/messages",
+      "source": "betamessage.go:81",
+      "sdk_method": "BetaMessageService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "messages.create",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/messages",
+      "source": "betamessage.go:129",
+      "sdk_method": "BetaMessageService.NewStreaming",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "messages.create",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/messages/count_tokens",
+      "source": "betamessage.go:160",
+      "sdk_method": "BetaMessageService.CountTokens",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "messages.count_tokens",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/messages/batches",
+      "source": "betamessagebatch.go:71",
+      "sdk_method": "BetaMessageBatchService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_post",
+        "message_batches_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/messages/batches/{}",
+      "source": "betamessagebatch.go:103",
+      "sdk_method": "BetaMessageBatchService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_retrieve",
+        "message_batches_retrieve"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/messages/batches",
+      "source": "betamessagebatch.go:131",
+      "sdk_method": "BetaMessageBatchService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_list",
+        "message_batches_list"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/messages/batches/{}",
+      "source": "betamessagebatch.go:181",
+      "sdk_method": "BetaMessageBatchService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_delete",
+        "message_batches_delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/messages/batches/{}/cancel",
+      "source": "betamessagebatch.go:219",
+      "sdk_method": "BetaMessageBatchService.Cancel",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_cancel",
+        "message_batches_cancel"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/messages/batches/{}/results",
+      "source": "betamessagebatch.go:257",
+      "sdk_method": "BetaMessageBatchService.ResultsStreaming",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_results",
+        "message_batches_results"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/models/{}",
+      "source": "betamodel.go:65",
+      "sdk_method": "BetaModelService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_models_get",
+        "models_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/models",
+      "source": "betamodel.go:92",
+      "sdk_method": "BetaModelService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/me",
+      "source": "betaorganization.go:72",
+      "sdk_method": "BetaOrganizationService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_current_organization_v1_organizations_me_get",
+        "get_current_organization_v1_organizations_me_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/apps/chat/projects",
+      "source": "betaorganizationanalyticsappchatproject.go:48",
+      "sdk_method": "BetaOrganizationAnalyticsAppChatProjectService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_projects_v1_organizations_analytics_apps_chat_projects_get",
+        "get_projects_v1_organizations_analytics_apps_chat_projects_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/artifacts",
+      "source": "betaorganizationanalyticsartifact.go:46",
+      "sdk_method": "BetaOrganizationAnalyticsArtifactService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_artifacts_v1_organizations_analytics_artifacts_get",
+        "get_artifacts_v1_organizations_analytics_artifacts_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/connectors",
+      "source": "betaorganizationanalyticsconnector.go:50",
+      "sdk_method": "BetaOrganizationAnalyticsConnectorService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_connectors_v1_organizations_analytics_connectors_get",
+        "get_connectors_v1_organizations_analytics_connectors_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/cost_report",
+      "source": "betaorganizationanalyticscostreport.go:47",
+      "sdk_method": "BetaOrganizationAnalyticsCostReportService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_cost_report_v1_organizations_analytics_cost_report_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/plugins",
+      "source": "betaorganizationanalyticsplugin.go:52",
+      "sdk_method": "BetaOrganizationAnalyticsPluginService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_plugins_v1_organizations_analytics_plugins_get",
+        "get_plugins_v1_organizations_analytics_plugins_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/skills",
+      "source": "betaorganizationanalyticsskill.go:47",
+      "sdk_method": "BetaOrganizationAnalyticsSkillService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_skills_v1_organizations_analytics_skills_get",
+        "get_skills_v1_organizations_analytics_skills_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/summaries",
+      "source": "betaorganizationanalyticssummary.go:51",
+      "sdk_method": "BetaOrganizationAnalyticsSummaryService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_summaries_v1_organizations_analytics_summaries_get",
+        "get_summaries_v1_organizations_analytics_summaries_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/usage_report",
+      "source": "betaorganizationanalyticsusagereport.go:47",
+      "sdk_method": "BetaOrganizationAnalyticsUsageReportService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_usage_report_v1_organizations_analytics_usage_report_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/users",
+      "source": "betaorganizationanalyticsuser.go:47",
+      "sdk_method": "BetaOrganizationAnalyticsUserService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_users_v1_organizations_analytics_users_get",
+        "get_users_v1_organizations_analytics_users_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/user_cost_report",
+      "source": "betaorganizationanalyticsusercostreport.go:49",
+      "sdk_method": "BetaOrganizationAnalyticsUserCostReportService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_user_cost_report_v1_organizations_analytics_user_cost_report_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/analytics/user_usage_report",
+      "source": "betaorganizationanalyticsuserusagereport.go:49",
+      "sdk_method": "BetaOrganizationAnalyticsUserUsageReportService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_user_usage_report_v1_organizations_analytics_user_usage_report_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/api_keys/{}",
+      "source": "betaorganizationapikey.go:49",
+      "sdk_method": "BetaOrganizationAPIKeyService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_api_key_v1_organizations_api_keys__api_key_id__get",
+        "get_api_key_v1_organizations_api_keys__api_key_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/api_keys/{}",
+      "source": "betaorganizationapikey.go:62",
+      "sdk_method": "BetaOrganizationAPIKeyService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_api_key_v1_organizations_api_keys__api_key_id__post",
+        "update_api_key_v1_organizations_api_keys__api_key_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/api_keys",
+      "source": "betaorganizationapikey.go:73",
+      "sdk_method": "BetaOrganizationAPIKeyService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_api_keys_v1_organizations_api_keys_get",
+        "list_api_keys_v1_organizations_api_keys_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/compliance_settings",
+      "source": "betaorganizationcompliancesetting.go:45",
+      "sdk_method": "BetaOrganizationComplianceSettingService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_compliance_settings_v1_organizations_compliance_settings_get",
+        "get_compliance_settings_v1_organizations_compliance_settings_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/compliance_settings",
+      "source": "betaorganizationcompliancesetting.go:66",
+      "sdk_method": "BetaOrganizationComplianceSettingService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_compliance_settings_v1_organizations_compliance_settings_post",
+        "update_compliance_settings_v1_organizations_compliance_settings_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/external_keys",
+      "source": "betaorganizationexternalkey.go:46",
+      "sdk_method": "BetaOrganizationExternalKeyService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_external_key_v1_organizations_external_keys_post",
+        "create_external_key_v1_organizations_external_keys_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/external_keys/{}",
+      "source": "betaorganizationexternalkey.go:59",
+      "sdk_method": "BetaOrganizationExternalKeyService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_external_key_v1_organizations_external_keys__external_key_id__get",
+        "get_external_key_v1_organizations_external_keys__external_key_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/external_keys/{}",
+      "source": "betaorganizationexternalkey.go:76",
+      "sdk_method": "BetaOrganizationExternalKeyService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_external_key_v1_organizations_external_keys__external_key_id__post",
+        "update_external_key_v1_organizations_external_keys__external_key_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/external_keys",
+      "source": "betaorganizationexternalkey.go:90",
+      "sdk_method": "BetaOrganizationExternalKeyService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_external_keys_v1_organizations_external_keys_get",
+        "list_external_keys_v1_organizations_external_keys_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/external_keys/{}",
+      "source": "betaorganizationexternalkey.go:121",
+      "sdk_method": "BetaOrganizationExternalKeyService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_external_key_v1_organizations_external_keys__external_key_id__delete",
+        "delete_external_key_v1_organizations_external_keys__external_key_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/external_keys/{}/validate",
+      "source": "betaorganizationexternalkey.go:139",
+      "sdk_method": "BetaOrganizationExternalKeyService.Validate",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_validate_external_key_v1_organizations_external_keys__external_key_id__validate_post",
+        "validate_external_key_v1_organizations_external_keys__external_key_id__validate_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_issuers",
+      "source": "betaorganizationfederationissuer.go:72",
+      "sdk_method": "BetaOrganizationFederationIssuerService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_federation_issuer_v1_organizations_federation_issuers_post",
+        "create_federation_issuer_v1_organizations_federation_issuers_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/federation_issuers/{}",
+      "source": "betaorganizationfederationissuer.go:100",
+      "sdk_method": "BetaOrganizationFederationIssuerService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__get",
+        "get_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_issuers/{}",
+      "source": "betaorganizationfederationissuer.go:134",
+      "sdk_method": "BetaOrganizationFederationIssuerService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__post",
+        "update_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/federation_issuers",
+      "source": "betaorganizationfederationissuer.go:162",
+      "sdk_method": "BetaOrganizationFederationIssuerService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_federation_issuers_v1_organizations_federation_issuers_get",
+        "list_federation_issuers_v1_organizations_federation_issuers_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_issuers/{}/archive",
+      "source": "betaorganizationfederationissuer.go:215",
+      "sdk_method": "BetaOrganizationFederationIssuerService.Archive",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "archive_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__archive_post",
+        "beta_archive_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__archive_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_rules",
+      "source": "betaorganizationfederationrule.go:76",
+      "sdk_method": "BetaOrganizationFederationRuleService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_federation_rule_v1_organizations_federation_rules_post",
+        "create_federation_rule_v1_organizations_federation_rules_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/federation_rules/{}",
+      "source": "betaorganizationfederationrule.go:104",
+      "sdk_method": "BetaOrganizationFederationRuleService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_federation_rule_v1_organizations_federation_rules__federation_rule_id__get",
+        "get_federation_rule_v1_organizations_federation_rules__federation_rule_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_rules/{}",
+      "source": "betaorganizationfederationrule.go:147",
+      "sdk_method": "BetaOrganizationFederationRuleService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_federation_rule_v1_organizations_federation_rules__federation_rule_id__post",
+        "update_federation_rule_v1_organizations_federation_rules__federation_rule_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/federation_rules",
+      "source": "betaorganizationfederationrule.go:176",
+      "sdk_method": "BetaOrganizationFederationRuleService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_federation_rules_v1_organizations_federation_rules_get",
+        "list_federation_rules_v1_organizations_federation_rules_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_rules/{}/archive",
+      "source": "betaorganizationfederationrule.go:232",
+      "sdk_method": "BetaOrganizationFederationRuleService.Archive",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "archive_federation_rule_v1_organizations_federation_rules__federation_rule_id__archive_post",
+        "beta_archive_federation_rule_v1_organizations_federation_rules__federation_rule_id__archive_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/federation_rules/{}/workspaces",
+      "source": "betaorganizationfederationruleworkspace.go:72",
+      "sdk_method": "BetaOrganizationFederationRuleWorkspaceService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_federation_rule_workspaces_v1_organizations_federation_rules__federation_rule_id__workspaces_get",
+        "list_federation_rule_workspaces_v1_organizations_federation_rules__federation_rule_id__workspaces_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_rules/{}/workspaces",
+      "source": "betaorganizationfederationruleworkspace.go:132",
+      "sdk_method": "BetaOrganizationFederationRuleWorkspaceService.Add",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "add_federation_rule_workspace_v1_organizations_federation_rules__federation_rule_id__workspaces_post",
+        "beta_add_federation_rule_workspace_v1_organizations_federation_rules__federation_rule_id__workspaces_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/federation_rules/{}/workspaces/{}",
+      "source": "betaorganizationfederationruleworkspace.go:168",
+      "sdk_method": "BetaOrganizationFederationRuleWorkspaceService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_remove_federation_rule_workspace_v1_organizations_federation_rules__federation_rule_id__workspaces__workspace_id__delete",
+        "remove_federation_rule_workspace_v1_organizations_federation_rules__federation_rule_id__workspaces__workspace_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/invites",
+      "source": "betaorganizationinvite.go:49",
+      "sdk_method": "BetaOrganizationInviteService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_invite_v1_organizations_invites_post",
+        "create_invite_v1_organizations_invites_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/invites/{}",
+      "source": "betaorganizationinvite.go:62",
+      "sdk_method": "BetaOrganizationInviteService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_invite_v1_organizations_invites__invite_id__get",
+        "get_invite_v1_organizations_invites__invite_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/invites",
+      "source": "betaorganizationinvite.go:73",
+      "sdk_method": "BetaOrganizationInviteService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_invites_v1_organizations_invites_get",
+        "list_invites_v1_organizations_invites_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/invites/{}",
+      "source": "betaorganizationinvite.go:99",
+      "sdk_method": "BetaOrganizationInviteService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_invite_v1_organizations_invites__invite_id__delete",
+        "delete_invite_v1_organizations_invites__invite_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/plugins/{}",
+      "source": "betaorganizationplugin.go:137",
+      "sdk_method": "BetaOrganizationPluginService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_plugin_v1_organizations_plugins__plugin_id__get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/plugins/{}",
+      "source": "betaorganizationplugin.go:191",
+      "sdk_method": "BetaOrganizationPluginService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_update_plugin_v1_organizations_plugins__plugin_id__post",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/plugins",
+      "source": "betaorganizationplugin.go:230",
+      "sdk_method": "BetaOrganizationPluginService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_list_plugins_v1_organizations_plugins_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/plugins/{}",
+      "source": "betaorganizationplugin.go:305",
+      "sdk_method": "BetaOrganizationPluginService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_delete_plugin_v1_organizations_plugins__plugin_id__delete",
+      "effects": [
+        "admin",
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/plugins/{}/installation_settings",
+      "source": "betaorganizationplugininstallationsetting.go:79",
+      "sdk_method": "BetaOrganizationPluginInstallationSettingService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_list_plugin_installation_settings_v1_organizations_plugins__plugin_id__installation_settings_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/plugins/{}/installation_settings/{}",
+      "source": "betaorganizationplugininstallationsetting.go:162",
+      "sdk_method": "BetaOrganizationPluginInstallationSettingService.Remove",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_remove_plugin_installation_setting_v1_organizations_plugins__plugin_id__installation_settings__target__delete",
+      "effects": [
+        "admin",
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/plugins/{}/installation_settings/{}",
+      "source": "betaorganizationplugininstallationsetting.go:211",
+      "sdk_method": "BetaOrganizationPluginInstallationSettingService.Set",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_set_plugin_installation_setting_v1_organizations_plugins__plugin_id__installation_settings__target__post",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/plugin_marketplaces/{}",
+      "source": "betaorganizationpluginmarketplace.go:76",
+      "sdk_method": "BetaOrganizationPluginMarketplaceService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_plugin_marketplace_v1_organizations_plugin_marketplaces__marketplace_id__get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/plugin_marketplaces/{}",
+      "source": "betaorganizationpluginmarketplace.go:114",
+      "sdk_method": "BetaOrganizationPluginMarketplaceService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_update_plugin_marketplace_v1_organizations_plugin_marketplaces__marketplace_id__post",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/plugin_marketplaces",
+      "source": "betaorganizationpluginmarketplace.go:153",
+      "sdk_method": "BetaOrganizationPluginMarketplaceService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_list_plugin_marketplaces_v1_organizations_plugin_marketplaces_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/plugin_marketplaces/validate_repository",
+      "source": "betaorganizationpluginmarketplace.go:284",
+      "sdk_method": "BetaOrganizationPluginMarketplaceService.ValidateRepository",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_validate_plugin_marketplace_repository_v1_organizations_plugin_marketplaces_validate_repository_post",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/plugins/{}/shares",
+      "source": "betaorganizationpluginshare.go:80",
+      "sdk_method": "BetaOrganizationPluginShareService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_list_plugin_shares_v1_organizations_plugins__plugin_id__shares_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/plugins/{}/versions/{}",
+      "source": "betaorganizationpluginversion.go:133",
+      "sdk_method": "BetaOrganizationPluginVersionService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_plugin_version_v1_organizations_plugins__plugin_id__versions__version__get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/plugins/{}/versions",
+      "source": "betaorganizationpluginversion.go:172",
+      "sdk_method": "BetaOrganizationPluginVersionService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_list_plugin_versions_v1_organizations_plugins__plugin_id__versions_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/plugins/{}/versions/{}/content",
+      "source": "betaorganizationpluginversion.go:254",
+      "sdk_method": "BetaOrganizationPluginVersionService.Download",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_plugin_version_content_v1_organizations_plugins__plugin_id__versions__version__content_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/rate_limits",
+      "source": "betaorganizationratelimit.go:51",
+      "sdk_method": "BetaOrganizationRateLimitService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_org_rate_limits_v1_organizations_rate_limits_get",
+        "get_org_rate_limits_v1_organizations_rate_limits_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/rbac_groups",
+      "source": "betaorganizationrbacgroup.go:49",
+      "sdk_method": "BetaOrganizationRBACGroupService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_rbac_group_v1_organizations_rbac_groups_post",
+        "create_rbac_group_v1_organizations_rbac_groups_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/rbac_groups/{}",
+      "source": "betaorganizationrbacgroup.go:64",
+      "sdk_method": "BetaOrganizationRBACGroupService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_rbac_group_v1_organizations_rbac_groups__group_id__get",
+        "get_rbac_group_v1_organizations_rbac_groups__group_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/rbac_groups/{}",
+      "source": "betaorganizationrbacgroup.go:81",
+      "sdk_method": "BetaOrganizationRBACGroupService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_rbac_group_v1_organizations_rbac_groups__group_id__post",
+        "update_rbac_group_v1_organizations_rbac_groups__group_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/rbac_groups",
+      "source": "betaorganizationrbacgroup.go:94",
+      "sdk_method": "BetaOrganizationRBACGroupService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_rbac_groups_v1_organizations_rbac_groups_get",
+        "list_rbac_groups_v1_organizations_rbac_groups_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/rbac_groups/{}",
+      "source": "betaorganizationrbacgroup.go:126",
+      "sdk_method": "BetaOrganizationRBACGroupService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_rbac_group_v1_organizations_rbac_groups__group_id__delete",
+        "delete_rbac_group_v1_organizations_rbac_groups__group_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/rbac_groups/{}/members",
+      "source": "betaorganizationrbacgroupmember.go:52",
+      "sdk_method": "BetaOrganizationRBACGroupMemberService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_rbac_group_members_v1_organizations_rbac_groups__group_id__members_get",
+        "list_rbac_group_members_v1_organizations_rbac_groups__group_id__members_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/rbac_groups/{}/members",
+      "source": "betaorganizationrbacgroupmember.go:84",
+      "sdk_method": "BetaOrganizationRBACGroupMemberService.Add",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "add_rbac_group_member_v1_organizations_rbac_groups__group_id__members_post",
+        "beta_add_rbac_group_member_v1_organizations_rbac_groups__group_id__members_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/rbac_groups/{}/members/{}",
+      "source": "betaorganizationrbacgroupmember.go:105",
+      "sdk_method": "BetaOrganizationRBACGroupMemberService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_remove_rbac_group_member_v1_organizations_rbac_groups__group_id__members__user_id__delete",
+        "remove_rbac_group_member_v1_organizations_rbac_groups__group_id__members__user_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/rbac_roles/{}",
+      "source": "betaorganizationrbacrole.go:52",
+      "sdk_method": "BetaOrganizationRBACRoleService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_rbac_role_v1_organizations_rbac_roles__role_id__get",
+        "get_rbac_role_v1_organizations_rbac_roles__role_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/rbac_roles",
+      "source": "betaorganizationrbacrole.go:65",
+      "sdk_method": "BetaOrganizationRBACRoleService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_rbac_roles_v1_organizations_rbac_roles_get",
+        "list_rbac_roles_v1_organizations_rbac_roles_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/rbac_roles/{}/permissions",
+      "source": "betaorganizationrbacrolepermission.go:53",
+      "sdk_method": "BetaOrganizationRBACRolePermissionService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_rbac_role_permissions_v1_organizations_rbac_roles__role_id__permissions_get",
+        "list_rbac_role_permissions_v1_organizations_rbac_roles__role_id__permissions_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/service_accounts",
+      "source": "betaorganizationserviceaccount.go:69",
+      "sdk_method": "BetaOrganizationServiceAccountService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_service_account_v1_organizations_service_accounts_post",
+        "create_service_account_v1_organizations_service_accounts_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/service_accounts/{}",
+      "source": "betaorganizationserviceaccount.go:97",
+      "sdk_method": "BetaOrganizationServiceAccountService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_service_account_v1_organizations_service_accounts__service_account_id__get",
+        "get_service_account_v1_organizations_service_accounts__service_account_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/service_accounts/{}",
+      "source": "betaorganizationserviceaccount.go:130",
+      "sdk_method": "BetaOrganizationServiceAccountService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_service_account_v1_organizations_service_accounts__service_account_id__post",
+        "update_service_account_v1_organizations_service_accounts__service_account_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/service_accounts",
+      "source": "betaorganizationserviceaccount.go:160",
+      "sdk_method": "BetaOrganizationServiceAccountService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_service_accounts_v1_organizations_service_accounts_get",
+        "list_service_accounts_v1_organizations_service_accounts_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/service_accounts/{}/archive",
+      "source": "betaorganizationserviceaccount.go:215",
+      "sdk_method": "BetaOrganizationServiceAccountService.Archive",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "archive_service_account_v1_organizations_service_accounts__service_account_id__archive_post",
+        "beta_archive_service_account_v1_organizations_service_accounts__service_account_id__archive_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/service_accounts/{}/workspaces",
+      "source": "betaorganizationserviceaccountworkspace.go:78",
+      "sdk_method": "BetaOrganizationServiceAccountWorkspaceService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_workspaces_for_service_account_v1_organizations_service_accounts__service_account_id__workspaces_get",
+        "list_workspaces_for_service_account_v1_organizations_service_accounts__service_account_id__workspaces_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/service_accounts/{}/workspaces",
+      "source": "betaorganizationserviceaccountworkspace.go:142",
+      "sdk_method": "BetaOrganizationServiceAccountWorkspaceService.Add",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "add_workspace_to_service_account_v1_organizations_service_accounts__service_account_id__workspaces_post",
+        "beta_add_workspace_to_service_account_v1_organizations_service_accounts__service_account_id__workspaces_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/service_accounts/{}/workspaces/{}",
+      "source": "betaorganizationserviceaccountworkspace.go:182",
+      "sdk_method": "BetaOrganizationServiceAccountWorkspaceService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_remove_workspace_from_service_account_v1_organizations_service_accounts__service_account_id__workspaces__workspace_id__delete",
+        "remove_workspace_from_service_account_v1_organizations_service_accounts__service_account_id__workspaces__workspace_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/spend_limits/{}",
+      "source": "betaorganizationspendlimit.go:55",
+      "sdk_method": "BetaOrganizationSpendLimitService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_spend_limit_v1_organizations_spend_limits__spend_limit_id__get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/spend_limits",
+      "source": "betaorganizationspendlimit.go:81",
+      "sdk_method": "BetaOrganizationSpendLimitService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_list_spend_limits_v1_organizations_spend_limits_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/spend_limits/{}",
+      "source": "betaorganizationspendlimit.go:119",
+      "sdk_method": "BetaOrganizationSpendLimitService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_delete_spend_limit_v1_organizations_spend_limits__spend_limit_id__delete",
+      "effects": [
+        "admin",
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/spend_limits",
+      "source": "betaorganizationspendlimit.go:145",
+      "sdk_method": "BetaOrganizationSpendLimitService.Set",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_set_spend_limit_v1_organizations_spend_limits_post",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/spend_limits/effective",
+      "source": "betaorganizationspendlimiteffective.go:46",
+      "sdk_method": "BetaOrganizationSpendLimitEffectiveService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_effective_spend_limits_v1_organizations_spend_limits_effective_get",
+        "list_effective_spend_limits_v1_organizations_spend_limits_effective_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/spend_limit_increase_requests/{}",
+      "source": "betaorganizationspendlimitincreaserequest.go:53",
+      "sdk_method": "BetaOrganizationSpendLimitIncreaseRequestService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_spend_limit_increase_request_v1_organizations_spend_limit_increase_requests__spend_limit_increase_request_id__get",
+        "get_spend_limit_increase_request_v1_organizations_spend_limit_increase_requests__spend_limit_increase_request_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/spend_limit_increase_requests",
+      "source": "betaorganizationspendlimitincreaserequest.go:67",
+      "sdk_method": "BetaOrganizationSpendLimitIncreaseRequestService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_spend_limit_increase_requests_v1_organizations_spend_limit_increase_requests_get",
+        "list_spend_limit_increase_requests_v1_organizations_spend_limit_increase_requests_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/spend_limit_increase_requests/{}/approve",
+      "source": "betaorganizationspendlimitincreaserequest.go:100",
+      "sdk_method": "BetaOrganizationSpendLimitIncreaseRequestService.Approve",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "approve_spend_limit_increase_request_v1_organizations_spend_limit_increase_requests__spend_limit_increase_request_id__approve_post",
+        "beta_approve_spend_limit_increase_request_v1_organizations_spend_limit_increase_requests__spend_limit_increase_request_id__approve_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/spend_limit_increase_requests/{}/deny",
+      "source": "betaorganizationspendlimitincreaserequest.go:116",
+      "sdk_method": "BetaOrganizationSpendLimitIncreaseRequestService.Deny",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_deny_spend_limit_increase_request_v1_organizations_spend_limit_increase_requests__spend_limit_increase_request_id__deny_post",
+        "deny_spend_limit_increase_request_v1_organizations_spend_limit_increase_requests__spend_limit_increase_request_id__deny_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/telemetry_destinations",
+      "source": "betaorganizationtelemetrydestination.go:68",
+      "sdk_method": "BetaOrganizationTelemetryDestinationService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateTelemetryDestination",
+      "effects": [
+        "admin",
+        "share"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/telemetry_destinations/{}",
+      "source": "betaorganizationtelemetrydestination.go:96",
+      "sdk_method": "BetaOrganizationTelemetryDestinationService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetTelemetryDestination",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/telemetry_destinations/{}",
+      "source": "betaorganizationtelemetrydestination.go:134",
+      "sdk_method": "BetaOrganizationTelemetryDestinationService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaUpdateTelemetryDestination",
+      "effects": [
+        "admin",
+        "share"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/telemetry_destinations",
+      "source": "betaorganizationtelemetrydestination.go:160",
+      "sdk_method": "BetaOrganizationTelemetryDestinationService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListTelemetryDestinations",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/telemetry_destinations/{}",
+      "source": "betaorganizationtelemetrydestination.go:210",
+      "sdk_method": "BetaOrganizationTelemetryDestinationService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaDeleteTelemetryDestination",
+      "effects": [
+        "admin",
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/telemetry_destinations/{}/test",
+      "source": "betaorganizationtelemetrydestination.go:241",
+      "sdk_method": "BetaOrganizationTelemetryDestinationService.Test",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaTestTelemetryDestination",
+      "effects": [
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/telemetry_destinations/{}/workspaces",
+      "source": "betaorganizationtelemetrydestinationworkspace.go:69",
+      "sdk_method": "BetaOrganizationTelemetryDestinationWorkspaceService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListTelemetryDestinationWorkspaces",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/telemetry_destinations/{}/workspaces/{}",
+      "source": "betaorganizationtelemetrydestinationworkspace.go:130",
+      "sdk_method": "BetaOrganizationTelemetryDestinationWorkspaceService.Add",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaAddTelemetryDestinationWorkspace",
+      "effects": [
+        "admin",
+        "share"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/telemetry_destinations/{}/workspaces/{}",
+      "source": "betaorganizationtelemetrydestinationworkspace.go:168",
+      "sdk_method": "BetaOrganizationTelemetryDestinationWorkspaceService.Remove",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaRemoveTelemetryDestinationWorkspace",
+      "effects": [
+        "admin",
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/users/{}",
+      "source": "betaorganizationuser.go:48",
+      "sdk_method": "BetaOrganizationUserService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_user_v1_organizations_users__user_id__get",
+        "get_user_v1_organizations_users__user_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/users/{}",
+      "source": "betaorganizationuser.go:61",
+      "sdk_method": "BetaOrganizationUserService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_user_v1_organizations_users__user_id__post",
+        "update_user_v1_organizations_users__user_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/users",
+      "source": "betaorganizationuser.go:72",
+      "sdk_method": "BetaOrganizationUserService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_users_v1_organizations_users_get",
+        "list_users_v1_organizations_users_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/users/{}",
+      "source": "betaorganizationuser.go:98",
+      "sdk_method": "BetaOrganizationUserService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_remove_user_v1_organizations_users__user_id__delete",
+        "remove_user_v1_organizations_users__user_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/webhooks",
+      "source": "betaorganizationwebhook.go:70",
+      "sdk_method": "BetaOrganizationWebhookService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_create_organization_webhook_endpoint_v1_organizations_webhooks_post",
+      "effects": [
+        "admin",
+        "share"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/webhooks/{}",
+      "source": "betaorganizationwebhook.go:101",
+      "sdk_method": "BetaOrganizationWebhookService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_get_organization_webhook_endpoint_v1_organizations_webhooks__webhook_endpoint_id__get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/webhooks/{}",
+      "source": "betaorganizationwebhook.go:132",
+      "sdk_method": "BetaOrganizationWebhookService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_update_organization_webhook_endpoint_v1_organizations_webhooks__webhook_endpoint_id__post",
+      "effects": [
+        "admin",
+        "share"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/webhooks",
+      "source": "betaorganizationwebhook.go:164",
+      "sdk_method": "BetaOrganizationWebhookService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_list_organization_webhook_endpoints_v1_organizations_webhooks_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/webhooks/{}",
+      "source": "betaorganizationwebhook.go:219",
+      "sdk_method": "BetaOrganizationWebhookService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_delete_organization_webhook_endpoint_v1_organizations_webhooks__webhook_endpoint_id__delete",
+      "effects": [
+        "admin",
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/webhooks/{}/regenerate_signing_secret",
+      "source": "betaorganizationwebhook.go:251",
+      "sdk_method": "BetaOrganizationWebhookService.RegenerateSigningSecret",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_regenerate_organization_webhook_endpoint_signing_secret_v1_organizations_webhooks__webhook_endpoint_id__regenerate_signing_secret_post",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces",
+      "source": "betaorganizationworkspace.go:62",
+      "sdk_method": "BetaOrganizationWorkspaceService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_workspace_v1_organizations_workspaces_post",
+        "create_workspace_v1_organizations_workspaces_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}",
+      "source": "betaorganizationworkspace.go:75",
+      "sdk_method": "BetaOrganizationWorkspaceService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_workspace_v1_organizations_workspaces__workspace_id__get",
+        "get_workspace_v1_organizations_workspaces__workspace_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}",
+      "source": "betaorganizationworkspace.go:88",
+      "sdk_method": "BetaOrganizationWorkspaceService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_workspace_v1_organizations_workspaces__workspace_id__post",
+        "update_workspace_v1_organizations_workspaces__workspace_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces",
+      "source": "betaorganizationworkspace.go:99",
+      "sdk_method": "BetaOrganizationWorkspaceService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_workspaces_v1_organizations_workspaces_get",
+        "list_workspaces_v1_organizations_workspaces_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/archive",
+      "source": "betaorganizationworkspace.go:125",
+      "sdk_method": "BetaOrganizationWorkspaceService.Archive",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "archive_workspace_v1_organizations_workspaces__workspace_id__archive_post",
+        "beta_archive_workspace_v1_organizations_workspaces__workspace_id__archive_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}/members/{}",
+      "source": "betaorganizationworkspacemember.go:51",
+      "sdk_method": "BetaOrganizationWorkspaceMemberService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__get",
+        "get_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/members/{}",
+      "source": "betaorganizationworkspacemember.go:68",
+      "sdk_method": "BetaOrganizationWorkspaceMemberService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__post",
+        "update_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}/members",
+      "source": "betaorganizationworkspacemember.go:83",
+      "sdk_method": "BetaOrganizationWorkspaceMemberService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_workspace_members_v1_organizations_workspaces__workspace_id__members_get",
+        "list_workspace_members_v1_organizations_workspaces__workspace_id__members_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/members",
+      "source": "betaorganizationworkspacemember.go:109",
+      "sdk_method": "BetaOrganizationWorkspaceMemberService.Add",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_workspace_member_v1_organizations_workspaces__workspace_id__members_post",
+        "create_workspace_member_v1_organizations_workspaces__workspace_id__members_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/workspaces/{}/members/{}",
+      "source": "betaorganizationworkspacemember.go:126",
+      "sdk_method": "BetaOrganizationWorkspaceMemberService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__delete",
+        "delete_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/rate_limits/{}",
+      "source": "betaorganizationworkspaceratelimit.go:62",
+      "sdk_method": "BetaOrganizationWorkspaceRateLimitService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_workspace_rate_limits_v1_organizations_workspaces__workspace_id__rate_limits__rate_limit_id__post",
+        "update_workspace_rate_limits_v1_organizations_workspaces__workspace_id__rate_limits__rate_limit_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}/rate_limits",
+      "source": "betaorganizationworkspaceratelimit.go:86",
+      "sdk_method": "BetaOrganizationWorkspaceRateLimitService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_workspace_rate_limits_v1_organizations_workspaces__workspace_id__rate_limits_get",
+        "get_workspace_rate_limits_v1_organizations_workspaces__workspace_id__rate_limits_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}/service_accounts/{}",
+      "source": "betaorganizationworkspaceserviceaccount.go:74",
+      "sdk_method": "BetaOrganizationWorkspaceServiceAccountService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__get",
+        "get_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/service_accounts/{}",
+      "source": "betaorganizationworkspaceserviceaccount.go:112",
+      "sdk_method": "BetaOrganizationWorkspaceServiceAccountService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__post",
+        "update_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}/service_accounts",
+      "source": "betaorganizationworkspaceserviceaccount.go:148",
+      "sdk_method": "BetaOrganizationWorkspaceServiceAccountService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_service_account_workspace_members_v1_organizations_workspaces__workspace_id__service_accounts_get",
+        "list_service_account_workspace_members_v1_organizations_workspaces__workspace_id__service_accounts_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/service_accounts",
+      "source": "betaorganizationworkspaceserviceaccount.go:208",
+      "sdk_method": "BetaOrganizationWorkspaceServiceAccountService.Add",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts_post",
+        "create_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/workspaces/{}/service_accounts/{}",
+      "source": "betaorganizationworkspaceserviceaccount.go:246",
+      "sdk_method": "BetaOrganizationWorkspaceServiceAccountService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__delete",
+        "delete_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/sessions",
+      "source": "betasession.go:67",
+      "sdk_method": "BetaSessionService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateSession",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/sessions/{}",
+      "source": "betasession.go:94",
+      "sdk_method": "BetaSessionService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetSession",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/sessions/{}",
+      "source": "betasession.go:121",
+      "sdk_method": "BetaSessionService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaUpdateSession",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/sessions",
+      "source": "betasession.go:145",
+      "sdk_method": "BetaSessionService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListSessions",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/sessions/{}",
+      "source": "betasession.go:185",
+      "sdk_method": "BetaSessionService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaDeleteSession",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/sessions/{}/archive",
+      "source": "betasession.go:212",
+      "sdk_method": "BetaSessionService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaArchiveSession",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/sessions/{}/events",
+      "source": "betasessionevent.go:66",
+      "sdk_method": "BetaSessionEventService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListEvents",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/sessions/{}/events",
+      "source": "betasessionevent.go:106",
+      "sdk_method": "BetaSessionEventService.Send",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaSendEvents",
+      "effects": [
+        "execute",
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/sessions/{}/events/stream",
+      "source": "betasessionevent.go:137",
+      "sdk_method": "BetaSessionEventService.StreamEvents",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaStreamSessionEvents",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/sessions/{}/resources/{}",
+      "source": "betasessionresource.go:68",
+      "sdk_method": "BetaSessionResourceService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetResource",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/sessions/{}/resources/{}",
+      "source": "betasessionresource.go:99",
+      "sdk_method": "BetaSessionResourceService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaUpdateResource",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/sessions/{}/resources",
+      "source": "betasessionresource.go:127",
+      "sdk_method": "BetaSessionResourceService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListResources",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/sessions/{}/resources/{}",
+      "source": "betasessionresource.go:171",
+      "sdk_method": "BetaSessionResourceService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaDeleteResource",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/sessions/{}/resources",
+      "source": "betasessionresource.go:198",
+      "sdk_method": "BetaSessionResourceService.Add",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaAddResource",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/sessions/{}/threads/{}",
+      "source": "betasessionthread.go:70",
+      "sdk_method": "BetaSessionThreadService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetSessionThread",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/sessions/{}/threads",
+      "source": "betasessionthread.go:98",
+      "sdk_method": "BetaSessionThreadService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListSessionThreads",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/sessions/{}/threads/{}/archive",
+      "source": "betasessionthread.go:142",
+      "sdk_method": "BetaSessionThreadService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaArchiveSessionThread",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/sessions/{}/threads/{}/events",
+      "source": "betasessionthreadevent.go:65",
+      "sdk_method": "BetaSessionThreadEventService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListSessionThreadEvents",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/sessions/{}/threads/{}/stream",
+      "source": "betasessionthreadevent.go:113",
+      "sdk_method": "BetaSessionThreadEventService.StreamEvents",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaStreamSessionThreadEvents",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/skills",
+      "source": "betaskill.go:64",
+      "sdk_method": "BetaSkillService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_skill_v1_skills_post",
+        "create_skill_v1_skills_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/skills/{}",
+      "source": "betaskill.go:90",
+      "sdk_method": "BetaSkillService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_skill_v1_skills__skill_id__get",
+        "get_skill_v1_skills__skill_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/skills",
+      "source": "betaskill.go:114",
+      "sdk_method": "BetaSkillService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_skills_v1_skills_get",
+        "list_skills_v1_skills_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/skills/{}",
+      "source": "betaskill.go:153",
+      "sdk_method": "BetaSkillService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_skill_v1_skills__skill_id__delete",
+        "delete_skill_v1_skills__skill_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/skills/{}/versions",
+      "source": "betaskillversion.go:66",
+      "sdk_method": "BetaSkillVersionService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_skill_version_v1_skills__skill_id__versions_post",
+        "create_skill_version_v1_skills__skill_id__versions_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/skills/{}/versions/{}",
+      "source": "betaskillversion.go:96",
+      "sdk_method": "BetaSkillVersionService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_skill_version_v1_skills__skill_id__versions__version__get",
+        "get_skill_version_v1_skills__skill_id__versions__version__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/skills/{}/versions",
+      "source": "betaskillversion.go:124",
+      "sdk_method": "BetaSkillVersionService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_skill_versions_v1_skills__skill_id__versions_get",
+        "list_skill_versions_v1_skills__skill_id__versions_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/skills/{}/versions/{}",
+      "source": "betaskillversion.go:167",
+      "sdk_method": "BetaSkillVersionService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_skill_version_v1_skills__skill_id__versions__version__delete",
+        "delete_skill_version_v1_skills__skill_id__versions__version__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/skills/{}/versions/{}/content",
+      "source": "betaskillversion.go:198",
+      "sdk_method": "BetaSkillVersionService.Download",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "beta_download_skill_version_content_v1_skills__skill_id__versions__version__content_get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/tunnels",
+      "source": "betatunnel.go:68",
+      "sdk_method": "BetaTunnelService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateTunnel",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/tunnels/{}",
+      "source": "betatunnel.go:100",
+      "sdk_method": "BetaTunnelService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetTunnel",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/tunnels",
+      "source": "betatunnel.go:130",
+      "sdk_method": "BetaTunnelService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListTunnels",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/tunnels/{}/archive",
+      "source": "betatunnel.go:184",
+      "sdk_method": "BetaTunnelService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaArchiveTunnel",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/tunnels/{}/reveal_token",
+      "source": "betatunnel.go:219",
+      "sdk_method": "BetaTunnelService.RevealToken",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaRevealTunnelToken",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/tunnels/{}/rotate_token",
+      "source": "betatunnel.go:253",
+      "sdk_method": "BetaTunnelService.RotateToken",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaRotateTunnelToken",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/tunnels/{}/certificates",
+      "source": "betatunnelcertificate.go:70",
+      "sdk_method": "BetaTunnelCertificateService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateTunnelCertificate",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/tunnels/{}/certificates/{}",
+      "source": "betatunnelcertificate.go:106",
+      "sdk_method": "BetaTunnelCertificateService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetTunnelCertificate",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/tunnels/{}/certificates",
+      "source": "betatunnelcertificate.go:140",
+      "sdk_method": "BetaTunnelCertificateService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListTunnelCertificates",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/tunnels/{}/certificates/{}/archive",
+      "source": "betatunnelcertificate.go:198",
+      "sdk_method": "BetaTunnelCertificateService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaArchiveTunnelCertificate",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/user_profiles",
+      "source": "betauserprofile.go:61",
+      "sdk_method": "BetaUserProfileService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaCreateUserProfile",
+        "CreateUserProfile"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/user_profiles/{}",
+      "source": "betauserprofile.go:88",
+      "sdk_method": "BetaUserProfileService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaGetUserProfile",
+        "GetUserProfile"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/user_profiles/{}",
+      "source": "betauserprofile.go:115",
+      "sdk_method": "BetaUserProfileService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaUpdateUserProfile",
+        "UpdateUserProfile"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/user_profiles",
+      "source": "betauserprofile.go:139",
+      "sdk_method": "BetaUserProfileService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaListUserProfiles",
+        "ListUserProfiles"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/user_profiles/{}",
+      "source": "betauserprofile.go:179",
+      "sdk_method": "BetaUserProfileService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaDeleteUserProfile",
+        "DeleteUserProfile"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/user_profiles/{}/enrollment_url",
+      "source": "betauserprofile.go:206",
+      "sdk_method": "BetaUserProfileService.NewEnrollmentURL",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateEnrollmentUrl",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/user_profiles/{}/action_urls",
+      "source": "betauserprofileactionurl.go:62",
+      "sdk_method": "BetaUserProfileActionURLService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaCreateUserProfileActionUrl",
+        "CreateUserProfileActionUrl"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/vaults",
+      "source": "betavault.go:60",
+      "sdk_method": "BetaVaultService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateVault",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/vaults/{}",
+      "source": "betavault.go:87",
+      "sdk_method": "BetaVaultService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetVault",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/vaults/{}",
+      "source": "betavault.go:114",
+      "sdk_method": "BetaVaultService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaUpdateVault",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/vaults",
+      "source": "betavault.go:138",
+      "sdk_method": "BetaVaultService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListVaults",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/vaults/{}",
+      "source": "betavault.go:178",
+      "sdk_method": "BetaVaultService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaDeleteVault",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/vaults/{}/archive",
+      "source": "betavault.go:205",
+      "sdk_method": "BetaVaultService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaArchiveVault",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/vaults/{}/credentials",
+      "source": "betavaultcredential.go:63",
+      "sdk_method": "BetaVaultCredentialService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaCreateCredential",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/vaults/{}/credentials/{}",
+      "source": "betavaultcredential.go:94",
+      "sdk_method": "BetaVaultCredentialService.Get",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaGetCredential",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/vaults/{}/credentials/{}",
+      "source": "betavaultcredential.go:125",
+      "sdk_method": "BetaVaultCredentialService.Update",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaUpdateCredential",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/vaults/{}/credentials",
+      "source": "betavaultcredential.go:153",
+      "sdk_method": "BetaVaultCredentialService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaListCredentials",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/vaults/{}/credentials/{}",
+      "source": "betavaultcredential.go:197",
+      "sdk_method": "BetaVaultCredentialService.Delete",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaDeleteCredential",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/vaults/{}/credentials/{}/archive",
+      "source": "betavaultcredential.go:228",
+      "sdk_method": "BetaVaultCredentialService.Archive",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaArchiveCredential",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/vaults/{}/credentials/{}/mcp_oauth_validate",
+      "source": "betavaultcredential.go:259",
+      "sdk_method": "BetaVaultCredentialService.MCPOAuthValidate",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "BetaValidateCredential",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/complete",
+      "source": "completion.go:66",
+      "sdk_method": "CompletionService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "complete_post",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/complete",
+      "source": "completion.go:105",
+      "sdk_method": "CompletionService.NewStreaming",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "complete_post",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/files",
+      "source": "file.go:53",
+      "sdk_method": "FileService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_files_v1_files_get",
+        "list_files_v1_files_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/files/{}",
+      "source": "file.go:82",
+      "sdk_method": "FileService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_file_v1_files__file_id__delete",
+        "delete_file_v1_files__file_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/files/{}/content",
+      "source": "file.go:99",
+      "sdk_method": "FileService.Download",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_download_file_v1_files__file_id__content_get",
+        "download_file_v1_files__file_id__content_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/files/{}",
+      "source": "file.go:115",
+      "sdk_method": "FileService.GetMetadata",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_file_metadata_v1_files__file_id__get",
+        "get_file_metadata_v1_files__file_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/files",
+      "source": "file.go:127",
+      "sdk_method": "FileService.Upload",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_upload_file_v1_files_post",
+        "upload_file_v1_files_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/messages",
+      "source": "message.go:72",
+      "sdk_method": "MessageService.New",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "messages.create",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/messages",
+      "source": "message.go:102",
+      "sdk_method": "MessageService.NewStreaming",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "messages.create",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/messages/count_tokens",
+      "source": "message.go:123",
+      "sdk_method": "MessageService.CountTokens",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "messages.count_tokens",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/messages/batches",
+      "source": "messagebatch.go:60",
+      "sdk_method": "MessageBatchService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_post",
+        "message_batches_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/messages/batches/{}",
+      "source": "messagebatch.go:81",
+      "sdk_method": "MessageBatchService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_retrieve",
+        "message_batches_retrieve"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/messages/batches",
+      "source": "messagebatch.go:99",
+      "sdk_method": "MessageBatchService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_list",
+        "message_batches_list"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/messages/batches/{}",
+      "source": "messagebatch.go:138",
+      "sdk_method": "MessageBatchService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_delete",
+        "message_batches_delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/messages/batches/{}/cancel",
+      "source": "messagebatch.go:165",
+      "sdk_method": "MessageBatchService.Cancel",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_cancel",
+        "message_batches_cancel"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/messages/batches/{}/results",
+      "source": "messagebatch.go:193",
+      "sdk_method": "MessageBatchService.ResultsStreaming",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_message_batches_results",
+        "message_batches_results"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/models/{}",
+      "source": "model.go:65",
+      "sdk_method": "ModelService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_models_get",
+        "models_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/models",
+      "source": "model.go:92",
+      "sdk_method": "ModelService.List",
+      "preset": "anthropic",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/me",
+      "source": "organization.go:56",
+      "sdk_method": "OrganizationService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_current_organization_v1_organizations_me_get",
+        "get_current_organization_v1_organizations_me_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/api_keys/{}",
+      "source": "organizationapikey.go:49",
+      "sdk_method": "OrganizationAPIKeyService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_api_key_v1_organizations_api_keys__api_key_id__get",
+        "get_api_key_v1_organizations_api_keys__api_key_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/api_keys/{}",
+      "source": "organizationapikey.go:62",
+      "sdk_method": "OrganizationAPIKeyService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_api_key_v1_organizations_api_keys__api_key_id__post",
+        "update_api_key_v1_organizations_api_keys__api_key_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/api_keys",
+      "source": "organizationapikey.go:73",
+      "sdk_method": "OrganizationAPIKeyService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_api_keys_v1_organizations_api_keys_get",
+        "list_api_keys_v1_organizations_api_keys_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/compliance_settings",
+      "source": "organizationcompliancesetting.go:45",
+      "sdk_method": "OrganizationComplianceSettingService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_compliance_settings_v1_organizations_compliance_settings_get",
+        "get_compliance_settings_v1_organizations_compliance_settings_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/compliance_settings",
+      "source": "organizationcompliancesetting.go:66",
+      "sdk_method": "OrganizationComplianceSettingService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_compliance_settings_v1_organizations_compliance_settings_post",
+        "update_compliance_settings_v1_organizations_compliance_settings_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/external_keys",
+      "source": "organizationexternalkey.go:46",
+      "sdk_method": "OrganizationExternalKeyService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_external_key_v1_organizations_external_keys_post",
+        "create_external_key_v1_organizations_external_keys_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/external_keys/{}",
+      "source": "organizationexternalkey.go:59",
+      "sdk_method": "OrganizationExternalKeyService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_external_key_v1_organizations_external_keys__external_key_id__get",
+        "get_external_key_v1_organizations_external_keys__external_key_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/external_keys/{}",
+      "source": "organizationexternalkey.go:76",
+      "sdk_method": "OrganizationExternalKeyService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_external_key_v1_organizations_external_keys__external_key_id__post",
+        "update_external_key_v1_organizations_external_keys__external_key_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/external_keys",
+      "source": "organizationexternalkey.go:90",
+      "sdk_method": "OrganizationExternalKeyService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_external_keys_v1_organizations_external_keys_get",
+        "list_external_keys_v1_organizations_external_keys_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/external_keys/{}",
+      "source": "organizationexternalkey.go:121",
+      "sdk_method": "OrganizationExternalKeyService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_external_key_v1_organizations_external_keys__external_key_id__delete",
+        "delete_external_key_v1_organizations_external_keys__external_key_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/external_keys/{}/validate",
+      "source": "organizationexternalkey.go:139",
+      "sdk_method": "OrganizationExternalKeyService.Validate",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_validate_external_key_v1_organizations_external_keys__external_key_id__validate_post",
+        "validate_external_key_v1_organizations_external_keys__external_key_id__validate_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_issuers",
+      "source": "organizationfederationissuer.go:61",
+      "sdk_method": "OrganizationFederationIssuerService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_federation_issuer_v1_organizations_federation_issuers_post",
+        "create_federation_issuer_v1_organizations_federation_issuers_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/federation_issuers/{}",
+      "source": "organizationfederationissuer.go:79",
+      "sdk_method": "OrganizationFederationIssuerService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__get",
+        "get_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_issuers/{}",
+      "source": "organizationfederationissuer.go:103",
+      "sdk_method": "OrganizationFederationIssuerService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__post",
+        "update_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/federation_issuers",
+      "source": "organizationfederationissuer.go:121",
+      "sdk_method": "OrganizationFederationIssuerService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_federation_issuers_v1_organizations_federation_issuers_get",
+        "list_federation_issuers_v1_organizations_federation_issuers_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_issuers/{}/archive",
+      "source": "organizationfederationissuer.go:164",
+      "sdk_method": "OrganizationFederationIssuerService.Archive",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "archive_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__archive_post",
+        "beta_archive_federation_issuer_v1_organizations_federation_issuers__federation_issuer_id__archive_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_rules",
+      "source": "organizationfederationrule.go:65",
+      "sdk_method": "OrganizationFederationRuleService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_federation_rule_v1_organizations_federation_rules_post",
+        "create_federation_rule_v1_organizations_federation_rules_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/federation_rules/{}",
+      "source": "organizationfederationrule.go:83",
+      "sdk_method": "OrganizationFederationRuleService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_federation_rule_v1_organizations_federation_rules__federation_rule_id__get",
+        "get_federation_rule_v1_organizations_federation_rules__federation_rule_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_rules/{}",
+      "source": "organizationfederationrule.go:116",
+      "sdk_method": "OrganizationFederationRuleService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_federation_rule_v1_organizations_federation_rules__federation_rule_id__post",
+        "update_federation_rule_v1_organizations_federation_rules__federation_rule_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/federation_rules",
+      "source": "organizationfederationrule.go:135",
+      "sdk_method": "OrganizationFederationRuleService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_federation_rules_v1_organizations_federation_rules_get",
+        "list_federation_rules_v1_organizations_federation_rules_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_rules/{}/archive",
+      "source": "organizationfederationrule.go:181",
+      "sdk_method": "OrganizationFederationRuleService.Archive",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "archive_federation_rule_v1_organizations_federation_rules__federation_rule_id__archive_post",
+        "beta_archive_federation_rule_v1_organizations_federation_rules__federation_rule_id__archive_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/federation_rules/{}/workspaces",
+      "source": "organizationfederationruleworkspace.go:61",
+      "sdk_method": "OrganizationFederationRuleWorkspaceService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_federation_rule_workspaces_v1_organizations_federation_rules__federation_rule_id__workspaces_get",
+        "list_federation_rule_workspaces_v1_organizations_federation_rules__federation_rule_id__workspaces_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/federation_rules/{}/workspaces",
+      "source": "organizationfederationruleworkspace.go:111",
+      "sdk_method": "OrganizationFederationRuleWorkspaceService.Add",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "add_federation_rule_workspace_v1_organizations_federation_rules__federation_rule_id__workspaces_post",
+        "beta_add_federation_rule_workspace_v1_organizations_federation_rules__federation_rule_id__workspaces_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/federation_rules/{}/workspaces/{}",
+      "source": "organizationfederationruleworkspace.go:137",
+      "sdk_method": "OrganizationFederationRuleWorkspaceService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_remove_federation_rule_workspace_v1_organizations_federation_rules__federation_rule_id__workspaces__workspace_id__delete",
+        "remove_federation_rule_workspace_v1_organizations_federation_rules__federation_rule_id__workspaces__workspace_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/invites",
+      "source": "organizationinvite.go:49",
+      "sdk_method": "OrganizationInviteService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_invite_v1_organizations_invites_post",
+        "create_invite_v1_organizations_invites_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/invites/{}",
+      "source": "organizationinvite.go:62",
+      "sdk_method": "OrganizationInviteService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_invite_v1_organizations_invites__invite_id__get",
+        "get_invite_v1_organizations_invites__invite_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/invites",
+      "source": "organizationinvite.go:73",
+      "sdk_method": "OrganizationInviteService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_invites_v1_organizations_invites_get",
+        "list_invites_v1_organizations_invites_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/invites/{}",
+      "source": "organizationinvite.go:99",
+      "sdk_method": "OrganizationInviteService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_invite_v1_organizations_invites__invite_id__delete",
+        "delete_invite_v1_organizations_invites__invite_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/rate_limits",
+      "source": "organizationratelimit.go:51",
+      "sdk_method": "OrganizationRateLimitService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_org_rate_limits_v1_organizations_rate_limits_get",
+        "get_org_rate_limits_v1_organizations_rate_limits_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/service_accounts",
+      "source": "organizationserviceaccount.go:58",
+      "sdk_method": "OrganizationServiceAccountService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_service_account_v1_organizations_service_accounts_post",
+        "create_service_account_v1_organizations_service_accounts_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/service_accounts/{}",
+      "source": "organizationserviceaccount.go:76",
+      "sdk_method": "OrganizationServiceAccountService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_service_account_v1_organizations_service_accounts__service_account_id__get",
+        "get_service_account_v1_organizations_service_accounts__service_account_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/service_accounts/{}",
+      "source": "organizationserviceaccount.go:99",
+      "sdk_method": "OrganizationServiceAccountService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_service_account_v1_organizations_service_accounts__service_account_id__post",
+        "update_service_account_v1_organizations_service_accounts__service_account_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/service_accounts",
+      "source": "organizationserviceaccount.go:119",
+      "sdk_method": "OrganizationServiceAccountService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_service_accounts_v1_organizations_service_accounts_get",
+        "list_service_accounts_v1_organizations_service_accounts_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/service_accounts/{}/archive",
+      "source": "organizationserviceaccount.go:164",
+      "sdk_method": "OrganizationServiceAccountService.Archive",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "archive_service_account_v1_organizations_service_accounts__service_account_id__archive_post",
+        "beta_archive_service_account_v1_organizations_service_accounts__service_account_id__archive_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/service_accounts/{}/workspaces",
+      "source": "organizationserviceaccountworkspace.go:67",
+      "sdk_method": "OrganizationServiceAccountWorkspaceService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_workspaces_for_service_account_v1_organizations_service_accounts__service_account_id__workspaces_get",
+        "list_workspaces_for_service_account_v1_organizations_service_accounts__service_account_id__workspaces_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/service_accounts/{}/workspaces",
+      "source": "organizationserviceaccountworkspace.go:121",
+      "sdk_method": "OrganizationServiceAccountWorkspaceService.Add",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "add_workspace_to_service_account_v1_organizations_service_accounts__service_account_id__workspaces_post",
+        "beta_add_workspace_to_service_account_v1_organizations_service_accounts__service_account_id__workspaces_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/service_accounts/{}/workspaces/{}",
+      "source": "organizationserviceaccountworkspace.go:151",
+      "sdk_method": "OrganizationServiceAccountWorkspaceService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_remove_workspace_from_service_account_v1_organizations_service_accounts__service_account_id__workspaces__workspace_id__delete",
+        "remove_workspace_from_service_account_v1_organizations_service_accounts__service_account_id__workspaces__workspace_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/users/{}",
+      "source": "organizationuser.go:48",
+      "sdk_method": "OrganizationUserService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_user_v1_organizations_users__user_id__get",
+        "get_user_v1_organizations_users__user_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/users/{}",
+      "source": "organizationuser.go:61",
+      "sdk_method": "OrganizationUserService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_user_v1_organizations_users__user_id__post",
+        "update_user_v1_organizations_users__user_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/users",
+      "source": "organizationuser.go:72",
+      "sdk_method": "OrganizationUserService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_users_v1_organizations_users_get",
+        "list_users_v1_organizations_users_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/users/{}",
+      "source": "organizationuser.go:98",
+      "sdk_method": "OrganizationUserService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_remove_user_v1_organizations_users__user_id__delete",
+        "remove_user_v1_organizations_users__user_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces",
+      "source": "organizationworkspace.go:51",
+      "sdk_method": "OrganizationWorkspaceService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_workspace_v1_organizations_workspaces_post",
+        "create_workspace_v1_organizations_workspaces_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}",
+      "source": "organizationworkspace.go:64",
+      "sdk_method": "OrganizationWorkspaceService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_workspace_v1_organizations_workspaces__workspace_id__get",
+        "get_workspace_v1_organizations_workspaces__workspace_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}",
+      "source": "organizationworkspace.go:77",
+      "sdk_method": "OrganizationWorkspaceService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_workspace_v1_organizations_workspaces__workspace_id__post",
+        "update_workspace_v1_organizations_workspaces__workspace_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces",
+      "source": "organizationworkspace.go:88",
+      "sdk_method": "OrganizationWorkspaceService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_workspaces_v1_organizations_workspaces_get",
+        "list_workspaces_v1_organizations_workspaces_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/archive",
+      "source": "organizationworkspace.go:114",
+      "sdk_method": "OrganizationWorkspaceService.Archive",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "archive_workspace_v1_organizations_workspaces__workspace_id__archive_post",
+        "beta_archive_workspace_v1_organizations_workspaces__workspace_id__archive_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}/members/{}",
+      "source": "organizationworkspacemember.go:51",
+      "sdk_method": "OrganizationWorkspaceMemberService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__get",
+        "get_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/members/{}",
+      "source": "organizationworkspacemember.go:68",
+      "sdk_method": "OrganizationWorkspaceMemberService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__post",
+        "update_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}/members",
+      "source": "organizationworkspacemember.go:83",
+      "sdk_method": "OrganizationWorkspaceMemberService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_workspace_members_v1_organizations_workspaces__workspace_id__members_get",
+        "list_workspace_members_v1_organizations_workspaces__workspace_id__members_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/members",
+      "source": "organizationworkspacemember.go:109",
+      "sdk_method": "OrganizationWorkspaceMemberService.Add",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_workspace_member_v1_organizations_workspaces__workspace_id__members_post",
+        "create_workspace_member_v1_organizations_workspaces__workspace_id__members_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/workspaces/{}/members/{}",
+      "source": "organizationworkspacemember.go:126",
+      "sdk_method": "OrganizationWorkspaceMemberService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__delete",
+        "delete_workspace_member_v1_organizations_workspaces__workspace_id__members__user_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/rate_limits/{}",
+      "source": "organizationworkspaceratelimit.go:61",
+      "sdk_method": "OrganizationWorkspaceRateLimitService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_workspace_rate_limits_v1_organizations_workspaces__workspace_id__rate_limits__rate_limit_id__post",
+        "update_workspace_rate_limits_v1_organizations_workspaces__workspace_id__rate_limits__rate_limit_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}/rate_limits",
+      "source": "organizationworkspaceratelimit.go:85",
+      "sdk_method": "OrganizationWorkspaceRateLimitService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_workspace_rate_limits_v1_organizations_workspaces__workspace_id__rate_limits_get",
+        "get_workspace_rate_limits_v1_organizations_workspaces__workspace_id__rate_limits_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}/service_accounts/{}",
+      "source": "organizationworkspaceserviceaccount.go:63",
+      "sdk_method": "OrganizationWorkspaceServiceAccountService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__get",
+        "get_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/service_accounts/{}",
+      "source": "organizationworkspaceserviceaccount.go:91",
+      "sdk_method": "OrganizationWorkspaceServiceAccountService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_update_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__post",
+        "update_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/organizations/workspaces/{}/service_accounts",
+      "source": "organizationworkspaceserviceaccount.go:117",
+      "sdk_method": "OrganizationWorkspaceServiceAccountService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_service_account_workspace_members_v1_organizations_workspaces__workspace_id__service_accounts_get",
+        "list_service_account_workspace_members_v1_organizations_workspaces__workspace_id__service_accounts_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/workspaces/{}/service_accounts",
+      "source": "organizationworkspaceserviceaccount.go:167",
+      "sdk_method": "OrganizationWorkspaceServiceAccountService.Add",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts_post",
+        "create_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/organizations/workspaces/{}/service_accounts/{}",
+      "source": "organizationworkspaceserviceaccount.go:195",
+      "sdk_method": "OrganizationWorkspaceServiceAccountService.Remove",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__delete",
+        "delete_service_account_workspace_member_v1_organizations_workspaces__workspace_id__service_accounts__service_account_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/skills",
+      "source": "skill.go:53",
+      "sdk_method": "SkillService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_skill_v1_skills_post",
+        "create_skill_v1_skills_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/skills/{}",
+      "source": "skill.go:69",
+      "sdk_method": "SkillService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_skill_v1_skills__skill_id__get",
+        "get_skill_v1_skills__skill_id__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/skills",
+      "source": "skill.go:83",
+      "sdk_method": "SkillService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_skills_v1_skills_get",
+        "list_skills_v1_skills_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/skills/{}",
+      "source": "skill.go:112",
+      "sdk_method": "SkillService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_skill_v1_skills__skill_id__delete",
+        "delete_skill_v1_skills__skill_id__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/skills/{}/versions",
+      "source": "skillversion.go:55",
+      "sdk_method": "SkillVersionService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_create_skill_version_v1_skills__skill_id__versions_post",
+        "create_skill_version_v1_skills__skill_id__versions_post"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/skills/{}/versions/{}",
+      "source": "skillversion.go:75",
+      "sdk_method": "SkillVersionService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_get_skill_version_v1_skills__skill_id__versions__version__get",
+        "get_skill_version_v1_skills__skill_id__versions__version__get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/skills/{}/versions",
+      "source": "skillversion.go:93",
+      "sdk_method": "SkillVersionService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_list_skill_versions_v1_skills__skill_id__versions_get",
+        "list_skill_versions_v1_skills__skill_id__versions_get"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/skills/{}/versions/{}",
+      "source": "skillversion.go:126",
+      "sdk_method": "SkillVersionService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "beta_delete_skill_version_v1_skills__skill_id__versions__version__delete",
+        "delete_skill_version_v1_skills__skill_id__versions__version__delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/user_profiles",
+      "source": "userprofile.go:49",
+      "sdk_method": "UserProfileService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaCreateUserProfile",
+        "CreateUserProfile"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/user_profiles/{}",
+      "source": "userprofile.go:65",
+      "sdk_method": "UserProfileService.Get",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaGetUserProfile",
+        "GetUserProfile"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/user_profiles/{}",
+      "source": "userprofile.go:81",
+      "sdk_method": "UserProfileService.Update",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaUpdateUserProfile",
+        "UpdateUserProfile"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "GET /v1/user_profiles",
+      "source": "userprofile.go:95",
+      "sdk_method": "UserProfileService.List",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaListUserProfiles",
+        "ListUserProfiles"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "DELETE /v1/user_profiles/{}",
+      "source": "userprofile.go:124",
+      "sdk_method": "UserProfileService.Delete",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaDeleteUserProfile",
+        "DeleteUserProfile"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/user_profiles/{}/action_urls",
+      "source": "userprofileactionurl.go:50",
+      "sdk_method": "UserProfileActionURLService.New",
+      "preset": "anthropic",
+      "match": "several",
+      "send": "full",
+      "candidates": [
+        "BetaCreateUserProfileActionUrl",
+        "CreateUserProfileActionUrl"
+      ]
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/plugins",
+      "source": "betaorganizationplugin.go:102",
+      "sdk_method": "BetaOrganizationPluginService.New",
+      "preset": "anthropic",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/plugin_marketplaces/validate_archive",
+      "source": "betaorganizationpluginmarketplace.go:234",
+      "sdk_method": "BetaOrganizationPluginMarketplaceService.ValidateArchive",
+      "preset": "anthropic",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/anthropics/anthropic-sdk-go",
+      "sdk_version": "v1.84.0",
+      "endpoint": "POST /v1/organizations/plugins/{}/versions",
+      "source": "betaorganizationpluginversion.go:94",
+      "sdk_method": "BetaOrganizationPluginVersionService.New",
+      "preset": "anthropic",
+      "match": "none",
+      "send": "unmatched"
+    }
+  ]
+}

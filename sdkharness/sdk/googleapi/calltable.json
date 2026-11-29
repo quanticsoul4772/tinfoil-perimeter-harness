@@ -1,0 +1,546 @@
+{
+  "sdk": "googleapi",
+  "endpoints": 923,
+  "one_operation": 738,
+  "rows": [
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /drive/v3/about",
+      "source": "drive/v3/drive-gen.go:3799",
+      "sdk_method": "AboutGetCall.doRequest",
+      "preset": "google_drive",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "about.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /youtube/v3/abuseReports",
+      "source": "youtube/v3/youtube-gen.go:9182",
+      "sdk_method": "AbuseReportsInsertCall.doRequest",
+      "preset": "you_tube",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "abuseReports.insert",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /v1beta/accountSummaries",
+      "source": "analyticsadmin/v1beta/analyticsadmin-gen.go:2687",
+      "sdk_method": "AccountSummariesListCall.doRequest",
+      "preset": "google_analytics",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "accountSummaries.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /v1/accounts",
+      "source": "mybusinessaccountmanagement/v1/mybusinessaccountmanagement-gen.go:759",
+      "sdk_method": "AccountsCreateCall.doRequest",
+      "preset": "google_business_profile",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "accounts.create",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /v1/{+name}",
+      "source": "mybusinessnotifications/v1/mybusinessnotifications-gen.go:290",
+      "sdk_method": "AccountsGetNotificationSettingCall.doRequest",
+      "preset": "google_business_profile",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "accounts.getNotificationSetting",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /v1beta/accounts:provisionAccountTicket",
+      "source": "analyticsadmin/v1beta/analyticsadmin-gen.go:3405",
+      "sdk_method": "AccountsProvisionAccountTicketCall.doRequest",
+      "preset": "google_analytics",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "accounts.provisionAccountTicket",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "DELETE /calendar/v3/calendars/{calendarId}/acl/{ruleId}",
+      "source": "calendar/v3/calendar-gen.go:2417",
+      "sdk_method": "AclDeleteCall.doRequest",
+      "preset": "google_calendar",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "acl.delete",
+      "effects": [
+        "delete",
+        "share"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /calendar/v3/calendars/{calendarId}/acl/{ruleId}",
+      "source": "calendar/v3/calendar-gen.go:2508",
+      "sdk_method": "AclGetCall.doRequest",
+      "preset": "google_calendar",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "acl.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /youtube/v3/activities",
+      "source": "youtube/v3/youtube-gen.go:9347",
+      "sdk_method": "ActivitiesListCall.doRequest",
+      "preset": "you_tube",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "activities.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /storage/v1/b/{bucket}/anywhereCaches/{anywhereCacheId}/disable",
+      "source": "storage/v1/storage-gen.go:3342",
+      "sdk_method": "AnywhereCachesDisableCall.doRequest",
+      "preset": "google_cloud_storage",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "anywhereCaches.disable",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /storage/v1/b/{bucket}/anywhereCaches/{anywhereCacheId}",
+      "source": "storage/v1/storage-gen.go:3455",
+      "sdk_method": "AnywhereCachesGetCall.doRequest",
+      "preset": "google_cloud_storage",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "anywhereCaches.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /drive/v3/files/{fileId}/approvals/{approvalId}:approve",
+      "source": "drive/v3/drive-gen.go:4255",
+      "sdk_method": "ApprovalsApproveCall.doRequest",
+      "preset": "google_drive",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "approvals.approve",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /books/v1/users/{userId}/bookshelves/{shelf}",
+      "source": "books/v1/books-gen.go:3854",
+      "sdk_method": "BookshelvesGetCall.doRequest",
+      "preset": "google_books",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "bookshelves.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /admin/directory_v1/channels/stop",
+      "source": "admin/directory/v1/admin-gen.go:5957",
+      "sdk_method": "ChannelsStopCall.doRequest",
+      "preset": "g_suite_admin",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "channels.stop",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /books/v1/cloudloading/addBook",
+      "source": "books/v1/books-gen.go:4233",
+      "sdk_method": "CloudloadingAddBookCall.doRequest",
+      "preset": "google_books",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "cloudloading.addBook",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /v1alpha1/comments:analyze",
+      "source": "commentanalyzer/v1alpha1/commentanalyzer-gen.go:828",
+      "sdk_method": "CommentsAnalyzeCall.doRequest",
+      "preset": "google_perspective",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "comments.analyze",
+      "effects": [
+        "generate"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /v1/contactGroups:batchGet",
+      "source": "people/v1/people-gen.go:2779",
+      "sdk_method": "ContactGroupsBatchGetCall.doRequest",
+      "preset": "google_contacts",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "contactGroups.batchGet",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /v1/contactGroups",
+      "source": "people/v1/people-gen.go:2880",
+      "sdk_method": "ContactGroupsCreateCall.doRequest",
+      "preset": "google_contacts",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "contactGroups.create",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /v1/customEmojis",
+      "source": "chat/v1/chat-gen.go:8302",
+      "sdk_method": "CustomEmojisCreateCall.doRequest",
+      "preset": "google_chat",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "customEmojis.create",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /v1/customEmojis",
+      "source": "chat/v1/chat-gen.go:8682",
+      "sdk_method": "CustomEmojisListCall.doRequest",
+      "preset": "google_chat",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "customEmojis.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /admin/directory/v1/customer/{customerId}/devices/chromeos/{deviceId}/commands/{commandId}",
+      "source": "admin/directory/v1/admin-gen.go:7202",
+      "sdk_method": "CustomerDevicesChromeosCommandsGetCall.doRequest",
+      "preset": "g_suite_admin",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "customer.devices.chromeos.commands.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /bigquery/v2/projects/{+projectId}/datasets",
+      "source": "bigquery/v2/bigquery-gen.go:12646",
+      "sdk_method": "DatasetsInsertCall.doRequest",
+      "preset": "google_big_query",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "datasets.insert",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /bigquery/v2/projects/{+projectId}/datasets",
+      "source": "bigquery/v2/bigquery-gen.go:12792",
+      "sdk_method": "DatasetsListCall.doRequest",
+      "preset": "google_big_query",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "datasets.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /v2/documents:analyzeEntities",
+      "source": "language/v2/language-gen.go:6264",
+      "sdk_method": "DocumentsAnalyzeEntitiesCall.doRequest",
+      "preset": "google_cloud_natural_language",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "documents.analyzeEntities",
+      "effects": [
+        "generate"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /v1/documents/{documentId}:batchUpdate",
+      "source": "docs/v1/docs-gen.go:7630",
+      "sdk_method": "DocumentsBatchUpdateCall.doRequest",
+      "preset": "google_docs",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "documents.batchUpdate",
+      "effects": [
+        "write",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /v1/documents/{documentId}",
+      "source": "docs/v1/docs-gen.go:7923",
+      "sdk_method": "DocumentsGetCall.doRequest",
+      "preset": "google_docs",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "documents.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "DELETE /gmail/v1/users/{userId}/drafts/{id}",
+      "source": "gmail/v1/gmail-gen.go:2846",
+      "sdk_method": "UsersDraftsDeleteCall.doRequest",
+      "preset": "gmail",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "drafts.delete",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /gmail/v1/users/{userId}/drafts/{id}",
+      "source": "gmail/v1/gmail-gen.go:2963",
+      "sdk_method": "UsersDraftsGetCall.doRequest",
+      "preset": "gmail",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "drafts.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /language/translate/v2/detect",
+      "source": "translate/v2/translate-gen.go:514",
+      "sdk_method": "DetectionsDetectCall.doRequest",
+      "preset": "google_translate",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "language.detections.detect",
+      "effects": [
+        "generate"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /language/translate/v2/languages",
+      "source": "translate/v2/translate-gen.go:745",
+      "sdk_method": "LanguagesListCall.doRequest",
+      "preset": "google_translate",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "language.languages.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /v1/presentations/{presentationId}:batchUpdate",
+      "source": "slides/v1/slides-gen.go:6607",
+      "sdk_method": "PresentationsBatchUpdateCall.doRequest",
+      "preset": "google_slides",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "presentations.batchUpdate",
+      "effects": [
+        "write",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /v1/presentations/{presentationId}/pages/{pageObjectId}",
+      "source": "slides/v1/slides-gen.go:6989",
+      "sdk_method": "PresentationsPagesGetCall.doRequest",
+      "preset": "google_slides",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "presentations.pages.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /v1/{+parent}/backupSchedules",
+      "source": "firestore/v1/firestore-gen.go:6526",
+      "sdk_method": "ProjectsDatabasesBackupSchedulesCreateCall.doRequest",
+      "preset": "google_firebase_cloud_firestore",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "projects.databases.backupSchedules.create",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /v1/{+parent}/backupSchedules",
+      "source": "firestore/v1/firestore-gen.go:6846",
+      "sdk_method": "ProjectsDatabasesBackupSchedulesListCall.doRequest",
+      "preset": "google_firebase_cloud_firestore",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "projects.databases.backupSchedules.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "POST /v4/spreadsheets/{spreadsheetId}:batchUpdate",
+      "source": "sheets/v4/sheets-gen.go:10240",
+      "sdk_method": "SpreadsheetsBatchUpdateCall.doRequest",
+      "preset": "google_sheets",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "spreadsheets.batchUpdate",
+      "effects": [
+        "write",
+        "delete",
+        "admin",
+        "execute",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /v4/spreadsheets/{spreadsheetId}/developerMetadata/{metadataId}",
+      "source": "sheets/v4/sheets-gen.go:10747",
+      "sdk_method": "SpreadsheetsDeveloperMetadataGetCall.doRequest",
+      "preset": "google_sheets",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "spreadsheets.developerMetadata.get",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "DELETE /tasks/v1/users/@me/lists/{tasklist}",
+      "source": "tasks/v1/tasks-gen.go:531",
+      "sdk_method": "TasklistsDeleteCall.doRequest",
+      "preset": "google_tasks",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "tasklists.delete",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "google.golang.org/api",
+      "sdk_version": "v0.317.0",
+      "endpoint": "GET /tasks/v1/users/@me/lists/{tasklist}",
+      "source": "tasks/v1/tasks-gen.go:617",
+      "sdk_method": "TasklistsGetCall.doRequest",
+      "preset": "google_tasks",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "tasklists.get",
+      "effects": [
+        "read"
+      ]
+    }
+  ]
+}

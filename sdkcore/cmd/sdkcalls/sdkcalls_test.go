@@ -226,3 +226,41 @@ func TestGooglePackagesWithAOneOperationEndpointOnly(t *testing.T) {
 		}
 	}
 }
+
+// The harness layout has one table per vendor SDK at sdkharness/sdk/<name>/calltable.json; the AWS tables are merged
+// into one aws table with endpoints and one-operation pairs summed and each row kept as generated (tasks.md T024;
+// decisions.md D-IM-13); the tinfoil table belongs to sdktinfoil and is left out.
+func TestHarnessTables(t *testing.T) {
+	list := []SDK{{Name: "tinfoil", Kind: "stainless"}, {Name: "cohere", Kind: "cohere"},
+		{Name: "aws-acm", Kind: "aws"}, {Name: "s3", Kind: "aws"}}
+	row := func(module, send string) calltable.Row {
+		return calltable.Row{SDKModule: module, SDKVersion: "v1.0.0", Endpoint: "E", Source: "f.go:1", SDKMethod: "M",
+			Preset: "p", Match: calltable.MatchNone, Send: send}
+	}
+	tables := []calltable.Table{
+		{SDK: "tinfoil", Endpoints: 1, Rows: []calltable.Row{row("t", calltable.SendUnmatched)}},
+		{SDK: "cohere", Endpoints: 2, OneOperation: 2, Rows: []calltable.Row{row("c", calltable.SendFull)}},
+		{SDK: "aws-acm", Endpoints: 3, OneOperation: 2, Rows: []calltable.Row{row("acm", calltable.SendFull)}},
+		{SDK: "s3", Endpoints: 4, OneOperation: 1, Rows: []calltable.Row{row("s3", calltable.SendUnmatched)}},
+	}
+	got := HarnessTables(list, tables)
+	if len(got) != 2 {
+		t.Fatalf("harness tables %v, want cohere and aws", keys(got))
+	}
+	if got["cohere"].SDK != "cohere" || got["cohere"].Endpoints != 2 {
+		t.Errorf("cohere = %+v", got["cohere"])
+	}
+	aws := got["aws"]
+	if aws.SDK != "aws" || aws.Endpoints != 7 || aws.OneOperation != 3 || len(aws.Rows) != 2 ||
+		aws.Rows[0].SDKModule != "acm" || aws.Rows[1].Send != calltable.SendUnmatched {
+		t.Errorf("aws = %+v, want 7 endpoints, 3 one-operation pairs, the acm and s3 rows as generated", aws)
+	}
+}
+
+func keys(m map[string]calltable.Table) []string {
+	var out []string
+	for k := range m {
+		out = append(out, k)
+	}
+	return out
+}

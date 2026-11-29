@@ -1,0 +1,1326 @@
+{
+  "sdk": "gitlab",
+  "endpoints": 1155,
+  "one_operation": 894,
+  "rows": [
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/admin/ci/variables/{}",
+      "source": "instance_variables.go:162",
+      "sdk_method": "InstanceVariablesService.RemoveVariable",
+      "preset": "gitlab",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "deleteApiV4AdminCiVariablesKey",
+      "effects": [
+        "admin",
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/admin/ci/variables",
+      "source": "instance_variables.go:99",
+      "sdk_method": "InstanceVariablesService.ListVariables",
+      "preset": "gitlab",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "getApiV4AdminCiVariables",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/{}/{}/award_emoji",
+      "source": "award_emojis.go:238",
+      "sdk_method": "AwardEmojiService.listAwardEmoji",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/{}/{}/award_emoji/{}",
+      "source": "award_emojis.go:259",
+      "sdk_method": "AwardEmojiService.getAwardEmoji",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "POST /api/v4/projects/{}/{}/{}/award_emoji",
+      "source": "award_emojis.go:288",
+      "sdk_method": "AwardEmojiService.createAwardEmoji",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/{}/{}/award_emoji/{}",
+      "source": "award_emojis.go:313",
+      "sdk_method": "AwardEmojiService.deleteAwardEmoji",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/{}/{}/notes/{}/award_emoji",
+      "source": "award_emojis.go:334",
+      "sdk_method": "AwardEmojiService.listAwardEmojiOnNote",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/{}/{}/notes/{}/award_emoji/{}",
+      "source": "award_emojis.go:356",
+      "sdk_method": "AwardEmojiService.getSingleNoteAwardEmoji",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "POST /api/v4/projects/{}/{}/{}/notes/{}/award_emoji",
+      "source": "award_emojis.go:380",
+      "sdk_method": "AwardEmojiService.createAwardEmojiOnNote",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/{}/{}/notes/{}/award_emoji/{}",
+      "source": "award_emojis.go:402",
+      "sdk_method": "AwardEmojiService.deleteAwardEmojiOnNote",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/{}/{}/custom_attributes",
+      "source": "custom_attributes.go:137",
+      "sdk_method": "CustomAttributesService.listCustomAttributes",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/{}/{}/custom_attributes/{}",
+      "source": "custom_attributes.go:162",
+      "sdk_method": "CustomAttributesService.getCustomAttribute",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "PUT /api/v4/{}/{}/custom_attributes/{}",
+      "source": "custom_attributes.go:187",
+      "sdk_method": "CustomAttributesService.setCustomAttribute",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/{}/{}/custom_attributes/{}",
+      "source": "custom_attributes.go:212",
+      "sdk_method": "CustomAttributesService.deleteCustomAttribute",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "POST /api/v4/groups/{}/epics/{}/issues/{}",
+      "source": "epic_issues.go:87",
+      "sdk_method": "EpicIssuesService.AssignEpicIssue",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/groups/{}/epics/{}/issues/{}",
+      "source": "epic_issues.go:100",
+      "sdk_method": "EpicIssuesService.RemoveEpicIssue",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "PUT /api/v4/groups/{}/epics/{}/issues/{}",
+      "source": "epic_issues.go:120",
+      "sdk_method": "EpicIssuesService.UpdateEpicIssueAssignment",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/epics/{}/epics",
+      "source": "epics.go:170",
+      "sdk_method": "EpicsService.GetEpicLinks",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "POST /api/v4/groups/{}/epics",
+      "source": "epics.go:196",
+      "sdk_method": "EpicsService.CreateEpic",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "PUT /api/v4/groups/{}/epics/{}",
+      "source": "epics.go:231",
+      "sdk_method": "EpicsService.UpdateEpic",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/groups/{}/epics/{}",
+      "source": "epics.go:244",
+      "sdk_method": "EpicsService.DeleteEpic",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost",
+      "source": "group_integrations.go:94",
+      "sdk_method": "IntegrationsService.GetGroupMattermostIntegration",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost",
+      "source": "group_integrations.go:107",
+      "sdk_method": "IntegrationsService.SetGroupMattermostIntegration",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost",
+      "source": "group_integrations.go:121",
+      "sdk_method": "IntegrationsService.DeleteGroupMattermostIntegration",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost-slash-commands",
+      "source": "group_integrations.go:158",
+      "sdk_method": "IntegrationsService.GetGroupMattermostSlashCommandsIntegration",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost-slash-commands",
+      "source": "group_integrations.go:171",
+      "sdk_method": "IntegrationsService.SetGroupMattermostSlashCommandsIntegration",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost-slash-commands",
+      "source": "group_integrations.go:185",
+      "sdk_method": "IntegrationsService.DeleteGroupMattermostSlashCommandsIntegration",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/datadog",
+      "source": "group_integrations.go:258",
+      "sdk_method": "IntegrationsService.GetGroupDatadogIntegration",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/datadog",
+      "source": "group_integrations.go:271",
+      "sdk_method": "IntegrationsService.SetGroupDatadogIntegration",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/datadog",
+      "source": "group_integrations.go:285",
+      "sdk_method": "IntegrationsService.DeleteGroupDatadogIntegration",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/harbor",
+      "source": "integrations.go:580",
+      "sdk_method": "IntegrationsService.SetUpGroupHarbor",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/harbor",
+      "source": "integrations.go:590",
+      "sdk_method": "IntegrationsService.DisableGroupHarbor",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/harbor",
+      "source": "integrations.go:600",
+      "sdk_method": "IntegrationsService.GetGroupHarborSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/microsoft-teams",
+      "source": "integrations.go:632",
+      "sdk_method": "IntegrationsService.SetGroupMicrosoftTeamsNotifications",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/microsoft-teams",
+      "source": "integrations.go:642",
+      "sdk_method": "IntegrationsService.DisableGroupMicrosoftTeamsNotifications",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/microsoft-teams",
+      "source": "integrations.go:652",
+      "sdk_method": "IntegrationsService.GetGroupMicrosoftTeamsNotifications",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/jira",
+      "source": "integrations.go:684",
+      "sdk_method": "IntegrationsService.SetUpGroupJira",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/jira",
+      "source": "integrations.go:694",
+      "sdk_method": "IntegrationsService.DisableGroupJira",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/jira",
+      "source": "integrations.go:704",
+      "sdk_method": "IntegrationsService.GetGroupJiraSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/slack",
+      "source": "integrations.go:757",
+      "sdk_method": "IntegrationsService.SetGroupSlackSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/slack",
+      "source": "integrations.go:767",
+      "sdk_method": "IntegrationsService.DisableGroupSlack",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/slack",
+      "source": "integrations.go:777",
+      "sdk_method": "IntegrationsService.GetGroupSlackSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/discord",
+      "source": "integrations.go:786",
+      "sdk_method": "IntegrationsService.GetGroupDiscordSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/telegram",
+      "source": "integrations.go:795",
+      "sdk_method": "IntegrationsService.GetGroupTelegramSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/mattermost",
+      "source": "integrations.go:804",
+      "sdk_method": "IntegrationsService.GetGroupMattermostSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/matrix",
+      "source": "integrations.go:813",
+      "sdk_method": "IntegrationsService.GetGroupMatrixSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/hangouts-chat",
+      "source": "integrations.go:822",
+      "sdk_method": "IntegrationsService.GetGroupGoogleChatSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/integrations/hangouts-chat",
+      "source": "integrations.go:831",
+      "sdk_method": "IntegrationsService.SetProjectGoogleChatSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/integrations/hangouts-chat",
+      "source": "integrations.go:841",
+      "sdk_method": "IntegrationsService.DisableProjectGoogleChat",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/integrations/hangouts-chat",
+      "source": "integrations.go:851",
+      "sdk_method": "IntegrationsService.GetProjectGoogleChatSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/webex-teams",
+      "source": "integrations.go:860",
+      "sdk_method": "IntegrationsService.GetGroupWebexTeamsSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/webex-teams",
+      "source": "integrations.go:869",
+      "sdk_method": "IntegrationsService.SetGroupWebexTeamsSettings",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/integrations/webex-teams",
+      "source": "integrations.go:879",
+      "sdk_method": "IntegrationsService.DisableGroupWebexTeams",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/{}/{}/uploads",
+      "source": "markdown_uploads.go:81",
+      "sdk_method": "listMarkdownUploads",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/{}/{}/uploads/{}",
+      "source": "markdown_uploads.go:94",
+      "sdk_method": "downloadMarkdownUploadByID",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/{}/{}/uploads/{}/{}",
+      "source": "markdown_uploads.go:110",
+      "sdk_method": "downloadMarkdownUploadBySecretAndFilename",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/{}/{}/uploads/{}",
+      "source": "markdown_uploads.go:123",
+      "sdk_method": "deleteMarkdownUploadByID",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/{}/{}/uploads/{}/{}",
+      "source": "markdown_uploads.go:134",
+      "sdk_method": "deleteMarkdownUploadBySecretAndFilename",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/orbit/status",
+      "source": "orbit.go:431",
+      "sdk_method": "OrbitService.GetStatus",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/orbit/schema",
+      "source": "orbit.go:448",
+      "sdk_method": "OrbitService.GetSchema",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/orbit/tools",
+      "source": "orbit.go:465",
+      "sdk_method": "OrbitService.GetTools",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/orbit/graph_status",
+      "source": "orbit.go:661",
+      "sdk_method": "OrbitService.GetGraphStatus",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/repository/archive{}",
+      "source": "repositories.go:178",
+      "sdk_method": "RepositoriesService.Archive",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "HEAD /api/v4/projects/{}/repository/files/{}/raw",
+      "source": "repository_files.go:265",
+      "sdk_method": "RepositoryFilesService.GetRawFileMetaData",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/-/search",
+      "source": "search.go:97",
+      "sdk_method": "SearchService.ProjectsByGroup",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/-/search",
+      "source": "search.go:120",
+      "sdk_method": "SearchService.IssuesByGroup",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/-/search",
+      "source": "search.go:132",
+      "sdk_method": "SearchService.IssuesByProject",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/-/search",
+      "source": "search.go:157",
+      "sdk_method": "SearchService.MergeRequestsByGroup",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/-/search",
+      "source": "search.go:170",
+      "sdk_method": "SearchService.MergeRequestsByProject",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/-/search",
+      "source": "search.go:193",
+      "sdk_method": "SearchService.MilestonesByGroup",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/-/search",
+      "source": "search.go:205",
+      "sdk_method": "SearchService.MilestonesByProject",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/-/search",
+      "source": "search.go:229",
+      "sdk_method": "SearchService.NotesByProject",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/-/search",
+      "source": "search.go:254",
+      "sdk_method": "SearchService.WikiBlobsByGroup",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/-/search",
+      "source": "search.go:267",
+      "sdk_method": "SearchService.WikiBlobsByProject",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/-/search",
+      "source": "search.go:290",
+      "sdk_method": "SearchService.CommitsByGroup",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/-/search",
+      "source": "search.go:302",
+      "sdk_method": "SearchService.CommitsByProject",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/-/search",
+      "source": "search.go:337",
+      "sdk_method": "SearchService.BlobsByGroup",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/-/search",
+      "source": "search.go:349",
+      "sdk_method": "SearchService.BlobsByProject",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/groups/{}/-/search",
+      "source": "search.go:375",
+      "sdk_method": "SearchService.UsersByGroup",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/-/search",
+      "source": "search.go:387",
+      "sdk_method": "SearchService.UsersByProject",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "POST /api/v4/projects/{}/dependency_firewall/evaluate",
+      "source": "security_dependency_firewall.go:133",
+      "sdk_method": "SecurityDependencyFirewallService.EvaluatePackage",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/custom-issue-tracker",
+      "source": "services.go:172",
+      "sdk_method": "ServicesService.GetCustomIssueTrackerService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/custom-issue-tracker",
+      "source": "services.go:210",
+      "sdk_method": "ServicesService.DeleteCustomIssueTrackerService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/integrations/datadog",
+      "source": "services.go:247",
+      "sdk_method": "ServicesService.GetDataDogService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/integrations/datadog",
+      "source": "services.go:291",
+      "sdk_method": "ServicesService.DeleteDataDogService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/discord",
+      "source": "services.go:322",
+      "sdk_method": "ServicesService.GetDiscordService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/discord",
+      "source": "services.go:384",
+      "sdk_method": "ServicesService.DeleteDiscordService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/drone-ci",
+      "source": "services.go:415",
+      "sdk_method": "ServicesService.GetDroneCIService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/drone-ci",
+      "source": "services.go:456",
+      "sdk_method": "ServicesService.DeleteDroneCIService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/integrations/emails-on-push",
+      "source": "services.go:494",
+      "sdk_method": "ServicesService.GetEmailsOnPushService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/integrations/emails-on-push",
+      "source": "services.go:535",
+      "sdk_method": "ServicesService.DeleteEmailsOnPushService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/external-wiki",
+      "source": "services.go:565",
+      "sdk_method": "ServicesService.GetExternalWikiService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/external-wiki",
+      "source": "services.go:601",
+      "sdk_method": "ServicesService.DeleteExternalWikiService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/github",
+      "source": "services.go:632",
+      "sdk_method": "ServicesService.GetGithubService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/github",
+      "source": "services.go:670",
+      "sdk_method": "ServicesService.DeleteGithubService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/integrations/harbor",
+      "source": "services.go:704",
+      "sdk_method": "ServicesService.GetHarborService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/integrations/harbor",
+      "source": "services.go:738",
+      "sdk_method": "ServicesService.DeleteHarborService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/integrations/gitlab-slack-application",
+      "source": "services.go:789",
+      "sdk_method": "ServicesService.GetSlackApplication",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/integrations/gitlab-slack-application",
+      "source": "services.go:859",
+      "sdk_method": "ServicesService.DisableSlackApplication",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/jenkins",
+      "source": "services.go:892",
+      "sdk_method": "ServicesService.GetJenkinsCIService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/jenkins",
+      "source": "services.go:935",
+      "sdk_method": "ServicesService.DeleteJenkinsCIService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/integrations/jira",
+      "source": "services.go:1021",
+      "sdk_method": "ServicesService.GetJiraService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/integrations/jira",
+      "source": "services.go:1083",
+      "sdk_method": "ServicesService.DeleteJiraService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/integrations/matrix",
+      "source": "services.go:1119",
+      "sdk_method": "ServicesService.GetMatrixService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/integrations/matrix",
+      "source": "services.go:1169",
+      "sdk_method": "ServicesService.DeleteMatrixService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/mattermost",
+      "source": "services.go:1213",
+      "sdk_method": "ServicesService.GetMattermostService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/mattermost",
+      "source": "services.go:1271",
+      "sdk_method": "ServicesService.DeleteMattermostService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/mattermost-slash-commands",
+      "source": "services.go:1302",
+      "sdk_method": "ServicesService.GetMattermostSlashCommandsService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/mattermost-slash-commands",
+      "source": "services.go:1339",
+      "sdk_method": "ServicesService.DeleteMattermostSlashCommandsService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/microsoft-teams",
+      "source": "services.go:1379",
+      "sdk_method": "ServicesService.GetMicrosoftTeamsService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/microsoft-teams",
+      "source": "services.go:1426",
+      "sdk_method": "ServicesService.DeleteMicrosoftTeamsService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/pipelines-email",
+      "source": "services.go:1459",
+      "sdk_method": "ServicesService.GetPipelinesEmailService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/pipelines-email",
+      "source": "services.go:1500",
+      "sdk_method": "ServicesService.DeletePipelinesEmailService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/integrations/redmine",
+      "source": "services.go:1533",
+      "sdk_method": "ServicesService.GetRedmineService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/integrations/redmine",
+      "source": "services.go:1572",
+      "sdk_method": "ServicesService.DeleteRedmineService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/slack",
+      "source": "services.go:1619",
+      "sdk_method": "ServicesService.GetSlackService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/slack",
+      "source": "services.go:1682",
+      "sdk_method": "ServicesService.DeleteSlackService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/slack-slash-commands",
+      "source": "services.go:1712",
+      "sdk_method": "ServicesService.GetSlackSlashCommandsService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "PUT /api/v4/projects/{}/services/slack-slash-commands",
+      "source": "services.go:1734",
+      "sdk_method": "ServicesService.SetSlackSlashCommandsService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/slack-slash-commands",
+      "source": "services.go:1748",
+      "sdk_method": "ServicesService.DeleteSlackSlashCommandsService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/telegram",
+      "source": "services.go:1780",
+      "sdk_method": "ServicesService.GetTelegramService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/telegram",
+      "source": "services.go:1828",
+      "sdk_method": "ServicesService.DeleteTelegramService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/services/youtrack",
+      "source": "services.go:1861",
+      "sdk_method": "ServicesService.GetYouTrackService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "DELETE /api/v4/projects/{}/services/youtrack",
+      "source": "services.go:1900",
+      "sdk_method": "ServicesService.DeleteYouTrackService",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "POST /api/v4/projects/{}/{}/{}/time_estimate",
+      "source": "time_stats.go:67",
+      "sdk_method": "timeStatsService.setTimeEstimate",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "POST /api/v4/projects/{}/{}/{}/reset_time_estimate",
+      "source": "time_stats.go:79",
+      "sdk_method": "timeStatsService.resetTimeEstimate",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "POST /api/v4/projects/{}/{}/{}/add_spent_time",
+      "source": "time_stats.go:98",
+      "sdk_method": "timeStatsService.addSpentTime",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "POST /api/v4/projects/{}/{}/{}/reset_spent_time",
+      "source": "time_stats.go:110",
+      "sdk_method": "timeStatsService.resetSpentTime",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "GET /api/v4/projects/{}/{}/{}/time_stats",
+      "source": "time_stats.go:120",
+      "sdk_method": "timeStatsService.getTimeSpent",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "POST /api/v4/users",
+      "source": "users.go:600",
+      "sdk_method": "UsersService.CreateUser",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
+      "sdk_version": "v2.64.0",
+      "endpoint": "PUT /api/v4/user/avatar",
+      "source": "users.go:1444",
+      "sdk_method": "UsersService.UploadAvatar",
+      "preset": "gitlab",
+      "match": "none",
+      "send": "unmatched"
+    }
+  ]
+}

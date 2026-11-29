@@ -1,0 +1,1185 @@
+{
+  "sdk": "cloudflare",
+  "endpoints": 2861,
+  "one_operation": 2727,
+  "rows": [
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/accounts/{}/profile",
+      "source": "accounts/accountprofile.go:67",
+      "sdk_method": "AccountProfileService.Get",
+      "preset": "cloudflare_api",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "Accounts_getAccountProfile",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/accounts/{}/profile",
+      "source": "accounts/accountprofile.go:51",
+      "sdk_method": "AccountProfileService.Update",
+      "preset": "cloudflare_api",
+      "match": "one",
+      "send": "sample",
+      "operation_id": "Accounts_modifyAccountProfile",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/subscriptions",
+      "source": "accounts/subscription.go:67",
+      "sdk_method": "SubscriptionService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/subscriptions",
+      "source": "accounts/subscription.go:158",
+      "sdk_method": "SubscriptionService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/custom_csrs",
+      "source": "custom_csrs/customcsr.go:65",
+      "sdk_method": "CustomCsrService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/custom_csrs",
+      "source": "custom_csrs/customcsr.go:97",
+      "sdk_method": "CustomCsrService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/custom_csrs/{}",
+      "source": "custom_csrs/customcsr.go:142",
+      "sdk_method": "CustomCsrService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/custom_csrs/{}",
+      "source": "custom_csrs/customcsr.go:177",
+      "sdk_method": "CustomCsrService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/custom_pages/assets",
+      "source": "custom_pages/asset.go:63",
+      "sdk_method": "AssetService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/custom_pages/assets/{}",
+      "source": "custom_pages/asset.go:98",
+      "sdk_method": "AssetService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/custom_pages/assets",
+      "source": "custom_pages/asset.go:130",
+      "sdk_method": "AssetService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/custom_pages/assets/{}",
+      "source": "custom_pages/asset.go:174",
+      "sdk_method": "AssetService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/custom_pages/assets/{}",
+      "source": "custom_pages/asset.go:205",
+      "sdk_method": "AssetService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/custom_pages/{}",
+      "source": "custom_pages/custompage.go:63",
+      "sdk_method": "CustomPageService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/custom_pages",
+      "source": "custom_pages/custompage.go:95",
+      "sdk_method": "CustomPageService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/custom_pages/{}",
+      "source": "custom_pages/custompage.go:135",
+      "sdk_method": "CustomPageService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/email/routing/rules",
+      "source": "email_routing/accountrule.go:63",
+      "sdk_method": "AccountRuleService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/email/routing/rules",
+      "source": "email_routing/rule.go:107",
+      "sdk_method": "RuleService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/firewall/access_rules/rules",
+      "source": "firewall/accessrule.go:70",
+      "sdk_method": "AccessRuleService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/firewall/access_rules/rules",
+      "source": "firewall/accessrule.go:104",
+      "sdk_method": "AccessRuleService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/firewall/access_rules/rules/{}",
+      "source": "firewall/accessrule.go:152",
+      "sdk_method": "AccessRuleService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PATCH /client/v4/{}/{}/firewall/access_rules/rules/{}",
+      "source": "firewall/accessrule.go:189",
+      "sdk_method": "AccessRuleService.Edit",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/firewall/access_rules/rules/{}",
+      "source": "firewall/accessrule.go:224",
+      "sdk_method": "AccessRuleService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/load_balancers",
+      "source": "load_balancers/loadbalancer.go:74",
+      "sdk_method": "LoadBalancerService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/load_balancers/{}",
+      "source": "load_balancers/loadbalancer.go:109",
+      "sdk_method": "LoadBalancerService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/load_balancers",
+      "source": "load_balancers/loadbalancer.go:141",
+      "sdk_method": "LoadBalancerService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/load_balancers/{}",
+      "source": "load_balancers/loadbalancer.go:185",
+      "sdk_method": "LoadBalancerService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PATCH /client/v4/{}/{}/load_balancers/{}",
+      "source": "load_balancers/loadbalancer.go:221",
+      "sdk_method": "LoadBalancerService.Edit",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/load_balancers/{}",
+      "source": "load_balancers/loadbalancer.go:256",
+      "sdk_method": "LoadBalancerService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/logpush/datasets/{}/fields",
+      "source": "logpush/datasetfield.go:60",
+      "sdk_method": "DatasetFieldService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/logpush/datasets/{}/jobs",
+      "source": "logpush/datasetjob.go:60",
+      "sdk_method": "DatasetJobService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/logpush/jobs",
+      "source": "logpush/job.go:61",
+      "sdk_method": "JobService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/logpush/jobs/{}",
+      "source": "logpush/job.go:92",
+      "sdk_method": "JobService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/logpush/jobs",
+      "source": "logpush/job.go:124",
+      "sdk_method": "JobService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/logpush/jobs/{}",
+      "source": "logpush/job.go:164",
+      "sdk_method": "JobService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/logpush/jobs/{}",
+      "source": "logpush/job.go:195",
+      "sdk_method": "JobService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/logpush/ownership",
+      "source": "logpush/ownership.go:59",
+      "sdk_method": "OwnershipService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/logpush/ownership/validate",
+      "source": "logpush/ownership.go:90",
+      "sdk_method": "OwnershipService.Validate",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/logpush/validate/destination",
+      "source": "logpush/validate.go:59",
+      "sdk_method": "ValidateService.Destination",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/logpush/validate/destination/exists",
+      "source": "logpush/validate.go:90",
+      "sdk_method": "ValidateService.DestinationExists",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/logpush/validate/origin",
+      "source": "logpush/validate.go:121",
+      "sdk_method": "ValidateService.Origin",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/logs/explorer/datasets",
+      "source": "logs/logexplorerdataset.go:75",
+      "sdk_method": "LogExplorerDatasetService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/logs/explorer/datasets/{}",
+      "source": "logs/logexplorerdataset.go:111",
+      "sdk_method": "LogExplorerDatasetService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/logs/explorer/datasets",
+      "source": "logs/logexplorerdataset.go:147",
+      "sdk_method": "LogExplorerDatasetService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/logs/explorer/datasets/{}",
+      "source": "logs/logexplorerdataset.go:196",
+      "sdk_method": "LogExplorerDatasetService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/logs/explorer/datasets/{}",
+      "source": "logs/logexplorerdataset.go:231",
+      "sdk_method": "LogExplorerDatasetService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/logs/explorer/datasets/available",
+      "source": "logs/logexplorerdatasetavailable.go:68",
+      "sdk_method": "LogExplorerDatasetAvailableService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/logs/explorer/query/sql",
+      "source": "logs/logexplorerquery.go:76",
+      "sdk_method": "LogExplorerQueryService.Sql",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/accounts/{}/magic/connectors/{}/telemetry/events/{}.{}",
+      "source": "magic_transit/connectorevent.go:76",
+      "sdk_method": "ConnectorEventService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/rulesets/phases/{}/entrypoint",
+      "source": "rulesets/phase.go:66",
+      "sdk_method": "PhaseService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/rulesets/phases/{}/entrypoint",
+      "source": "rulesets/phase.go:98",
+      "sdk_method": "PhaseService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/rulesets/phases/{}/entrypoint/versions",
+      "source": "rulesets/phaseversion.go:63",
+      "sdk_method": "PhaseVersionService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/rulesets/phases/{}/entrypoint/versions/{}",
+      "source": "rulesets/phaseversion.go:98",
+      "sdk_method": "PhaseVersionService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/rulesets/{}/rules",
+      "source": "rulesets/rule.go:69",
+      "sdk_method": "RuleService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/rulesets/{}/rules/{}",
+      "source": "rulesets/rule.go:108",
+      "sdk_method": "RuleService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PATCH /client/v4/{}/{}/rulesets/{}/rules/{}",
+      "source": "rulesets/rule.go:147",
+      "sdk_method": "RuleService.Edit",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/rulesets",
+      "source": "rulesets/ruleset.go:71",
+      "sdk_method": "RulesetService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/rulesets/{}",
+      "source": "rulesets/ruleset.go:106",
+      "sdk_method": "RulesetService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/rulesets",
+      "source": "rulesets/ruleset.go:138",
+      "sdk_method": "RulesetService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/rulesets/{}",
+      "source": "rulesets/ruleset.go:182",
+      "sdk_method": "RulesetService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/rulesets/{}",
+      "source": "rulesets/ruleset.go:213",
+      "sdk_method": "RulesetService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/rulesets/{}/versions",
+      "source": "rulesets/version.go:69",
+      "sdk_method": "VersionService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/rulesets/{}/versions/{}",
+      "source": "rulesets/version.go:108",
+      "sdk_method": "VersionService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/rulesets/{}/versions/{}",
+      "source": "rulesets/version.go:143",
+      "sdk_method": "VersionService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/security-center/insights",
+      "source": "security_center/insight.go:78",
+      "sdk_method": "InsightService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/security-center/insights/{}/dismiss",
+      "source": "security_center/insight.go:123",
+      "sdk_method": "InsightService.Dismiss",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/security-center/insights/audit-log",
+      "source": "security_center/insightauditlog.go:65",
+      "sdk_method": "InsightAuditLogService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/security-center/insights/{}/audit-log",
+      "source": "security_center/insightauditlog.go:112",
+      "sdk_method": "InsightAuditLogService.ListByInsight",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/security-center/insights/class",
+      "source": "security_center/insightclass.go:62",
+      "sdk_method": "InsightClassService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PATCH /client/v4/{}/{}/security-center/insights/{}/classification",
+      "source": "security_center/insightclassification.go:64",
+      "sdk_method": "InsightClassificationService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/security-center/insights/severity",
+      "source": "security_center/insightseverity.go:63",
+      "sdk_method": "InsightSeverityService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/security-center/insights/type",
+      "source": "security_center/insighttype.go:62",
+      "sdk_method": "InsightTypeService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/waiting_rooms",
+      "source": "waiting_rooms/waitingroom.go:112",
+      "sdk_method": "WaitingRoomService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/access/apps",
+      "source": "zero_trust/accessapplication.go:75",
+      "sdk_method": "AccessApplicationService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/access/apps/{}",
+      "source": "zero_trust/accessapplication.go:110",
+      "sdk_method": "AccessApplicationService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/apps",
+      "source": "zero_trust/accessapplication.go:142",
+      "sdk_method": "AccessApplicationService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/access/apps/{}",
+      "source": "zero_trust/accessapplication.go:186",
+      "sdk_method": "AccessApplicationService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/apps/{}",
+      "source": "zero_trust/accessapplication.go:221",
+      "sdk_method": "AccessApplicationService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/access/apps/{}/revoke_tokens",
+      "source": "zero_trust/accessapplication.go:256",
+      "sdk_method": "AccessApplicationService.RevokeTokens",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/access/apps/{}/ca",
+      "source": "zero_trust/accessapplicationca.go:66",
+      "sdk_method": "AccessApplicationCAService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/apps/ca",
+      "source": "zero_trust/accessapplicationca.go:98",
+      "sdk_method": "AccessApplicationCAService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/access/apps/{}/ca",
+      "source": "zero_trust/accessapplicationca.go:142",
+      "sdk_method": "AccessApplicationCAService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/apps/{}/ca",
+      "source": "zero_trust/accessapplicationca.go:177",
+      "sdk_method": "AccessApplicationCAService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/access/apps/{}/policies",
+      "source": "zero_trust/accessapplicationpolicy.go:72",
+      "sdk_method": "AccessApplicationPolicyService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/access/apps/{}/policies/{}",
+      "source": "zero_trust/accessapplicationpolicy.go:112",
+      "sdk_method": "AccessApplicationPolicyService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/apps/{}/policies",
+      "source": "zero_trust/accessapplicationpolicy.go:149",
+      "sdk_method": "AccessApplicationPolicyService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/access/apps/{}/policies/{}",
+      "source": "zero_trust/accessapplicationpolicy.go:199",
+      "sdk_method": "AccessApplicationPolicyService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/apps/{}/policies/{}",
+      "source": "zero_trust/accessapplicationpolicy.go:239",
+      "sdk_method": "AccessApplicationPolicyService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/access/apps/{}/settings",
+      "source": "zero_trust/accessapplicationsetting.go:63",
+      "sdk_method": "AccessApplicationSettingService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PATCH /client/v4/{}/{}/access/apps/{}/settings",
+      "source": "zero_trust/accessapplicationsetting.go:98",
+      "sdk_method": "AccessApplicationSettingService.Edit",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/apps/{}/user_policy_checks",
+      "source": "zero_trust/accessapplicationuserpolicycheck.go:63",
+      "sdk_method": "AccessApplicationUserPolicyCheckService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/access/certificates",
+      "source": "zero_trust/accesscertificate.go:65",
+      "sdk_method": "AccessCertificateService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/access/certificates/{}",
+      "source": "zero_trust/accesscertificate.go:100",
+      "sdk_method": "AccessCertificateService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/certificates",
+      "source": "zero_trust/accesscertificate.go:132",
+      "sdk_method": "AccessCertificateService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/access/certificates/{}",
+      "source": "zero_trust/accesscertificate.go:176",
+      "sdk_method": "AccessCertificateService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/certificates/{}",
+      "source": "zero_trust/accesscertificate.go:211",
+      "sdk_method": "AccessCertificateService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/access/certificates/settings",
+      "source": "zero_trust/accesscertificatesetting.go:61",
+      "sdk_method": "AccessCertificateSettingService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/certificates/settings",
+      "source": "zero_trust/accesscertificatesetting.go:102",
+      "sdk_method": "AccessCertificateSettingService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/access/groups",
+      "source": "zero_trust/accessgroup.go:63",
+      "sdk_method": "AccessGroupService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/access/groups/{}",
+      "source": "zero_trust/accessgroup.go:98",
+      "sdk_method": "AccessGroupService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/groups",
+      "source": "zero_trust/accessgroup.go:130",
+      "sdk_method": "AccessGroupService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/access/groups/{}",
+      "source": "zero_trust/accessgroup.go:174",
+      "sdk_method": "AccessGroupService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/groups/{}",
+      "source": "zero_trust/accessgroup.go:209",
+      "sdk_method": "AccessGroupService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/access/service_tokens",
+      "source": "zero_trust/accessservicetoken.go:65",
+      "sdk_method": "AccessServiceTokenService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/access/service_tokens/{}",
+      "source": "zero_trust/accessservicetoken.go:100",
+      "sdk_method": "AccessServiceTokenService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/service_tokens",
+      "source": "zero_trust/accessservicetoken.go:132",
+      "sdk_method": "AccessServiceTokenService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/access/service_tokens/{}",
+      "source": "zero_trust/accessservicetoken.go:176",
+      "sdk_method": "AccessServiceTokenService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/service_tokens/{}",
+      "source": "zero_trust/accessservicetoken.go:211",
+      "sdk_method": "AccessServiceTokenService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/access/identity_providers",
+      "source": "zero_trust/identityprovider.go:69",
+      "sdk_method": "IdentityProviderService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/access/identity_providers/{}",
+      "source": "zero_trust/identityprovider.go:104",
+      "sdk_method": "IdentityProviderService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/identity_providers",
+      "source": "zero_trust/identityprovider.go:136",
+      "sdk_method": "IdentityProviderService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "DELETE /client/v4/{}/{}/access/identity_providers/{}",
+      "source": "zero_trust/identityprovider.go:180",
+      "sdk_method": "IdentityProviderService.Delete",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/identity_providers/{}",
+      "source": "zero_trust/identityprovider.go:215",
+      "sdk_method": "IdentityProviderService.Get",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/access/organizations",
+      "source": "zero_trust/organization.go:65",
+      "sdk_method": "OrganizationService.New",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "PUT /client/v4/{}/{}/access/organizations",
+      "source": "zero_trust/organization.go:96",
+      "sdk_method": "OrganizationService.Update",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "GET /client/v4/{}/{}/access/organizations",
+      "source": "zero_trust/organization.go:127",
+      "sdk_method": "OrganizationService.List",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/cloudflare/cloudflare-go/v7",
+      "sdk_version": "v7.15.0",
+      "endpoint": "POST /client/v4/{}/{}/access/organizations/revoke_user",
+      "source": "zero_trust/organization.go:158",
+      "sdk_method": "OrganizationService.RevokeUsers",
+      "preset": "cloudflare_api",
+      "match": "none",
+      "send": "unmatched"
+    }
+  ]
+}

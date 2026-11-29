@@ -466,7 +466,33 @@ func escape(s string) string {
 	return b.String()
 }
 
-func run(modcache, catalogPath, out, only string) error {
+// HarnessTables groups the call tables into the sdkharness layout, sdkharness/sdk/<name>/calltable.json (tasks.md
+// T024): one table per vendor SDK, the AWS tables merged into one "aws" table with endpoints and one-operation pairs
+// summed and every row kept as generated (decisions.md D-IM-13); the tinfoil table belongs to sdktinfoil.
+func HarnessTables(list []SDK, tables []calltable.Table) map[string]calltable.Table {
+	kind := map[string]string{}
+	for _, s := range list {
+		kind[s.Name] = s.Kind
+	}
+	out := map[string]calltable.Table{}
+	for _, t := range tables {
+		switch {
+		case t.SDK == "tinfoil":
+		case kind[t.SDK] == "aws":
+			aws := out["aws"]
+			aws.SDK = "aws"
+			aws.Endpoints += t.Endpoints
+			aws.OneOperation += t.OneOperation
+			aws.Rows = append(aws.Rows, t.Rows...)
+			out["aws"] = aws
+		default:
+			out[t.SDK] = t
+		}
+	}
+	return out
+}
+
+func run(modcache, catalogPath, out, only, harness string) error {
 	cat, err := expect.Load(catalogPath)
 	if err != nil {
 		return err
@@ -474,6 +500,7 @@ func run(modcache, catalogPath, out, only string) error {
 	if err := os.MkdirAll(out, 0o755); err != nil {
 		return err
 	}
+	var tables []calltable.Table
 	for _, sdk := range sdks() {
 		if only != "" && sdk.Name != only {
 			continue
@@ -491,6 +518,21 @@ func run(modcache, catalogPath, out, only string) error {
 			return fmt.Errorf("%s: %w", sdk.Name, err)
 		}
 		fmt.Printf("%s: %d endpoints, %d one-operation pairs, %d rows\n", sdk.Name, tab.Endpoints, tab.OneOperation, len(tab.Rows))
+		tables = append(tables, tab)
+	}
+	if harness == "" {
+		return nil
+	}
+	for name, tab := range HarnessTables(sdks(), tables) {
+		dir := filepath.Join(harness, name)
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			return err
+		}
+		if err := tab.Save(filepath.Join(dir, "calltable.json")); err != nil {
+			return fmt.Errorf("%s: %w", name, err)
+		}
+		fmt.Printf("harness %s: %d endpoints, %d one-operation pairs, %d rows\n", name, tab.Endpoints, tab.OneOperation,
+			len(tab.Rows))
 	}
 	return nil
 }
@@ -500,12 +542,13 @@ func main() {
 	catalogPath := flag.String("catalog", "harness/oracle/catalog-f3cbf08.json", "stored f3cbf08 catalog")
 	out := flag.String("out", "", "output folder for the call tables")
 	only := flag.String("only", "", "generate one SDK's call table")
+	harness := flag.String("harness", "", "also write the sdkharness layout, <dir>/<name>/calltable.json (tasks.md T024)")
 	flag.Parse()
 	if *modcache == "" || *out == "" {
-		fmt.Fprintln(os.Stderr, "usage: sdkcalls -modcache <dir> -catalog <catalog.json> -out <dir> [-only <sdk>]")
+		fmt.Fprintln(os.Stderr, "usage: sdkcalls -modcache <dir> -catalog <catalog.json> -out <dir> [-only <sdk>] [-harness <dir>]")
 		os.Exit(2)
 	}
-	if err := run(*modcache, *catalogPath, *out, *only); err != nil {
+	if err := run(*modcache, *catalogPath, *out, *only, *harness); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}

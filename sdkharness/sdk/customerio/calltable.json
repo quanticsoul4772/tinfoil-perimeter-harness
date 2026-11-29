@@ -1,0 +1,158 @@
+{
+  "sdk": "customerio",
+  "endpoints": 11,
+  "one_operation": 10,
+  "rows": [
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "PUT /api/v1/customers/{}",
+      "source": "customerio.go:92",
+      "sdk_method": "CustomerIO.IdentifyCtx",
+      "preset": "customer_io",
+      "match": "one",
+      "send": "full",
+      "operation_id": "identify",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "POST /api/v1/customers/{}/events",
+      "source": "customerio.go:108",
+      "sdk_method": "CustomerIO.TrackCtx",
+      "preset": "customer_io",
+      "match": "one",
+      "send": "full",
+      "operation_id": "track",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "POST /api/v1/events",
+      "source": "customerio.go:128",
+      "sdk_method": "CustomerIO.TrackAnonymousCtx",
+      "preset": "customer_io",
+      "match": "one",
+      "send": "full",
+      "operation_id": "trackAnonymous",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "DELETE /api/v1/customers/{}",
+      "source": "customerio.go:141",
+      "sdk_method": "CustomerIO.DeleteCtx",
+      "preset": "customer_io",
+      "match": "one",
+      "send": "full",
+      "operation_id": "delete",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "POST /api/v1/customers/{}/suppress",
+      "source": "customerio.go:149",
+      "sdk_method": "CustomerIO.SuppressCtx",
+      "preset": "customer_io",
+      "match": "one",
+      "send": "full",
+      "operation_id": "suppress",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "POST /api/v1/customers/{}/unsuppress",
+      "source": "customerio.go:162",
+      "sdk_method": "CustomerIO.UnsuppressCtx",
+      "preset": "customer_io",
+      "match": "one",
+      "send": "full",
+      "operation_id": "unsuppress",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "POST /api/v1/merge_customers",
+      "source": "customerio.go:235",
+      "sdk_method": "CustomerIO.MergeCustomersCtx",
+      "preset": "customer_io",
+      "match": "one",
+      "send": "full",
+      "operation_id": "merge",
+      "effects": [
+        "delete",
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "PUT /api/v1/customers/{}/devices",
+      "source": "device.go:84",
+      "sdk_method": "CustomerIO.AddDeviceCtx",
+      "preset": "customer_io",
+      "match": "one",
+      "send": "full",
+      "operation_id": "add_device",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "DELETE /api/v1/customers/{}/devices/{}",
+      "source": "device.go:100",
+      "sdk_method": "CustomerIO.DeleteDeviceCtx",
+      "preset": "customer_io",
+      "match": "one",
+      "send": "full",
+      "operation_id": "delete_device",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "POST /v1/campaigns/{}/triggers",
+      "source": "trigger_broadcast.go:70",
+      "sdk_method": "APIClient.TriggerBroadcast",
+      "preset": "customer_io",
+      "match": "one",
+      "send": "full",
+      "operation_id": "triggerBroadcast",
+      "effects": [
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/customerio/go-customerio/v3",
+      "sdk_version": "v3.13.0",
+      "endpoint": "POST /v1/send/{}",
+      "source": "transactional.go:40",
+      "sdk_method": "APIClient.sendTransactional",
+      "preset": "customer_io",
+      "match": "none",
+      "send": "unmatched"
+    }
+  ]
+}

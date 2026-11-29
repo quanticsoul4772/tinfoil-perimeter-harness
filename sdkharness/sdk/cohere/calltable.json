@@ -1,0 +1,231 @@
+{
+  "sdk": "cohere",
+  "endpoints": 16,
+  "one_operation": 16,
+  "rows": [
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "GET /v2/batches/{}",
+      "source": "batches/raw_client.go:137",
+      "sdk_method": "RawClient.Retrieve",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "GetBatch",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "POST /v2/batches/{}:cancel",
+      "source": "batches/raw_client.go:182",
+      "sdk_method": "RawClient.Cancel",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "CancelBatch",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "GET /v1/connectors/{}",
+      "source": "connectors/raw_client.go:138",
+      "sdk_method": "RawClient.Get",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "get-connector",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "DELETE /v1/connectors/{}",
+      "source": "connectors/raw_client.go:183",
+      "sdk_method": "RawClient.Delete",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "delete-connector",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "PATCH /v1/connectors/{}",
+      "source": "connectors/raw_client.go:229",
+      "sdk_method": "RawClient.Update",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "update-connector",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "POST /v1/connectors/{}/oauth/authorize",
+      "source": "connectors/raw_client.go:277",
+      "sdk_method": "RawClient.OAuthAuthorize",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "oAuthAuthorize-connector",
+      "effects": [
+        "admin"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "GET /v1/datasets/{}",
+      "source": "datasets/raw_client.go:197",
+      "sdk_method": "RawClient.Get",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "get-dataset",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "DELETE /v1/datasets/{}",
+      "source": "datasets/raw_client.go:241",
+      "sdk_method": "RawClient.Delete",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "delete-dataset",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "GET /v1/embed-jobs/{}",
+      "source": "embedjobs/raw_client.go:130",
+      "sdk_method": "RawClient.Get",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "get-embed-job",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "POST /v1/embed-jobs/{}/cancel",
+      "source": "embedjobs/raw_client.go:175",
+      "sdk_method": "RawClient.Cancel",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "cancel-embed-job",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "GET /v1/finetuning/finetuned-models/{}",
+      "source": "finetuning/client/raw_client.go:138",
+      "sdk_method": "RawClient.GetFinetunedModel",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "GetFinetunedModel",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "DELETE /v1/finetuning/finetuned-models/{}",
+      "source": "finetuning/client/raw_client.go:183",
+      "sdk_method": "RawClient.DeleteFinetunedModel",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "DeleteFinetunedModel",
+      "effects": [
+        "delete"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "PATCH /v1/finetuning/finetuned-models/{}",
+      "source": "finetuning/client/raw_client.go:229",
+      "sdk_method": "RawClient.UpdateFinetunedModel",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "UpdateFinetunedModel",
+      "effects": [
+        "write"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "GET /v1/finetuning/finetuned-models/{}/events",
+      "source": "finetuning/client/raw_client.go:277",
+      "sdk_method": "RawClient.ListEvents",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "ListEvents",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "GET /v1/finetuning/finetuned-models/{}/training-step-metrics",
+      "source": "finetuning/client/raw_client.go:330",
+      "sdk_method": "RawClient.ListTrainingStepMetrics",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "ListTrainingStepMetrics",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/cohere-ai/cohere-go/v2",
+      "sdk_version": "v2.20.1",
+      "endpoint": "GET /v1/models/{}",
+      "source": "models/raw_client.go:46",
+      "sdk_method": "RawClient.Get",
+      "preset": "cohere",
+      "match": "one",
+      "send": "full",
+      "operation_id": "get-model",
+      "effects": [
+        "read"
+      ]
+    }
+  ]
+}

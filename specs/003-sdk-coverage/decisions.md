@@ -665,3 +665,29 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   (`.scratch/g10-drift-testfirst.txt`) and pass after (`.scratch/g10-drift-after.txt`). Quickstart scenario 1 rerun
   (`out/g10b`, `.scratch/g10b-run.txt`): 419 build-list differences listed, 0 drift (x/net equal; the 3 tinfoilsh
   attestation modules listed without a run version); 28 pass, 2 fail (the beta input-tokens finding); exit 1.
+
+## Full-coverage vendor SDKs (GOAL 10)
+
+### D-IM-13
+- Phase: GOAL 10 T024 | Tool: mcp__parallax__decide
+- Question: tasks.md names one file per SDK, sdkharness/sdk/<name>/calltable.json, including aws; sdkcalls produces 17
+  AWS call tables (16 aws-* modules and s3, D-IM-07). How are the AWS tables written?
+- Options: A one sdkharness/sdk/aws/calltable.json with the rows of all 17 tables, endpoints and one_operation summed
+  (1,309 and 1,254), each row's send kept as generated; B sdkharness/sdk/aws/<table>.calltable.json (17 files); C
+  sdkharness/sdk/<table>/calltable.json (17 folders)
+- Scores: A 72, B 52, C 20 (confidence 0.60) | Lead: 20
+- Result: A. Code (test first): sdkcalls `HarnessTables` and the `-harness` flag; `TestHarnessTables` failed before
+  (undefined: HarnessTables, `.scratch/g10-harness-testfirst.txt`) and passes after (`.scratch/g10-harness-after.txt`).
+
+### D-IM-14
+- Phase: GOAL 10 T025/T026 | Tool: mcp__parallax__decide
+- Question: how the anthropic (337 methods) and openai v3.108.0 (119 methods) argument builders are produced so that
+  every call fills each api:"required" parameter with a fixed placeholder value (D-IM-11), given D-PL-07 (hand-written
+  builder with fixed placeholder values, not hand-written call sites for every endpoint, not run-time reflection).
+- Options: A a committed generator script (scripts/gen-args.py) reads the pinned SDK source and writes args.go: one
+  static entry per call-table method, params literals filling each required field recursively with fixed placeholder
+  values (strings, numbers 1, the first declared constant of an enum type, the first variant of a union); args.go is
+  committed; B static entries generated, params filled at run time by reflection; C all 456 entries by hand; D run-time
+  reflection for service lookup and params
+- Scores: A 82, B 48, C 22, D 7 (confidence 0.67) | Lead: 34
+- Result: A.
