@@ -4,6 +4,7 @@ import (
 	"path/filepath"
 	"reflect"
 	"sort"
+	"strings"
 	"testing"
 )
 
@@ -76,5 +77,23 @@ func TestSampleRule(t *testing.T) {
 	want := []string{"p1/b", "p1/y", "p2/k", "p3/r"}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("Sample = %v, want %v", got, want)
+	}
+}
+
+// Effect classes: read-only (every effect is read) and change-effect (any effect that changes something); an
+// operation can be neither (spec FR-004; research F-S6-01).
+func TestClasses(t *testing.T) {
+	for _, tc := range []struct {
+		effects []string
+		want    string
+	}{
+		{[]string{"read"}, "read-only"},
+		{[]string{"write"}, "change-effect"},
+		{[]string{"read", "send"}, "change-effect"},
+		{nil, ""},
+	} {
+		if got := strings.Join(Classes(tc.effects), ","); got != tc.want {
+			t.Errorf("Classes(%v) = %q, want %q", tc.effects, got, tc.want)
+		}
 	}
 }

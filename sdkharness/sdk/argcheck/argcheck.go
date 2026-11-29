@@ -7,6 +7,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"mime"
 	"mime/multipart"
@@ -16,6 +17,7 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"perimeter-failclosed/sdkcore/calltable"
 )
@@ -32,7 +34,17 @@ type Recorder struct {
 func (r *Recorder) RoundTrip(req *http.Request) (*http.Response, error) {
 	var b []byte
 	if req.Body != nil {
-		b, _ = io.ReadAll(req.Body)
+		// a streaming request body (an AWS bidirectional event stream) stays open while the stream does: wait for the
+		// body at most 2 seconds, then record the request without it
+		done := make(chan []byte, 1)
+		go func() {
+			all, _ := io.ReadAll(req.Body)
+			done <- all
+		}()
+		select {
+		case b = <-done:
+		case <-time.After(2 * time.Second):
+		}
 	}
 	r.mu.Lock()
 	r.Reqs = append(r.Reqs, req)
@@ -48,6 +60,7 @@ type Field struct {
 	Query  bool   // carried in the query string
 	Path   bool   // carried in the URL path
 	Root   bool   // the whole request body (the params type's only body field, sent as the body root)
+	Member string // an AWS Input member: its placeholder value as text, looked for in the whole request
 	Filled bool
 }
 
@@ -130,8 +143,63 @@ func ArgField(in string, value any) Field {
 		f.Query = true
 	case "root":
 		f.Root = true
+	case "filled":
+		f.Path = true // only that the call fills it (a request body with no field to set)
 	}
 	return f
+}
+
+// MemberField is a required AWS Input member: carried when the request has it as a JSON or form key (awsJson,
+// awsQuery) or its placeholder value appears in the URL, headers or body (REST protocols).
+func MemberField(name string, value any) Field {
+	v := reflect.ValueOf(value)
+	for v.IsValid() && v.Kind() == reflect.Pointer && !v.IsNil() {
+		v = v.Elem()
+	}
+	text := "-" // a struct member: looked for by name only
+	if _, ok := value.(io.Reader); ok {
+		text = "harness" // a streamed payload member: the request body is the reader's content
+	} else if v.IsValid() {
+		switch v.Kind() {
+		case reflect.Slice, reflect.Array:
+			if v.Len() > 0 && v.Index(0).Kind() != reflect.Struct && v.Index(0).Kind() != reflect.Pointer {
+				text = fmt.Sprint(v.Index(0).Interface()) // a list member: its first element
+			}
+		case reflect.Map:
+			for _, k := range v.MapKeys() {
+				text = fmt.Sprint(k.Interface()) // a map member: a key
+				break
+			}
+		case reflect.Struct:
+			if tm, ok := v.Interface().(time.Time); ok {
+				text = tm.UTC().Format("2006-01-02T15") // a timestamp: its RFC 3339 prefix
+			}
+		default:
+			text = fmt.Sprint(v.Interface())
+		}
+	}
+	return Field{Name: name, Member: text, Filled: value != nil && !reflect.ValueOf(value).IsZero()}
+}
+
+func carriesMember(req *http.Request, body []byte, keys map[string]bool, f Field) bool {
+	lower := strings.ToLower(f.Name[:1]) + f.Name[1:] // REST-JSON member names are lower camel case
+	for _, n := range []string{f.Name, lower} {
+		if keys[n] || bytes.Contains(body, []byte(n+"=")) || bytes.Contains(body, []byte(n+".")) ||
+			bytes.Contains(body, []byte(`"`+n+`"`)) || bytes.Contains(body, []byte("<"+n)) {
+			return true
+		}
+	}
+	if strings.Contains(req.Header.Get("Content-Type"), "cbor") && bytes.Contains(body, []byte(f.Name)) {
+		return true // rpcv2Cbor: member names are CBOR text strings
+	}
+	if f.Member == "-" {
+		return false
+	}
+	all := req.URL.String() + " " + req.Host
+	for k, vs := range req.Header {
+		all += " " + k + ": " + strings.Join(vs, ",")
+	}
+	return f.Member != "" && (strings.Contains(all, f.Member) || bytes.Contains(body, []byte(f.Member)))
 }
 
 // BodyKeys returns the top-level keys of a JSON body (null values left out) or the field names of a multipart body.
@@ -173,6 +241,9 @@ type SDK struct {
 	Run func(r calltable.Row, h *http.Client) (ran bool, reason string)
 	// Required returns the row's required parameters as the call fills them (the SDK's own rule).
 	Required func(r calltable.Row) []Field
+	// Errors, when set, receives the error of each call by call-table source; a call that sends no request is
+	// reported with it.
+	Errors map[string]error
 	// SentMethod lists, by call-table source, rows whose recorded HTTP method is wrong, with the method the SDK sends
 	// (the gitlab extractor defect of decisions.md D-IM-18); their path is checked as recorded.
 	SentMethod map[string]string
@@ -222,7 +293,7 @@ func Check(t *testing.T, s SDK) {
 		}
 		withArgs++
 		if len(rec.Reqs) == 0 {
-			t.Errorf("%s: sent no request", r.SDKMethod)
+			t.Errorf("%s (%s, %s): sent no request: %v", r.SDKMethod, r.Source, r.Preset, s.Errors[r.Source+" "+r.Preset])
 			continue
 		}
 		got := rec.Reqs[0]
@@ -245,6 +316,11 @@ func Check(t *testing.T, s SDK) {
 				continue
 			}
 			switch {
+			case f.Member != "":
+				if !carriesMember(got, rec.Body[0], keys, f) {
+					t.Errorf("%s: request does not carry required member %s (%s %s; body %.160q)", r.SDKMethod, f.Name,
+						got.Method, got.URL, rec.Body[0])
+				}
 			case f.Path:
 				// a filled path parameter is in the URL path, which the method and path check above matched
 			case f.Root:

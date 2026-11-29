@@ -66,7 +66,10 @@ type Table struct {
 	SDK          string `json:"sdk"`
 	Endpoints    int    `json:"endpoints,omitempty"`     // endpoints the generator found
 	OneOperation int    `json:"one_operation,omitempty"` // endpoint and preset pairs matching exactly one operation
-	Rows         []Row  `json:"rows"`
+	// Classes, for a sampled table, gives per preset the effect classes of its one-operation endpoints before
+	// sampling, which the sample covers (spec FR-004, FR-015; decisions.md D-IM-19).
+	Classes map[string][]string `json:"classes,omitempty"`
+	Rows    []Row               `json:"rows"`
 }
 
 // Load reads a call table.

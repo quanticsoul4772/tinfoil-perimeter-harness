@@ -2,6 +2,86 @@
   "sdk": "googleapi",
   "endpoints": 923,
   "one_operation": 738,
+  "classes": {
+    "g_suite_admin": [
+      "read-only",
+      "change-effect"
+    ],
+    "gmail": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_analytics": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_big_query": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_books": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_business_profile": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_calendar": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_chat": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_cloud_natural_language": [
+      "change-effect"
+    ],
+    "google_cloud_storage": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_contacts": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_docs": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_drive": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_firebase_cloud_firestore": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_perspective": [
+      "change-effect"
+    ],
+    "google_sheets": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_slides": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_tasks": [
+      "read-only",
+      "change-effect"
+    ],
+    "google_translate": [
+      "read-only",
+      "change-effect"
+    ],
+    "you_tube": [
+      "read-only",
+      "change-effect"
+    ]
+  },
   "rows": [
     {
       "sdk_module": "google.golang.org/api",

@@ -779,3 +779,24 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   through the first exported method that calls them (22 rows), fills value-struct arguments' string fields
   (CustomAttribute) and sends readers as the upload body. argcheck: a parameter appended to a segment may be empty
   (repository/archive{}); SentMethod for rows whose recorded method is wrong.
+
+### D-IM-19
+- Phase: GOAL 11 item 3 (FR-015, FR-004 family check) | Tool: none (a recording field, not a choice among options;
+  follows FR-018 and the sample rule of research R-07)
+- Change (test first): calltable.Table gets `classes`, per preset the effect classes (read-only, change-effect) of its
+  one-operation endpoints before sampling, set by sdkcalls for sampled tables (cloudflare, gitlab, googleapi);
+  calltable.Classes and PresetClasses export the sample rule's classification. `TestClasses` and
+  `TestSampledTableRecordsClasses` failed before (`.scratch/g11-classes-testfirst.txt`) and pass after
+  (`.scratch/g11-classes-after.txt`). The harness tables were regenerated: rows and counts of all 9 unchanged, classes
+  added to cloudflare (1 preset), gitlab (1) and googleapi (20) (`.scratch/g11-t024-regen.txt`).
+- Family tests: sdkharness/sdk/aws and sdkharness/sdk/googleapi `TestFamilyEffectClasses`: each of the 16 aws presets
+  and each of the 20 google presets has a row with arguments for each class its one-operation endpoints have
+  (`.scratch/g11-family.txt`).
+- T031/T033 (test first): `sdkharness/sdk/googleapi/args_test.go` and `sdkharness/sdk/aws/args_test.go` failed before
+  args.go existed (`.scratch/g11-googleapi-testfirst.txt`, `.scratch/g11-aws-testfirst.txt`) and pass after: Google API
+  38 rows with arguments, AWS 1,309, 0 not run. scripts/gen-args.py googleapi and aws (scripts/gen-args-googleapi.py,
+  scripts/gen-args-aws.py). Fixes while the AWS test failed (`.scratch/g11-aws-run1.txt` to `-run6.txt`): a required
+  structure with no required member gets its first member filled (protocols leave empty structures out); the s3
+  preset's path-style client turns off S3 Express session auth; a bidirectional event stream is drained; argcheck
+  records a streaming body after 2 s unread, and matches AWS members by JSON, form, XML, lower-camel and CBOR names or
+  by value text.

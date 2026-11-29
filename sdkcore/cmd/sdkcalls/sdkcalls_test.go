@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"reflect"
 	"strings"
 
@@ -263,4 +264,25 @@ func keys(m map[string]calltable.Table) []string {
 		out = append(out, k)
 	}
 	return out
+}
+
+// A sampled table records, per preset, the effect classes of its one-operation endpoints before sampling, so the
+// family check (FR-015, FR-004) can see each class the sample has to cover (decisions.md D-IM-19).
+func TestSampledTableRecordsClasses(t *testing.T) {
+	cat, err := expect.Load("../../../harness/oracle/catalog-f3cbf08.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var eps []Endpoint
+	for i := 0; i < threshold; i++ {
+		eps = append(eps, Endpoint{Method: "GET", Path: "/v1/models", Source: fmt.Sprintf("model.go:%d", i), Func: "M"})
+	}
+	eps = append(eps, Endpoint{Method: "POST", Path: "/v1/chat/completions", Source: "chat.go:1", Func: "C"})
+	tab := Classify(SDK{Name: "openai", Module: "m", Version: "v1.0.0", Kind: "stainless", Presets: []string{"openai"}}, eps, cat)
+	if tab.OneOperation < threshold {
+		t.Fatalf("%d one-operation pairs, want a sampled table", tab.OneOperation)
+	}
+	if got := strings.Join(tab.Classes["openai"], ","); got != "read-only,change-effect" {
+		t.Fatalf("classes of openai = %q, want read-only,change-effect", got)
+	}
 }

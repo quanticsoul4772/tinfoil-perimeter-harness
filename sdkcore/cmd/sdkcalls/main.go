@@ -312,6 +312,7 @@ func Classify(sdk SDK, eps []Endpoint, cat *expect.Catalog) calltable.Table {
 		}
 		tab.Rows = append(matched, unmatched...)
 	} else {
+		tab.Classes = calltable.PresetClasses(matched)
 		tab.Rows = append(calltable.Sample(matched), unmatched...)
 	}
 	return tab

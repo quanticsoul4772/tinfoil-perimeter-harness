@@ -66,3 +66,46 @@ func Sample(rows []Row) []Row {
 	}
 	return out
 }
+
+// Effect class names (spec FR-004).
+const (
+	ClassReadOnly     = "read-only"
+	ClassChangeEffect = "change-effect"
+)
+
+// Classes returns the effect classes of an operation's effects: read-only, change-effect, or none.
+func Classes(effects []string) []string {
+	var out []string
+	if readOnly(effects) {
+		out = append(out, ClassReadOnly)
+	}
+	if changeEffect(effects) {
+		out = append(out, ClassChangeEffect)
+	}
+	return out
+}
+
+// PresetClasses returns, per preset, the effect classes of the rows matching exactly one operation, read-only first.
+func PresetClasses(rows []Row) map[string][]string {
+	seen := map[string]map[string]bool{}
+	for _, r := range rows {
+		if r.Match != MatchOne {
+			continue
+		}
+		if seen[r.Preset] == nil {
+			seen[r.Preset] = map[string]bool{}
+		}
+		for _, c := range Classes(r.Effects) {
+			seen[r.Preset][c] = true
+		}
+	}
+	out := map[string][]string{}
+	for p, s := range seen {
+		for _, c := range []string{ClassReadOnly, ClassChangeEffect} {
+			if s[c] {
+				out[p] = append(out[p], c)
+			}
+		}
+	}
+	return out
+}

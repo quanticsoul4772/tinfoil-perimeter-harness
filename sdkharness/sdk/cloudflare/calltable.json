@@ -2,6 +2,12 @@
   "sdk": "cloudflare",
   "endpoints": 2861,
   "one_operation": 2727,
+  "classes": {
+    "cloudflare_api": [
+      "read-only",
+      "change-effect"
+    ]
+  },
   "rows": [
     {
       "sdk_module": "github.com/cloudflare/cloudflare-go/v7",

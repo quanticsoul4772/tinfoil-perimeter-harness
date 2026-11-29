@@ -2,6 +2,12 @@
   "sdk": "gitlab",
   "endpoints": 1155,
   "one_operation": 894,
+  "classes": {
+    "gitlab": [
+      "read-only",
+      "change-effect"
+    ]
+  },
   "rows": [
     {
       "sdk_module": "gitlab.com/gitlab-org/api/client-go/v2",
