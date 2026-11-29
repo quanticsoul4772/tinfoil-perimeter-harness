@@ -448,3 +448,24 @@ Decisions given in the goal text as made by parallax decide before the run start
 - T024: `harness/report/coverage.go` SC022. Tests first: `harness/e2e/notrun_test.go` failed with `undefined: RecordNotRun`, `undefined: report.SC022` before the code existed (rule 2; the rows-count expectation was set to 38 before the rows file was written, after deciding the egress check is run-level, not a row).
 - Run `failclosed run --perimeter <checkout> --out out/i3-run` → exit 1; 39 end-to-end records (38 rows + the run-level egress check), all not_run with the D-I-03 reason; summary `SC-022 (end-to-end coverage): not met: 35 required default-group end-to-end cases did not run`; 0 schema-invalid records (jsonschema).
 - Not done because of D-I-03 (left unchecked in tasks.md): T013, T014, T016, T018-T023, T033, T035-T037. T015 is replaced by the isolation check (D-I-01).
+
+### D-I-04
+- Phase: implementation I4 (T038) | Tool: mcp__parallax__decide
+- Question: where to store the vendor spec copies (448 unique, 415 MB)?
+- Options: A `harness/testdata/vendor-specs/` with a new .gitignore there excluding the copies, commit only a manifest; B commit every copy; C `out/vendor-specs/` with the manifest under harness/testdata
+- Scores: A 82, B 20, C 66 (confidence 0.58) | Lead: 16
+- Result: A. `fetch-vendor-specs` writes `harness/testdata/vendor-specs/.gitignore` (`*`, `!.gitignore`, `!manifest.json`) and `manifest.json`.
+
+### D-I-05
+- Phase: implementation I4 (T039-T040) | Tool: mcp__parallax__decide
+- Question: how to read the 156 YAML vendor specs, given plan.md lists no third-party module?
+- Options: A import sigs.k8s.io/yaml, already in the Perimeter's module graph through go.work, and log the deviation; B JSON only, YAML presets not_run; C a minimal YAML parser in the harness
+- Scores: A 82, B 45, C 15 (confidence 0.685) | Lead: 37
+- Result: A. Deviation from plan.md Primary Dependencies: `harness/inventory` imports `sigs.k8s.io/yaml` (v1.6.0 in the workspace build list; no require line was needed in workspace mode).
+
+### I4 record
+- Tests first: `harness/inventory/inventory_test.go` failed with `undefined: Key`, `undefined: SpecRef`, … before the package existed; `harness/cmd/failclosed/inventory_test.go` failed with `unknown command "inventory"`; `TestCheckoutCatalogReadsPerimeterDir` failed with `undefined: checkoutCatalog`; `TestGitHubSpecsAndGzip` failed (github spec not joined) before the lock-key and gzip fix. `TestSummaryReportsMismatch` (T042) passed when added: the summary's mismatch line has existed since I1; the test records that behavior.
+- T038: `failclosed fetch-vendor-specs --perimeter <checkout>` → `stored 448 specs in harness/testdata/vendor-specs: matches_lock 359, differs_from_lock 89, fetch_failed 0`. HTTP GETs to the locked URLs with User-Agent `failclosed-harness`.
+- T040: `failclosed inventory --perimeter <checkout> --out out/i4-inventory` → `182 presets, 178 compared, 4 not_run` (exit 1 because of the not_run presets). The set is 182 because comma-separated preset values are split (D-P7-05); F-G5-02 counted 180 without splitting and inferred confluence and jira come from `confluence,jira`. GitHub-pinned specs are locked under `github:<repo>@<ref>:<file>` and some are gzip-compressed; both are handled. not_run: airtable (airtable format), linear and monday_com (graphql), dhl (stored YAML copy does not decode to a document).
+- T041: 111 read-only-method operations with a change effect; direct count 111; SC-016 pass.
+- T042: a local clone of the checkout at PR #100's head (`git clone --no-hardlinks --no-checkout` into `.scratch/perimeter-other`, then checkout `3faf0c56940a4e3cc1bde75fc89d49e24e65a6d3`; the original checkout unchanged) → `failclosed run --perimeter .scratch/perimeter-other --out out/i4-mismatch` summary: `Perimeter commit: 3faf0c5…`, `Commit mismatch: yes`, `Catalog differences from the stored f3cbf08 catalog: none (192 presets)` (PR #100 changes no preset JSON, F-G7-04). Catalog differences are now computed from the `--perimeter` checkout's preset files.

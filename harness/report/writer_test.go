@@ -75,6 +75,29 @@ func TestWriterRecordsValidateAgainstSchema(t *testing.T) {
 	}
 }
 
+// T042 / FR-001: a run against another commit reports the mismatch in the summary.
+func TestSummaryReportsMismatch(t *testing.T) {
+	schema, err := LoadSchema(schemaPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	w, err := NewWriter(dir, schema, RunInfo{ExpectationsCommit: PinnedCommit, PerimeterCommit: "3faf0c56940a4e3cc1bde75fc89d49e24e65a6d3", Groups: "default"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := w.Close(); err != nil {
+		t.Fatal(err)
+	}
+	summary, err := os.ReadFile(filepath.Join(dir, "summary.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(summary), "Commit mismatch: yes") {
+		t.Errorf("summary does not report the mismatch:\n%s", summary)
+	}
+}
+
 func TestSchemaRejectsInvalidRecords(t *testing.T) {
 	schema, err := LoadSchema(schemaPath)
 	if err != nil {

@@ -49,6 +49,8 @@ type runContext struct {
 
 const usage = `usage:
   failclosed run --perimeter <checkout-dir> [--slow] [--out <dir>]
+  failclosed inventory --perimeter <checkout-dir> [--out <dir>]
+  failclosed fetch-vendor-specs --perimeter <checkout-dir>
 `
 
 func run(args []string, stdout, stderr io.Writer) int {
@@ -59,6 +61,10 @@ func run(args []string, stdout, stderr io.Writer) int {
 	switch args[0] {
 	case "run":
 		return cmdRun(args[1:], stdout, stderr)
+	case "inventory":
+		return cmdInventory(args[1:], stdout, stderr)
+	case "fetch-vendor-specs":
+		return cmdFetch(args[1:], stdout, stderr)
 	default:
 		fmt.Fprintf(stderr, "unknown command %q\n%s", args[0], usage)
 		return 2

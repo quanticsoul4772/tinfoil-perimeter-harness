@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"path/filepath"
 	"runtime"
 	"strings"
 
@@ -20,13 +21,24 @@ var (
 	malformedDir   = "harness/testdata/malformed"
 )
 
+// checkoutCatalog reads the presets with HTTP operations from the --perimeter checkout's own preset files,
+// so catalog differences describe the checkout under test (FR-001; T042).
+func checkoutCatalog(perimeter string) (oracle.Catalog, error) {
+	return oracle.ExtractShipped(os.DirFS(filepath.Join(perimeter, "connector", "catalog", "presets")))
+}
+
 // runMatcher runs the in-process matcher checks: conforming requests (T027), violation rows (T029),
 // spellings (T030), malformed definitions (T031) and sensitive query names (T032).
 func runMatcher(ctx *runContext) error {
-	checkout, sources, err := matchcheck.LoadShipped()
+	_, sources, err := matchcheck.LoadShipped()
 	if err != nil {
 		return err
 	}
+	checkout, err := checkoutCatalog(ctx.perimeter)
+	if err != nil {
+		return fmt.Errorf("reading the checkout's presets: %w", err)
+	}
+	ctx.writer.AddHeader("In-process checks use the Perimeter code the go.work workspace builds against (scripts/make-go-work.sh)")
 	if d := report.CompareCatalog(ctx.catalog, checkout); d.Empty() {
 		ctx.writer.AddHeader(fmt.Sprintf("Catalog differences from the stored f3cbf08 catalog: none (%d presets)", len(checkout.Presets)))
 	} else {

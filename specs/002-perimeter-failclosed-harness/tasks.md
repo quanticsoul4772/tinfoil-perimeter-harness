@@ -90,11 +90,11 @@ Harness module in `harness/`; environment files in `container/` and `scripts/` (
 **Goal**: commit mismatch reporting; vendor operations with no preset operation.
 **Independent Test**: run against a checkout at another commit; run `failclosed inventory` on its own.
 
-- [ ] T038 [US4] Implement `fetch-vendor-specs` in `harness/inventory/fetch.go`: store each locked spec in `harness/testdata/vendor-specs/` with its sha256; report sources that fail to fetch or differ from the lock (decisions.md D-P2-02)
-- [ ] T039 [P] [US4] Implement the comparison key in `harness/inventory/normalize.go`: upper-case methods, one placeholder per path parameter, remove the preset's allowed format suffixes and trailing slashes (FR-014; decisions.md D-P5-05)
-- [ ] T040 [US4] Implement `harness/inventory/compare.go` writing `inventory.md` for every preset in FR-014's set (HTTP operations and at least one locked source, comma-separated preset values split), reporting the count; presets without a stored copy are not_run with the reason (FR-014, SC-011)
-- [ ] T041 [P] [US4] Implement `harness/inventory/effects.go`: list GET, HEAD and OPTIONS operations whose declared effects include write, generate, delete, admin, execute, send, share, publish or pay, and compare with a direct count (FR-015, SC-016)
-- [ ] T042 [US4] Wire commit mismatch and catalog differences from T010 into `summary.md` and verify with a checkout at another commit (FR-001, SC-012)
+- [X] T038 [US4] Implement `fetch-vendor-specs` in `harness/inventory/fetch.go`: store each locked spec in `harness/testdata/vendor-specs/` with its sha256; report sources that fail to fetch or differ from the lock (decisions.md D-P2-02)
+- [X] T039 [P] [US4] Implement the comparison key in `harness/inventory/normalize.go`: upper-case methods, one placeholder per path parameter, remove the preset's allowed format suffixes and trailing slashes (FR-014; decisions.md D-P5-05)
+- [X] T040 [US4] Implement `harness/inventory/compare.go` writing `inventory.md` for every preset in FR-014's set (HTTP operations and at least one locked source, comma-separated preset values split), reporting the count; presets without a stored copy are not_run with the reason (FR-014, SC-011)
+- [X] T041 [P] [US4] Implement `harness/inventory/effects.go`: list GET, HEAD and OPTIONS operations whose declared effects include write, generate, delete, admin, execute, send, share, publish or pay, and compare with a direct count (FR-015, SC-016)
+- [X] T042 [US4] Wire commit mismatch and catalog differences from T010 into `summary.md` and verify with a checkout at another commit (FR-001, SC-012)
 
 **Checkpoint**: all stories' results readable on their own.
 
