@@ -185,3 +185,6 @@ All seven phases pass.
      6aaa31d); a3bbeb6 and 10dfe02 were made while I5 was in progress or stopped. I0-I4 have one commit each.
   4. I3's exit is met through the goal's own fallback (isolation cannot be enforced; every I3 case not_run with
      the reason), not by running the cases.
+- Combined converge check (one call covering every [X] task, all non-test Go code under harness/ except load.go,
+  schema.go and the extract tool, e2e.json, spec.md, tasks.md, cli.md, and decisions.md lines 560-870):
+  supported, no findings.
