@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdk-result-record.schema.json",
+  "title": "Spec 003 result record",
+  "type": "object",
+  "required": ["group", "outcome", "perimeter_commit", "citation"],
+  "properties": {
+    "group": {"enum": ["sdk", "tinfoil-sdk", "attestation", "mcp"]},
+    "outcome": {"enum": ["pass", "fail", "not_judged", "not_run", "not_covered"]},
+    "reason": {"type": "string", "minLength": 1},
+    "perimeter_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "citation": {"type": "string", "minLength": 1, "description": "finding ID, decision ID or file:line behind the expectation"},
+    "preset": {"type": "string"},
+    "sdk_module": {"type": "string"},
+    "sdk_version": {"type": "string", "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+"},
+    "sdk_method": {"type": "string"},
+    "source": {"type": "string", "description": "SDK source file:line"},
+    "credential_variant": {"enum": ["unrecognized", "placeholder"]},
+    "connection_config": {"enum": ["shipped", "test-supplied"]},
+    "expected_operation": {"type": "string"},
+    "expected_effects": {"type": "array", "items": {"type": "string"}},
+    "observed": {"type": "string"},
+    "further_requests": {"type": "integer", "minimum": 0},
+    "refusal": {"type": "string"},
+    "expected_text": {"type": "string"},
+    "observed_text": {"type": "string"},
+    "connection_instance": {"enum": ["none", "returned"]},
+    "check": {"enum": ["gating", "token_placement", "scope_selection", "pinning"]},
+    "case": {"type": "string"},
+    "expected": {"type": "string"}
+  },
+  "allOf": [
+    {"if": {"properties": {"outcome": {"enum": ["not_judged", "not_run", "not_covered"]}}}, "then": {"required": ["reason"]}},
+    {"if": {"properties": {"group": {"enum": ["sdk", "tinfoil-sdk"]}, "outcome": {"enum": ["pass", "fail", "not_judged", "not_run"]}}},
+     "then": {"required": ["sdk_module", "sdk_version", "sdk_method", "source", "preset", "credential_variant", "connection_config", "observed", "further_requests"]}},
+    {"if": {"properties": {"group": {"const": "attestation"}}},
+     "then": {"required": ["refusal", "expected_text"]}},
+    {"if": {"properties": {"group": {"const": "mcp"}}},
+     "then": {"required": ["preset", "check"]}}
+  ]
+}

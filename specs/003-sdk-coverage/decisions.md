@@ -1,0 +1,249 @@
+# Decisions: 003 SDK coverage
+
+Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-S*-* are in
+`D:\Projects\tinfoil\sdk-coverage-research.md`; D-S0-01 to D-S6-02 are recorded there.
+
+## Specify
+
+### D-SP-01
+- Phase: specify (branch) | Tool: mcp__parallax__decide
+- Question: where spec 003's spec-kit artifacts are committed, given no spec-kit git extension hook is installed.
+- Options: A create branch 003-sdk-coverage from a91c451 and commit Part 2 there; B commit on
+  002-perimeter-failclosed-harness
+- Scores: A 88, B 22 (confidence 0.83) | Lead: 66
+- Result: A. Branch `003-sdk-coverage` created from a91c451.
+
+### D-SP-02 (spec input clarification 1)
+- Phase: specify | Tool: mcp__parallax__decide
+- Question: how google_gemini and google_ads are treated, given neither has a package in
+  google.golang.org/api@v0.317.0 (F-S6-08) and google.golang.org/genai is outside the v1 set.
+- Options: A keep both outside spec 003, reported not covered; B add google.golang.org/genai for google_gemini,
+  subject to confirming its custom-client and base-URL options, google_ads reported not covered; C add genai and a
+  Google Ads Go client
+- Scores: A 55, B 78, C 25 (confidence 0.615) | Lead: 23
+- Result: B. Confirmation (google.golang.org/genai@v1.79.1 in `.scratch/gomod`): `ClientConfig.HTTPClient *http.Client`
+  (client.go:141) and `HTTPOptions.BaseURL string` (types.go:2160). Endpoint count (`.scratch/s7_genai.py`, output
+  `.scratch/s7-genai.txt`): each `InternalFormatMap("<template>")` with the `http.Method…` passed to `sendRequest` in
+  the following 20 lines, prefixed `/v1beta/` (`{model}` as `models/{model}`), matched to google_gemini operations
+  by method and path: 42 endpoints, 31 matched (27 one operation, 4 several), 11 unmatched (among them the
+  Vertex-only `batchPredictionJobs` and `tuningJobs` paths), covering 35 read-only and 33 change operations of 151.
+  **Inference**: templates whose parameter is a whole resource name (`{name}`) are matched as spanning segments.
+
+### D-SP-03 (spec input clarification 2)
+- Phase: specify | Tool: mcp__parallax__decide
+- Question: whether tinfoil_websearch, which declares an MCP scope but whose catalog has no MCP connection (F-S5-08),
+  is in scope for the scope-selection requirement.
+- Options: A exclude it and report it not covered with the reason; B include it through a test-supplied MCP
+  connection; C include it only after research identifies the connection type
+- Scores: A 82, B 28, C 42 (confidence 0.70) | Lead: 40
+- Result: A. Scope selection is checked for github_mcp; tinfoil_websearch is reported not covered.
+
+### D-SP-04 (spec input clarification 3)
+- Phase: specify | Tool: mcp__parallax__decide
+- Question: whether the harness checks EHBP-encrypted Tinfoil SDK requests or only plain requests (F-S3-04 to
+  F-S3-06, D-S3-01).
+- Options: A plain requests only, EHBP-encrypted requests out of scope; B plain judged plus EHBP-shaped bodies
+  recorded unjudged; C a judged EHBP acceptance check
+- Scores: A 72, B 48, C 8 (confidence 0.62) | Lead: 24
+- Result: A.
+
+### D-SP-05 (spec input clarification 4)
+- Phase: specify | Tool: mcp__parallax__decide
+- Question: how a failed Tinfoil connection open is judged, given the open returns an error and no connection
+  instance (F-S4-04, F-S4-05).
+- Options: A pass when the error text matches the refusal's expected text and no connection instance is returned;
+  B pass on any error and no instance; C record the error text unjudged
+- Scores: A 88, B 45, C 12 (confidence 0.715) | Lead: 43
+- Result: A.
+
+### D-SP-06 (spec input clarification 5)
+- Phase: specify | Tool: mcp__parallax__decide
+- Question: whether an SDK's reaction to the gate's 403 (for example a retry) counts toward the result (F-S2-01).
+- Options: A judge the first request of each SDK call and record the number of further requests unjudged; B judge
+  every request including retries; C judge the first request and do not record later ones
+- Scores: A 84, B 40, C 58 (confidence 0.63) | Lead: 26
+- Result: A.
+
+## Clarify
+
+### D-CL-01
+- Phase: clarify Q1 | Tool: mcp__parallax__decide
+- Question: how SDK requests reach the Perimeter's matching when the preset's shipped connection config serves none
+  of the SDK's hosts (spec 002 `RESULTS.md`: tinfoil inference.tinfoil.sh, aws_s3 s3-external-1.amazonaws.com).
+- Options: A a test-supplied connection config for the same preset serving the SDK's host, recorded as test-supplied
+  in each result, with the shipped-config result kept as observed; B record those calls not judged with the
+  shipped-config reason; C pass the requests to the preset's matching directly without the host check, recording the
+  bypass
+- Scores: A 88, B 30, C 35 (confidence 0.765) | Lead: 53
+- Result: A.
+
+### D-CL-02
+- Phase: clarify Q2 | Tool: mcp__parallax__decide
+- Question: whether a call is sent for every SDK endpoint that matches exactly one preset operation (5,705 pairs) or a
+  sample per SDK.
+- Options: A every one-op endpoint; B a sample per SDK (at least one read-only and one change-effect call per SDK and
+  per family preset); C every one-op endpoint for SDKs under 200 such endpoints, a sample for larger SDKs
+- Scores: A 50, B 45, C 62 (confidence 0.56) | Lead: 12
+- Result: C. Every one-op endpoint: Tinfoil SDK 8, anthropic 135, openai 90, cohere 16, customer.io 10, Google GenAI 27
+  (286). Sample (cloudflare 2,699, gitlab 868, Google API 730, AWS 1,122): at least one read-only and one
+  change-effect call per SDK, and per family preset where its one-op endpoints include both.
+
+### D-CL-03
+- Phase: clarify Q3 | Tool: mcp__parallax__decide
+- Question: where the SDK, attestation and MCP results are recorded.
+- Options: A a separate results file and summary for spec 003's groups, with its own record schema, next to spec
+  002's in the run's output folder; B spec 002's results.jsonl and summary.md with an extended schema; C a separate
+  command with its own output folder
+- Scores: A 82, B 22, C 48 (confidence 0.67) | Lead: 34
+- Result: A.
+
+### D-CL-04
+- Phase: clarify Q4 | Tool: mcp__parallax__decide
+- Question: which SDK versions spec 003 uses.
+- Options: A pin the versions the research counted, a version change being a recorded decision that recomputes the
+  counts; B the latest version at implementation time; C pin, plus an unjudged latest-version comparison
+- Scores: A 82, B 28, C 60 (confidence 0.61) | Lead: 22
+- Result: A.
+
+## Constitution
+
+### D-CO-01
+- Phase: constitution amendment (speckit-constitution) | Tool: mcp__parallax__decide
+- Question: which version bump the amendment for spec 003 takes. The amendment widens principle IV (renamed Scoped
+  v1 → Scoped Coverage) to cover SDK-generated requests, in-process Tinfoil attestation refusals and MCP session
+  checks; widens principle I to accept sdk-coverage-research.md findings; adds in-process observable outcomes to
+  principle II; and pins SDK versions in principle III. No principle removed, no rule narrowed.
+- Options: A MINOR 1.1.0; B MAJOR 2.0.0 (principle IV redefined); C PATCH 1.0.1
+- Scores: A 68, B 27, C 5 (confidence 0.705) | Lead: 41
+- Result: A. `.specify/memory/constitution.md` amended to 1.1.0 (last amended 2026-11-29).
+
+## Plan
+
+### D-PL-01
+- Phase: plan P1 | Tool: mcp__parallax__decide
+- Question: where spec 003's code lives, given it needs SDK modules plus connector/tinfoil and connector/mcp, and spec
+  002's files and build list stay unchanged.
+- Options: A new module(s) with their own go.mod and their own workspace file written by a new script, spec 002 keeping
+  its go.work; B new packages in the harness module, extending harness/go.mod and go.work; C a new module added to the
+  existing go.work
+- Scores: A 92, B 6, C 20 (confidence 0.86) | Lead: 72
+- Result: A.
+
+### D-PL-02
+- Phase: plan P2 | Tool: mcp__parallax__decide
+- Question: how spec 003 is invoked so its results land next to spec 002's in a run's output folder without changing
+  `failclosed`.
+- Options: A a new command `sdkcheck run --perimeter <checkout> --out <dir>` writing its own results and summary into
+  <dir>; B a wrapper script running failclosed then sdkcheck; C extend failclosed run
+- Scores: A 86, B 55, C 4 (confidence 0.655) | Lead: 31
+- Result: A.
+
+### D-PL-03
+- Phase: plan P3 | Tool: mcp__parallax__decide
+- Question: how SDK requests enter the Perimeter's capture path in process.
+- Options: A per-dial net.Pipe into web.Handler.Serve with the dialed host:port as target, trusting the per-run CA
+  (F-S2-07, as spec 002's conn.go); B a loopback TLS listener; C a RoundTripper calling spec 002's Send directly
+- Scores: A 92, B 35, C 40 (confidence 0.76) | Lead: 52
+- Result: A.
+
+### D-PL-04
+- Phase: plan P4 | Tool: mcp__parallax__decide
+- Question: whether spec 003 imports spec 002's harness packages or re-implements them.
+- Options: A import exported APIs where they fit, re-implement unexported parts, keep spec 003's writer and schema
+  separate; B re-implement everything; C copy and modify spec 002's packages
+- Scores: A 88, B 42, C 25 (confidence 0.73) | Lead: 46
+- Result: A.
+
+### D-PL-05
+- Phase: plan P5 | Tool: mcp__parallax__decide
+- Question: openai-go/v3 is pinned at v3.42.0 (Tinfoil SDK, F-S3-02) and v3.108.0 (openai, F-S6-02); one build list
+  holds one version of a module.
+- Options: A the Tinfoil SDK group in its own module, workspace file and command build, both writing into the same
+  output folder; B v3.108.0 for both, recomputing the Tinfoil SDK counts; C v3.42.0 for both, recomputing the openai
+  counts
+- Scores: A 78, B 35, C 20 (confidence 0.715) | Lead: 43
+- Result: A. Consequence for the layout: shared code (capture transport, expectations, record writer) sits in a third
+  module with no SDK requirement, so both SDK modules can require it without sharing an openai-go version.
+
+### D-PL-06
+- Phase: plan P6 | Tool: mcp__parallax__decide
+- Question: how a raised version of a Perimeter dependency in spec 003's workspace build list is handled.
+- Options: A each run compares spec 003's build list with the Perimeter's own for the modules the Perimeter requires,
+  writes every difference into the summary, and reports a difference on the capture, matching, attestation or MCP path
+  as drift; B fail the build on any difference; C no check
+- Scores: A 86, B 40, C 4 (confidence 0.73) | Lead: 46
+- Result: A.
+
+### D-PL-07
+- Phase: plan P7 | Tool: mcp__parallax__decide
+- Question: how the SDK calls are produced with the arguments each SDK method needs.
+- Options: A a committed call table per SDK generated by a harness tool from the pinned SDK source (endpoint, source
+  file:line, method), plus a hand-written argument builder per SDK with fixed placeholder values; a call the builder
+  cannot fill is recorded not run with the reason; B hand-written call sites for every endpoint; C run-time reflection
+  with zero values
+- Scores: A 88, B 28, C 12 (confidence 0.80) | Lead: 60
+- Result: A.
+
+### D-PL-08
+- Phase: plan P8 | Tool: mcp__parallax__decide
+- Question: how the sample of calls is chosen for the sampled SDKs (cloudflare, gitlab, Google API, AWS; D-CL-02).
+- Options: A deterministic: per SDK and per qualifying family preset, the read-only and the change-effect
+  one-operation endpoint with the lowest operation ID; B random with a fixed seed recorded in the summary; C a
+  hand-picked list per SDK
+- Scores: A 88, B 45, C 40 (confidence 0.715) | Lead: 43
+- Result: A (research.md R-07).
+
+## Checklist follow-up
+
+### D-CK-01
+- Phase: checklist (traceability.md CHK013) | Tool: mcp__parallax__decide
+- Question: how an attestation refusal's observed error text is compared with its expected text (FR-008).
+- Options: A the observed text contains the refusal's fixed text up to its first format verb (for the read-error row,
+  the error the stub's broken read returns), the fragment recorded in each result; B exact equality with the full
+  text; C the fixed fragment as a prefix
+- Scores: A 90, B 25, C 50 (confidence 0.70) | Lead: 40
+- Result: A. Spec FR-008 updated; spec FR-021 to FR-023 added from D-PL-07, D-PL-06 and D-SP-06 (checklist items
+  CHK006, CHK007, CHK014, CHK025).
+
+## Analyze
+
+### Analyze run 1 (2026-11-29)
+- Findings: 0 CRITICAL, 4 HIGH (I1, C1, I2, G1), 2 MEDIUM (U1, U2), 1 LOW (L1).
+  - I1: connector/tinfoil (go.mod:9) and cmd/perimeter (go.mod:27) at f3cbf08 require tinfoil-go
+    v0.17.0-rc.3.0.20261022181158-836693177e53, whose go.mod:9 requires github.com/openai/openai-go/v3 v3.80.0; a
+    workspace listing them selects openai-go >= v3.80.0, breaking the Tinfoil SDK pin v3.42.0; harness/matchcheck
+    imports cmd/perimeter (malformed.go).
+  - C1: FR-018's sample covered only family presets with both effect classes, while FR-015 and SC-010 need a judged
+    call for every family preset with a one-operation endpoint (google_cloud_natural_language 0/12 and
+    google_perspective 0/2 have change operations only, F-S6-08).
+  - I2: the record schema required SDK-call fields on not-covered records that have no SDK call (FR-002, FR-014).
+  - G1: drift and the commit-mismatch line were tasked only for sdkcheck, not sdkcheck-tinfoil.
+  - U1: T046 compared spec 002 file hashes with a separate run whose summary has a different duration.
+  - U2: the summary had no field for SC-008 or the SC-016 per-SDK counts.
+  - L1: the checklists/requirements.md note about the clarify item is stale; left as is (owned by specify and
+    clarify).
+
+### D-AN-01
+- Phase: analyze run 1, finding I1 | Tool: mcp__parallax__decide
+- Question: how the Tinfoil SDK build keeps openai-go v3.42.0 given tinfoil-go v0.17.0-rc.3 requires v3.80.0.
+- Options: A the Tinfoil workspace lists only sdkcore, sdktinfoil, harness and the root, connector/web,
+  connector/slots and connector/credential modules; sdkcore imports harness/oracle only (not matchcheck) and
+  re-implements the connection setup; a build check asserts v3.42.0 in the Tinfoil build list; B move the Tinfoil SDK
+  to v3.80.0 and recompute; C vendor v3.42.0 under another module path
+- Scores: A 86, B 12, C 28 (confidence 0.79) | Lead: 58
+- Result: A. Fixes for C1, I2, G1, U1 and U2 follow the analyze recommendations (spec FR-018, record schema, tasks
+  T001, T004, T006, T011, T013, T022, T046, data-model Summary, research R-01 and R-07, plan Technical Context).
+
+### Analyze run 2 (2026-11-29)
+- Method: re-scan of spec.md, plan.md, tasks.md and the constitution, plus `mcp__parallax__grounded_verify` on tasks.md
+  with spec.md, plan.md, the constitution and the record schema as sources: supported, confidence 1, 3 passes, 0
+  findings.
+- Findings: 0 CRITICAL, 0 HIGH, 1 MEDIUM (M1: data-model.md SDK call result listed no `not_covered` outcome although
+  FR-002 and FR-014 records use it), 1 LOW (L1 from run 1, unchanged).
+- Fix: M1, data-model.md outcome row.
+
+### Analyze run 3 (2026-11-29)
+- Method: re-scan of spec.md, plan.md, tasks.md and the constitution (47 tasks, 23 FR, 17 SC; no NEEDS CLARIFICATION,
+  TODO or ??? marker in spec, plan or tasks), plus `mcp__parallax__grounded_verify` on data-model.md, contracts/cli.md
+  and the record schema with spec.md and plan.md as sources: supported, confidence 1, 3 passes, 0 findings.
+- Findings: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (L1 from run 1, left as is).
