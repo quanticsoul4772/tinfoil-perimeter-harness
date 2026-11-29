@@ -153,3 +153,17 @@ citations; spec.md FR-018 citation line adds D-RC-03; plan.md Scale/Scope "2,069
 "D-RC-03, recount-2.md" cited; quickstart.md scenario 2 "2,069 unmatched endpoints" -> "402 unmatched endpoints" with
 "D-RC-03, recount-2.md" cited; tasks.md no change. Stat: 3 files changed, 7 insertions, 7 deletions. Only count changes
 and citations of D-RC-03 and recount-2.md. Result: pass.
+
+## GOAL 10 (2026-11-29): full-coverage vendor SDKs (T024, T025, T026, T028, T030, T032)
+
+Evidence produced after GOAL 10 was set, on branch 003-sdk-coverage. Commits 510cca5 (T024, D-IM-13, D-IM-14),
+74e67e2 (T025/T026, argcheck), 1597952 (T028/T030/T032, D-IM-15, tasks.md).
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 T024 | `sdkcalls -harness sdkharness/sdk` wrote sdkharness/sdk/{anthropic,openai,cloudflare,cohere,gitlab,customerio,googleapi,genai,aws}/calltable.json (aws: the 17 AWS tables in one file, D-IM-13); endpoint, one-operation and unmatched counts equal recount-2.md for all 9 (anthropic 337/141/3, openai 119/96/0, cloudflare 2861/2727/115, cohere 16/16/0, gitlab 1155/894/129, customerio 11/10/1, googleapi 923/738/0, genai 57/28/29, aws 1309/1254/55; `.scratch/g10-t024.txt`); `TestHarnessTables` failed before and passes after | pass |
+| 2 builders | anthropic and openai: calls_gen.go from scripts/gen-args.py (D-IM-14), cohere, customer.io, genai hand-written; each args_test.go failed before args.go existed (`.scratch/g10-{anthropic,openai,cohere,customerio,genai}-testfirst.txt`) and passes after (`.scratch/g10-*-after.txt`); each asserts through argcheck.Check that every row gets arguments or a not-run reason (FR-021) and that every call fills and sends each required parameter (D-IM-11), and names its source of "required": api:"required" struct tags (anthropic, openai), resource-id arguments and request fields without omitempty (cohere), positional arguments refused by the SDK's ParamError validation (customer.io), positional arguments with the SDK's name checks (genai) | pass |
+| 3 counts | rows with arguments / not-run reason: anthropic 337/0, openai 119/0, cohere 16/0, customerio 11/0, genai 57/0; one-operation rows 141+96+16+10+28 = 291 all with arguments (SC-003); unmatched rows 3+1+29 = 33 all with arguments (SC-009); no not-run reason needed (`.scratch/g10-counts.txt`) | pass |
+| 4 tasks.md | grep: T001-T026, T028, T030, T032 checked, 29 lines; T027, T029, T031, T033-T047 unchecked, 18 lines | pass |
+| 5 tests | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/... ./sdkharness/...`: 12 packages ok, exit 0; `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: 3 packages ok, exit 0 (`.scratch/g10-gotest.txt`) | pass |
+| 6 unchanged | `git diff 93d59eb HEAD` on spec.md, plan.md, quickstart.md: 0 lines; `git diff 23b4c9f HEAD -- harness`: 0 lines | pass |
