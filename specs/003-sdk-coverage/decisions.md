@@ -443,3 +443,61 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
 - Lead: 50
 - Result: restore. spec.md, plan.md, quickstart.md and tasks.md restored from 25fdf4e. D-CK-02, D-CL-05 and D-CL-06 are
   superseded.
+
+## Implementation (GOAL 6, tasks T001-T018)
+
+### D-IM-01
+- Phase: T003/T004 | Tool: mcp__parallax__decide
+- Question: `require perimeter-failclosed/sdkcore` in sdkharness/go.mod and sdktinfoil/go.mod fails ("malformed module
+  path ... missing dot in first path element"); how do the two modules require sdkcore?
+- Options: A keep the require lines and add `replace perimeter-failclosed/sdkcore => ../sdkcore`; B drop the require
+  lines and rely on the workspace files; C rename sdkcore to a dotted module path
+- Scores: A 86, B 40, C 35 (confidence 0.73) | Lead: 46
+- Result: A.
+
+### D-IM-02
+- Phase: T001 | Tool: mcp__parallax__decide
+- Question: with forward-slash absolute paths in .scratch/go.work.003, `go build ./sdkcore/...` fails on this Windows
+  host ("directory prefix ... does not contain modules listed in go.work"); how does make-go-work-003.sh write paths?
+- Options: A native absolute paths (cygpath -w on Windows, unchanged elsewhere); B keep forward slashes and use import
+  paths in commands; C paths relative to .scratch
+- Scores: A 92, B 22, C 12 (confidence 0.85) | Lead: 70
+- Result: A.
+
+### D-IM-03
+- Phase: T010 (expect) | Tool: mcp__parallax__decide
+- Question: how the operations' other matchers pick the expected operation when several share method and path.
+- Options: A keep candidates whose query, header and body matchers the request satisfies, the one with strictly the
+  most matchers is expected, a tie or none satisfied is not_judged with the candidate IDs; B first ID; C always
+  not_judged
+- Scores: A 95, B 5, C 25 (confidence 0.85) | Lead: 70
+- Result: A.
+
+### D-IM-04
+- Phase: T016 (drift) | Tool: mcp__parallax__decide
+- Question: which modules are on the capture, matching, attestation or MCP path for drift (FR-022).
+- Options: A explicit list: every github.com/tinfoilsh/ module, github.com/modelcontextprotocol/go-sdk,
+  golang.org/x/net, golang.org/x/crypto; others listed, not marked drift; B every module the Perimeter requires; C only
+  github.com/tinfoilsh/ modules
+- Scores: A 88, B 30, C 42 (confidence 0.73) | Lead: 46
+- Result: A.
+
+### D-IM-05
+- Phase: T013/T014 (record) | Tool: mcp__parallax__decide
+- Question: how records are validated against contracts/sdk-result-record.schema.json given D-AN-01's import rule.
+- Options: A a standard-library validator in sdkcore/record for the subset the schema uses (spec 002's approach
+  re-implemented, plus integer, array, items, minimum); B import harness/report; C a third-party JSON Schema module
+- Scores: A 92, B 3, C 20 (confidence 0.86) | Lead: 72
+- Result: A.
+
+### D-IM-06
+- Phase: T010 (expect) | Tool: mcp__parallax__decide
+- Question: the stored catalog names most virtual-hosted aws_s3 operations `<Name>.virtual_hosted` (105), but the core
+  object operations' virtual-hosted forms are object.get, object.get.requester_pays, object.put, object.delete and
+  object.list (origin {origin}); how does ByName find the expected operation when `<Name>.virtual_hosted` is absent?
+  (Research F-S6-07 had inferred the `.virtual_hosted` rule from a sample; the T009 test was corrected before the
+  implementation to follow the catalog as shipped.)
+- Options: A try `<Name>.virtual_hosted`, else method and path among the {origin} operations, several resolved by
+  D-IM-03; B a hand-written alias table; C report them as none
+- Scores: A 92, B 25, C 8 (confidence 0.835) | Lead: 67
+- Result: A.

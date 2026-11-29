@@ -21,14 +21,14 @@ Go commands use the environment in `README.md` with `GOWORK` set to `.scratch/go
 
 ## Phase 1: Setup (Shared Infrastructure)
 
-- [ ] T001 Write `scripts/make-go-work-003.sh <perimeter-checkout>`: writes `.scratch/go.work.003` (go 1.27.3; use
+- [x] T001 Write `scripts/make-go-work-003.sh <perimeter-checkout>`: writes `.scratch/go.work.003` (go 1.27.3; use
   sdkcore, sdkharness, harness, and the checkout's root, connector/web, connector/slots, connector/credential,
   connector/tinfoil, connector/mcp, cmd/perimeter modules) and `.scratch/go.work.003-tinfoil` (go 1.27.3; use sdkcore,
   sdktinfoil, harness, and only the checkout's root, connector/web, connector/slots and connector/credential modules,
   because connector/tinfoil and cmd/perimeter require tinfoil-go v0.17.0-rc.3, which requires openai-go v3.80.0), all
   paths absolute (research.md R-01; D-PL-01, D-PL-05, D-AN-01)
-- [ ] T002 [P] Create `sdkcore/go.mod` (module perimeter-failclosed/sdkcore, go 1.27.3, no SDK requirement; D-PL-05)
-- [ ] T003 [P] Create `sdkharness/go.mod` (module perimeter-failclosed/sdkharness) requiring sdkcore and exactly these
+- [x] T002 [P] Create `sdkcore/go.mod` (module perimeter-failclosed/sdkcore, go 1.27.3, no SDK requirement; D-PL-05)
+- [x] T003 [P] Create `sdkharness/go.mod` (module perimeter-failclosed/sdkharness) requiring sdkcore and exactly these
   versions (FR-020, D-CL-04): github.com/anthropics/anthropic-sdk-go v1.84.0, github.com/openai/openai-go/v3 v3.108.0,
   github.com/cloudflare/cloudflare-go/v7 v7.15.0, github.com/cohere-ai/cohere-go/v2 v2.20.1,
   gitlab.com/gitlab-org/api/client-go/v2 v2.64.0, github.com/customerio/go-customerio/v3 v3.13.0,
@@ -37,7 +37,7 @@ Go commands use the environment in `README.md` with `GOWORK` set to `.scratch/go
   v1.74.3, elasticloadbalancingv2 v1.65.2, iam v1.68.2, lambda v1.118.2, rekognition v1.62.8, s3 v1.116.2, ses v1.43.2,
   sesv2 v1.80.2, sns v1.48.2, sqs v1.53.2, textract v1.51.2, transcribe v1.68.2), github.com/modelcontextprotocol/go-sdk
   v1.8.0
-- [ ] T004 [P] Create `sdktinfoil/go.mod` (module perimeter-failclosed/sdktinfoil) requiring sdkcore and
+- [x] T004 [P] Create `sdktinfoil/go.mod` (module perimeter-failclosed/sdktinfoil) requiring sdkcore and
   github.com/openai/openai-go/v3 v3.42.0 (F-S3-02, D-PL-05), and `sdktinfoil/buildlist_test.go` asserting that
   `go list -m github.com/openai/openai-go/v3` under `.scratch/go.work.003-tinfoil` reports v3.42.0 (D-AN-01)
 
@@ -45,49 +45,49 @@ Go commands use the environment in `README.md` with `GOWORK` set to `.scratch/go
 
 ## Phase 2: Foundational (Blocking Prerequisites, sdkcore)
 
-- [ ] T005 Write `sdkcore/capture/capture_test.go`: a dial to host:port runs `web.Handler.Serve` on the other end of a
+- [x] T005 Write `sdkcore/capture/capture_test.go`: a dial to host:port runs `web.Handler.Serve` on the other end of a
   `net.Pipe` with that target (F-S2-01, F-S2-02); the gate records the facts and refuses with 403; the client trusts
   the per-run CA; requests within one call are numbered, counting every request after the first on any connection the
   call opens (FR-016, FR-023); a dial to an address the run does not serve is recorded (SC-008)
-- [ ] T006 Implement `sdkcore/capture/capture.go` to pass T005; sdkcore imports from spec 002 only `harness/oracle`
+- [x] T006 Implement `sdkcore/capture/capture.go` to pass T005; sdkcore imports from spec 002 only `harness/oracle`
   (not `harness/matchcheck`, which imports cmd/perimeter) and re-implements the connection setup of
   `harness/matchcheck/conn.go` (D-PL-03, D-PL-04, D-AN-01)
-- [ ] T007 [P] Write `sdkcore/connconfig/connconfig_test.go`: the shipped connection config of a preset is loaded; when
+- [x] T007 [P] Write `sdkcore/connconfig/connconfig_test.go`: the shipped connection config of a preset is loaded; when
   it serves none of the SDK's hosts, a test-supplied config for the same preset serving the SDK's host is produced and
   marked `test-supplied` (FR-017, D-CL-01); cases tinfoil (inference.tinfoil.sh) and aws_s3
   (s3-external-1.amazonaws.com)
-- [ ] T008 [P] Implement `sdkcore/connconfig/connconfig.go` to pass T007
-- [ ] T009 [P] Write `sdkcore/expect/expect_test.go`: expected operation and effects from the stored f3cbf08 catalog
+- [x] T008 [P] Implement `sdkcore/connconfig/connconfig.go` to pass T007
+- [x] T009 [P] Write `sdkcore/expect/expect_test.go`: expected operation and effects from the stored f3cbf08 catalog
   (`harness/oracle/catalog-f3cbf08.json`) by method and normalized path when exactly one operation matches; AWS by
   operation name plus addressing variant (`.virtual_hosted`); several matches resolved by the operations' other
   matchers, else `not_judged` with the reason (FR-003, F-S6-03, F-S6-07, F-S6-09)
-- [ ] T010 [P] Implement `sdkcore/expect/expect.go` to pass T009
-- [ ] T011 [P] Write `sdkcore/calltable/calltable_test.go`: a call-table row has sdk_module, sdk_version, endpoint,
+- [x] T010 [P] Implement `sdkcore/expect/expect.go` to pass T009
+- [x] T011 [P] Write `sdkcore/calltable/calltable_test.go`: a call-table row has sdk_module, sdk_version, endpoint,
   source (SDK file:line), sdk_method, preset, match (`one`, `several`, `none`) and send (`full`, `sample`, `unmatched`)
   (data-model.md Call table row); the sample rule picks, per SDK and per family preset with a one-operation endpoint, the
   read-only and the change-effect endpoint with the lowest operation ID, or the one present when the preset has only
   one effect class (FR-004, FR-015, FR-018, D-PL-08, D-AN-01)
-- [ ] T012 [P] Implement `sdkcore/calltable/calltable.go` and `sdkcore/calltable/sample.go` to pass T011
-- [ ] T013 [P] Write `sdkcore/record/record_test.go`: records validate against
+- [x] T012 [P] Implement `sdkcore/calltable/calltable.go` and `sdkcore/calltable/sample.go` to pass T011
+- [x] T013 [P] Write `sdkcore/record/record_test.go`: records validate against
   `specs/003-sdk-coverage/contracts/sdk-result-record.schema.json` (outcome one of pass, fail, not_judged, not_run,
   not_covered; reason required for not_judged, not_run, not_covered; SDK records require sdk_module, sdk_version,
   sdk_method, source, preset, credential_variant, connection_config, observed, further_requests); sdk_version must
   equal the pinned version (SC-015); a call not run under FR-021 carries a reason (SC-016); the summary counts outcomes
   per group and per SDK or preset, the count of FR-021 not-run calls per SDK (SC-016), the dials to addresses the run
   does not serve (SC-008), and the commit and mismatch line (FR-007, FR-019, FR-021)
-- [ ] T014 [P] Implement `sdkcore/record/writer.go` and `sdkcore/record/summary.go` to pass T013, writing
+- [x] T014 [P] Implement `sdkcore/record/writer.go` and `sdkcore/record/summary.go` to pass T013, writing
   `<out>/sdk-results.jsonl` and `<out>/sdk-summary.md` (or the `tinfoil-sdk-` pair) and never writing spec 002's files
   (FR-019, D-CL-03)
-- [ ] T015 [P] Write `sdkcore/drift/drift_test.go`: given the Perimeter's build list and the run's build list, every
+- [x] T015 [P] Write `sdkcore/drift/drift_test.go`: given the Perimeter's build list and the run's build list, every
   difference is listed and a difference in a module on the capture, matching, attestation or MCP path is marked drift
   (FR-022, SC-017)
-- [ ] T016 [P] Implement `sdkcore/drift/drift.go` to pass T015 (build lists from `go list -m all` under each workspace
+- [x] T016 [P] Implement `sdkcore/drift/drift.go` to pass T015 (build lists from `go list -m all` under each workspace
   file; D-PL-06)
-- [ ] T017 Write `sdkcore/cmd/sdkcalls/sdkcalls_test.go`: on fixture snippets of each SDK's source pattern (stainless
+- [x] T017 Write `sdkcore/cmd/sdkcalls/sdkcalls_test.go`: on fixture snippets of each SDK's source pattern (stainless
   `path :=`, cohere `baseURL+`, gitlab `route(...)`+`withMethod`, google `ResolveRelative`+`http.NewRequest`, genai
   `InternalFormatMap`+`sendRequest`, aws `api_op_<Name>.go`, customer.io literals), the generator emits the endpoint,
   file:line and method (research.md R-08; F-S6-02, F-S6-05, F-S6-08, F-S6-09, D-SP-02)
-- [ ] T018 Implement `sdkcore/cmd/sdkcalls/main.go` to pass T017; it reads the pinned SDK source from the module cache
+- [x] T018 Implement `sdkcore/cmd/sdkcalls/main.go` to pass T017; it reads the pinned SDK source from the module cache
   and writes one call table per SDK, classifying each row `one`, `several` or `none` against the stored catalog (FR-005,
   D-PL-07)
 

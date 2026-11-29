@@ -1,0 +1,118 @@
+package record
+
+import (
+	"fmt"
+	"sort"
+	"strings"
+
+	"perimeter-failclosed/sdkcore/drift"
+)
+
+// Summary is the run-level information the summary reports besides the records (data-model.md Summary).
+type Summary struct {
+	ExpectationsCommit string
+	PerimeterCommit    string
+	Duration           string
+	Unserved           []string     // dials no connection served (spec SC-008)
+	BuildList          []drift.Diff // build-list differences (spec FR-022)
+}
+
+var outcomes = []string{"pass", "fail", "not_judged", "not_run", "not_covered"}
+
+type counts map[string]int
+
+func (c counts) row(name string) string {
+	var b strings.Builder
+	b.WriteString("| " + name + " |")
+	for _, o := range outcomes {
+		fmt.Fprintf(&b, " %d |", c[o])
+	}
+	return b.String()
+}
+
+func table(title, key string, groups map[string]counts) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "\n## %s\n\n| %s | pass | fail | not_judged | not_run | not_covered |\n|---|---|---|---|---|---|\n", title, key)
+	names := make([]string, 0, len(groups))
+	for n := range groups {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	for _, n := range names {
+		b.WriteString(groups[n].row(n) + "\n")
+	}
+	return b.String()
+}
+
+func (s Summary) render(prefix string, records []Record) string {
+	byGroup := map[string]counts{}
+	bySubject := map[string]counts{}
+	notRun := map[string]int{}
+	for _, r := range records {
+		if byGroup[r.Group] == nil {
+			byGroup[r.Group] = counts{}
+		}
+		byGroup[r.Group][r.Outcome]++
+		subject := r.SDKModule
+		if subject == "" {
+			subject = r.Preset
+		}
+		if subject == "" {
+			subject = r.Group
+		}
+		if bySubject[subject] == nil {
+			bySubject[subject] = counts{}
+		}
+		bySubject[subject][r.Outcome]++
+		if r.sdkCall() && r.Outcome == "not_run" {
+			notRun[r.SDKModule]++
+		}
+	}
+	var b strings.Builder
+	fmt.Fprintf(&b, "# Spec 003 results: %s\n\n", prefix)
+	fmt.Fprintf(&b, "- Expectations commit: %s\n", s.ExpectationsCommit)
+	fmt.Fprintf(&b, "- Perimeter commit: %s\n", s.PerimeterCommit)
+	mismatch := "no"
+	if s.PerimeterCommit != s.ExpectationsCommit {
+		mismatch = "yes"
+	}
+	fmt.Fprintf(&b, "- Commit mismatch: %s\n", mismatch)
+	if s.Duration != "" {
+		fmt.Fprintf(&b, "- Duration: %s\n", s.Duration)
+	}
+	fmt.Fprintf(&b, "- Records: %d\n", len(records))
+	modules := make([]string, 0, len(notRun))
+	for m := range notRun {
+		modules = append(modules, m)
+	}
+	sort.Strings(modules)
+	parts := make([]string, 0, len(modules))
+	for _, m := range modules {
+		parts = append(parts, fmt.Sprintf("%s %d", m, notRun[m]))
+	}
+	fmt.Fprintf(&b, "- FR-021 not-run calls: %s\n", orNone(strings.Join(parts, ", ")))
+	fmt.Fprintf(&b, "- Unserved dials: %s\n", orNone(strings.Join(s.Unserved, ", ")))
+	b.WriteString(table("By group", "Group", byGroup))
+	b.WriteString(table("By SDK or preset", "SDK or preset", bySubject))
+	b.WriteString("\n## Build-list differences\n\n")
+	if len(s.BuildList) == 0 {
+		b.WriteString("none\n")
+	} else {
+		b.WriteString("| Module | Perimeter | Run | Drift |\n|---|---|---|---|\n")
+		for _, d := range s.BuildList {
+			mark := "no"
+			if d.Drift {
+				mark = "yes"
+			}
+			fmt.Fprintf(&b, "| %s | %s | %s | %s |\n", d.Module, d.Perimeter, d.Run, mark)
+		}
+	}
+	return b.String()
+}
+
+func orNone(s string) string {
+	if s == "" {
+		return "none"
+	}
+	return s
+}
