@@ -577,3 +577,15 @@ Decisions given in the goal text as made by parallax decide before the run start
 
 ### Converge round 7 (exit check)
 - After commit 5f8b7ae, `mcp__parallax__grounded_verify` on both halves: other half supported, no findings; matcher half supported, no findings. Converge adds no task for increments marked done: the I5 exit is met.
+
+### Converge round 8 (full-record combined check)
+- A retry of the full-record combined `grounded_verify` (every [X] task, decisions.md from line 380, all non-test Go code but load.go, schema.go and the extract tool) completed: refuted, 2 findings, both fixed test first.
+  - T028/T029 (FR-004, SC-003): violation rows built on an operation whose host the shipped config does not serve were refused with "this connection does not serve" and passed vacuously (7 rows: F-G1-06/07/09 for aws_s3, custom_api, tinfoil). ViolationRows now builds rows only from operations whose conforming request the connection serves, and RunRows records a row refused for its host as not_run, except F-G1-15, whose rule is that a wildcard slot does not cover another port. Remaining not_run: F-G1-09 for custom_api and tinfoil, whose shipped connection configs serve no host. Building the rows now sends each conforming request once; the matcher tests take 113 s (13 s before).
+  - T001/T002 (contracts/cli.md): `run` builds the Perimeter binary (D-I-10 below).
+
+### D-I-10
+- Phase: implementation I5 (converge round 8) | Tool: mcp__parallax__decide
+- Question: cli.md says `run` builds the Perimeter binary into --out and exits 2 on a build failure; cmdRun never built it. Implement, or record the deviation?
+- Options: A implement (build cmd/perimeter from the checkout into <out>/bin with an overlay placeholder under <out>, exit 2 on failure); B record only (the end-to-end group does not run on this host, D-I-03)
+- Scores: A 75, B 36 (confidence 0.695) | Lead: 39
+- Result: A. `harness/cmd/failclosed/build.go`: `go build -overlay <out>/build/overlay.json -o <out>/bin/perimeter.exe .` in `<checkout>/cmd/perimeter` with GOWORK=off; the overlay replaces the checkout's `ui/dist/index.html`, which a source checkout lacks. summary.md names the binary. Test: a git repository with no cmd/perimeter gives exit 2 with "building the Perimeter binary". The checkout stays clean (git status empty, HEAD f3cbf08). Run `out/t10-run`: 65,837 records, pass 65,659, fail 3, not_run 175; binary 106 MB.

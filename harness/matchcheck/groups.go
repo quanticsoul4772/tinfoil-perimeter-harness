@@ -368,6 +368,11 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 			if err != nil || skip != "" {
 				continue
 			}
+			// Only operations whose host the shipped config serves give violation rows (D-I-02); a request the
+			// connection refuses for its host would not exercise the rule.
+			if res, err := conn.Send(req); err != nil || strings.HasPrefix(res.Err, "this connection does not serve ") {
+				continue
+			}
 			var d fullDef
 			if json.Unmarshal(op.Def, &d) != nil {
 				continue
@@ -746,6 +751,10 @@ func RunRows(rows []oracle.Expectation, ch *Checker, commit string, emit Emit) e
 		}
 		if err != nil {
 			r.Observed, r.Outcome, r.Reason = "not_run", report.NotRun, "harness: "+err.Error()
+		} else if strings.HasPrefix(res.Err, "this connection does not serve ") && row.FindingID != "F-G1-15" {
+			// F-G1-15 tests a host:port the wildcard slot does not cover; there the refusal is the rule's result.
+			// D-I-02 for violation rows: the refusal is about the host, so the row's rule was not exercised.
+			r.Observed, r.Outcome, r.Reason = "not_run", report.NotRun, "harness: the connection config does not serve this request's host ("+res.Err+")"
 		} else {
 			r.Observed = Classify(res, row.OperationID)
 			r.Outcome = report.Outcome(row.Case, row.ExpectedVerdict, r.Observed, row.OpenQuestion)

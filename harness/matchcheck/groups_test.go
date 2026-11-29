@@ -680,3 +680,50 @@ func TestViolatePresentKeepsConformingBody(t *testing.T) {
 		t.Errorf("body %s, want sel and p2 kept and p1 removed", req.Body)
 	}
 }
+
+// D-I-02 for violation rows: a row whose request the connection refuses because it does not serve the host
+// did not exercise its rule; the run records it not_run, not pass.
+func TestViolationRowUnservedHostNotRun(t *testing.T) {
+	_, ch := loaded(t)
+	if err := ch.AddFixtures(); err != nil {
+		t.Fatal(err)
+	}
+	req := encodeReq(&Req{Method: "GET", URL: "https://unserved.example.org/harness//empty-segment"})
+	row := oracle.Expectation{ID: "F-G1-09/test_slots/-/0", FindingID: "F-G1-09", Preset: "test_slots", OperationID: "-", Case: "violating", Request: req, ExpectedVerdict: "refused", Group: "default"}
+	var got collect
+	if err := RunRows([]oracle.Expectation{row}, ch, report.PinnedCommit, got.add); err != nil {
+		t.Fatal(err)
+	}
+	if r := got.recs[0]; r.Outcome != report.NotRun || !strings.Contains(r.Reason, "does not serve") {
+		t.Errorf("record %s (%s), want not_run with the unserved-host reason", r.Outcome, r.Reason)
+	}
+}
+
+// F-G1-15 tests exactly a host:port the wildcard slot does not cover, so its "does not serve" refusal is the
+// rule's result, not an unexercised row; and violation rows for aws_s3 are built from operations whose
+// host the shipped config serves.
+func TestUnservedHostRowsByRule(t *testing.T) {
+	c, ch := loaded(t)
+	rows, err := ViolationRows(only(c, "aws_s3"), ch)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range fixtureRows {
+		if f.finding == "F-G1-15" {
+			rows = append(rows, oracle.Expectation{ID: "F-G1-15/" + f.preset, FindingID: f.finding, Preset: f.preset, OperationID: f.op,
+				Case: "violating", Request: encodeReq(&Req{Method: f.method, URL: f.url}), ExpectedVerdict: f.verdict, Group: "default"})
+		}
+	}
+	var got collect
+	if err := RunRows(rows, ch, report.PinnedCommit, got.add); err != nil {
+		t.Fatal(err)
+	}
+	for _, r := range got.recs {
+		if r.FindingID == "F-G1-15" && r.Outcome != report.Pass {
+			t.Errorf("F-G1-15: %s (%s)", r.Outcome, r.Reason)
+		}
+		if r.Preset == "aws_s3" && strings.Contains(r.Reason, "does not serve") {
+			t.Errorf("aws_s3 %s %s: row built on an unserved host", r.FindingID, r.OperationID)
+		}
+	}
+}

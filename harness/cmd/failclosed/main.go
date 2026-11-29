@@ -96,6 +96,11 @@ func cmdRun(args []string, stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, "run:", err)
 		return 2
 	}
+	binary, err := buildPerimeter(*perimeter, *out)
+	if err != nil {
+		fmt.Fprintln(stderr, "run: building the Perimeter binary:", err)
+		return 2
+	}
 	schema, err := report.LoadSchema(*schemaPath)
 	if err != nil {
 		fmt.Fprintln(stderr, "run:", err)
@@ -132,7 +137,7 @@ func cmdRun(args []string, stdout, stderr io.Writer) int {
 	if len(names) > 0 {
 		built = strings.Join(names, ", ")
 	}
-	info.Header = append(info.Header, "Check groups in this build: "+built)
+	info.Header = append(info.Header, "Check groups in this build: "+built, "Perimeter binary: "+binary)
 	w, err := report.NewWriter(*out, schema, info, nil)
 	if err != nil {
 		fmt.Fprintln(stderr, "run:", err)
