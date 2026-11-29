@@ -116,3 +116,17 @@ GOAL 7 item 7, analyze report (speckit-analyze re-run after the count changes, a
 in full, which meets FR-018's minimum; left as is, since this goal limits tasks.md changes to counts); coverage 23 of 23
 FR with tasks; 17 SC each a fixed count or pass/fail; 0 placeholders, 0 ambiguity, 0 duplication; no constitution
 issue; no unmapped task. Result: pass.
+
+## GOAL 8 (2026-11-29): Tinfoil SDK group, T019-T023
+
+Evidence produced after GOAL 8 was set, on branch 003-sdk-coverage. Implementation commit d482908 (call table,
+argument builder, sdkcheck-tinfoil, sdkcore changes, decisions D-IM-09 and D-IM-10, tasks.md checkboxes).
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 T019-T023 | T019: `sdkcalls -only tinfoil` wrote 85 endpoints, 15 one-operation pairs, 85 rows (15 full, 70 unmatched), copied to `sdktinfoil/calls/calltable.json` (`.scratch/g8-t019.txt`). T020/T021: `sdktinfoil/calls/args_test.go`, `args.go` (85 of 85 rows have a call; base URL https://inference.tinfoil.sh/v1/, `option.WithHTTPClient`, plain requests). T022/T023: `sdktinfoil/cmd/sdkcheck-tinfoil/main_test.go`, `main.go`. grep of tasks.md: `- [x] T001`-`T023` 23 lines, `- [ ] T024`-`T047` 24 lines | pass |
+| 2 test first | args_test.go failed before args.go (undefined: Table, Build, NewClient; `.scratch/g8-args-testfirst.txt`) and passes after (3 tests, `.scratch/g8-args-after.txt`); main_test.go failed before main.go (undefined: cli; `.scratch/g8-main-testfirst.txt`) and passes after (TestUsageErrors, TestRun; `.scratch/g8-main-after.txt`) | pass |
+| 3 tests | `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: 3 packages ok, exit 0; `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/...`: 7 packages ok, exit 0 (`.scratch/g8-gotest.txt`) | pass |
+| 4 quickstart 1 | `.scratch/bin/sdkcheck-tinfoil.exe run --perimeter <checkout at f3cbf08f2959782e496a37b97cda0b94497e4def> --out out/g8` wrote out/g8/tinfoil-sdk-results.jsonl (345 records) and out/g8/tinfoil-sdk-summary.md. Summary: SC-002 "8 of 8 operations with an SDK call judged, 5 of 5 without one reported not covered" pass; "By connection config" shipped 170 not_judged, test-supplied 28 pass, 2 fail, 140 not_judged; SC-013 170 of 170 pass; commit and mismatch line "Commit mismatch: no"; build-list differences github.com/google/go-cmp v0.5.9/v0.7.0 and golang.org/x/tools v0.26.0/v0.42.0, drift no. Exit status 1: the 2 fail records (openai-go `BetaResponseInputTokenService.Count` sends `?beta=true`, which the tinfoil `responses.input_tokens` operation does not declare; decisions.md GOAL 8 finding), the status contracts/cli.md gives when any record is fail (`.scratch/g8-run.txt`) | pass |
+| 5 schema | `python -I .scratch/g8_validate.py out/g8/tinfoil-sdk-results.jsonl` (jsonschema 4.26.0, Draft 2020-12): 345 records, 345 valid, 0 invalid (`.scratch/g8-validate.txt`) | pass |
+| 6 unchanged | `git diff adaaf64 HEAD` on spec.md, plan.md, quickstart.md: 0 lines; `git diff 23b4c9f HEAD -- harness`: 0 lines | pass |
