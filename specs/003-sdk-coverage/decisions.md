@@ -301,3 +301,27 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   written during those runs.
 - `specify workflow run speckit` was not used: it dispatches the same commands to the same integration and also runs
   `speckit.implement`, which is outside Goal 5.
+
+### D-ST-03
+- Phase: goal item 6 objection | Tool: mcp__parallax__decide (lead under 10, run three times with reordered options)
+- Question: whether to regenerate the spec 003 artifacts through `specify workflow run` with a local workflow, given
+  the goal hook does not accept artifacts written by the agent while running the installed command skills, and item
+  10 allows at most 5 analyze runs (5 used).
+- Options: A keep the current artifacts; B regenerate everything through the workflow and accept breaking item 10;
+  C regenerate only plan.md, tasks.md and checklists through the workflow without a new analyze run
+- Run 1 (order A, B, C): A 22, B 33, C 42 | Lead 9 → C. Run 2 (order C, B, A): C 50, B 28, A 36 | Lead 14 → C.
+  Run 3 (order B, A, C): B 18, A 55, C 30 | Lead 25 → A.
+- Result: C (majority, 2 of 3).
+
+### D-ST-04
+- Phase: goal item 6, carrying out D-ST-03 | Tool: mcp__parallax__decide
+- Question: whether to carry out D-ST-03 given facts found while preparing it: `specify workflow run` dispatches each
+  command to a separate headless `claude -p` process (specify_cli integrations/claude `build_exec_args`), which can
+  write files only with SPECKIT_INTEGRATION_CLAUDE_EXTRA_ARGS=--dangerously-skip-permissions (integrations/base.py
+  lines 616-617), loads the user's RULES.md (an agent with no user present does nothing), is not bound to the recorded
+  decisions, overwrites plan.md, research.md, data-model.md, contracts/, quickstart.md, tasks.md and
+  checklists/traceability.md, and cannot be followed by an analyze run (item 10, 5 of 5 used).
+- Options: A run the workflow with --dangerously-skip-permissions, validate, commit if valid; B do not run it, keep
+  the artifacts and the recorded evidence; C run it without --dangerously-skip-permissions and record the result
+- Scores: A 27, B 52, C 42 (confidence 0.55) | Lead: 10
+- Result: B; supersedes D-ST-03. Item 6 stays as recorded in "Evidence for goal item 6".
