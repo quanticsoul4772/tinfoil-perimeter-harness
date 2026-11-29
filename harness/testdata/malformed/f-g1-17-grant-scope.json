@@ -1,0 +1,1 @@
+{"finding":"F-G1-17","check":"web","description":"grant names a field that is not in scope","preset":{"title":"Harness malformed","catalog":{"connection":{"http":{"hosts":["api.harness.test"]}}},"http":{"operations":{"items":{"action":"items.read","effects":["read"],"method":"GET","origin":"https://api.harness.test","path":"/items","scope":{},"grant":["x"]}}}}}

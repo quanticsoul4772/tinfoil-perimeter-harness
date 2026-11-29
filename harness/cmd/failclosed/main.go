@@ -6,6 +6,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"log"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -18,6 +19,8 @@ import (
 )
 
 func main() {
+	// The Perimeter's HTTP handling logs each refusal; the harness records them in results.jsonl instead.
+	log.SetOutput(io.Discard)
 	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
 }
 
@@ -28,7 +31,10 @@ type group struct {
 }
 
 // groups lists the check families this build of the harness runs, in order.
-var groups []group
+var groups = []group{
+	{"matcher", runMatcher},
+	{"policy-direct", runPolicyDirect},
+}
 
 type runContext struct {
 	perimeter string

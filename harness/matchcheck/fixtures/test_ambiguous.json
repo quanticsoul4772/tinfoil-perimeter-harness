@@ -1,0 +1,4 @@
+{"title":"Harness ambiguous routes (F-G1-01, F-G1-04)","catalog":{"group":"api","connection":{"http":{"hosts":["api.harness.test"]}}},
+"http":{"operations":{
+"item-by-id":{"action":"items.read","effects":["read"],"method":"GET","origin":"https://api.harness.test","path":"/items/{id}","scope":{}},
+"item-latest":{"action":"items.latest","effects":["read"],"method":"GET","origin":"https://api.harness.test","path":"/items/latest","scope":{}}}}}

@@ -1,0 +1,3 @@
+{"title":"Harness wildcard slot (F-G1-15)","catalog":{"group":"api","connection":{"http":{"slots":[{"origin":"https://*.harness.test","header":"X-Key","value":"key"}]}}},
+"http":{"operations":{
+"items":{"action":"items.read","effects":["read"],"method":"GET","origin":"https://api.harness.test","path":"/items","scope":{}}}}}

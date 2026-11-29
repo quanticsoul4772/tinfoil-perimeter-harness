@@ -1,0 +1,3 @@
+{"title":"Harness configured address range (F-G1-10)","catalog":{"group":"api","connection":{"http":{"hosts":["api.harness.test"],"slots":[{"origin":"https://api.harness.test","path":"/v1","header":"X-Key","value":"key"}]}}},
+"http":{"slots":true,"operations":{
+"items-v2":{"action":"items.read","effects":["read"],"method":"GET","origin":"https://api.harness.test","path":"/v2/items","scope":{}}}}}

@@ -1,0 +1,3 @@
+{"title":"Harness origin set (F-G1-13)","catalog":{"group":"api","connection":{"http":{"hosts":["*.harness.test","api.other.test"]}}},
+"http":{"origins":{"tenant":["https://{tenant}.harness.test"]},"operations":{
+"items":{"action":"items.read","effects":["read"],"method":"GET","origin":"{tenant}","path":"/items","scope":{}}}}}

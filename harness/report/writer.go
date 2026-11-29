@@ -49,6 +49,9 @@ func NewWriter(dir string, schema *Schema, run RunInfo, secrets []string) (*Writ
 		Detect: func(s string, d []byte) bool { return strings.Contains(string(d), s) }}, nil
 }
 
+// AddHeader adds a line to the summary header.
+func (w *Writer) AddHeader(line string) { w.run.Header = append(w.run.Header, line) }
+
 // Add validates one record and appends it.
 func (w *Writer) Add(r Record) error {
 	if err := r.Check(); err != nil {
