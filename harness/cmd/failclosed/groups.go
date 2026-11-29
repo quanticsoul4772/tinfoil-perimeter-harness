@@ -167,6 +167,9 @@ func runPolicyDirect(ctx *runContext) error {
 		if rec.Outcome != report.Pass || r.Observed != "forwarded" {
 			rec.Reason = strings.TrimSpace(r.Detail)
 		}
+		if r.Mismatch != "" {
+			rec.Outcome, rec.Reason = report.Fail, r.Mismatch
+		}
 		if err := ctx.writer.Add(rec); err != nil {
 			return err
 		}

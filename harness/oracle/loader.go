@@ -29,6 +29,8 @@ type Expectation struct {
 	// ConnectionOrigin, when set, is the origin option an {origin} operation is served under, possibly
 	// with a base path (F-G1-13), instead of the shipped config's first slot origin.
 	ConnectionOrigin string `json:"connection_origin,omitempty"`
+	// NotRun, when set, is the reason no request could be built for this row; the run records it not_run.
+	NotRun string `json:"not_run,omitempty"`
 }
 
 // Cases, Groups and Verdicts are the closed lists in data-model.md.

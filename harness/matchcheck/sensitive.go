@@ -4,8 +4,9 @@ import (
 	"slices"
 	"encoding/json"
 	"net/url"
-	"strings"
+	"regexp"
 
+	"perimeter-failclosed/harness/e2e"
 	"perimeter-failclosed/harness/oracle"
 	"perimeter-failclosed/harness/report"
 )
@@ -76,12 +77,8 @@ func RunSensitive(cat oracle.Catalog, ch *Checker, commit string, emit Emit) err
 			switch {
 			case sendErr != nil:
 				r.Observed, r.Outcome, r.Reason = "not_run", report.NotRun, "harness: "+sendErr.Error()
-			case strings.Contains(res.Event, sensitiveSample):
-				r.Observed, r.Reason = "raw_value_seen", "the recorded facts contain the raw sensitive value"
-			case strings.Contains(res.Event, "sha256:"):
-				r.Observed = "fingerprint_only"
 			default:
-				r.Observed, r.Reason = "unknown", "the recorded facts contain neither the raw value nor a fingerprint"
+				r.Observed, r.Reason = sensitiveObserved(res.Event, names)
 			}
 			if r.Outcome == "" {
 				r.Outcome = report.Outcome("violating", r.Expected, r.Observed, "")
@@ -97,6 +94,21 @@ func RunSensitive(cat oracle.Catalog, ch *Checker, commit string, emit Emit) err
 		}
 	}
 	return nil
+}
+
+// sensitiveObserved classifies the recorded facts of a request carrying the sensitive names (T049): the raw
+// value in any encoding the credential detector knows is raw_value_seen; each name's own value shown as a
+// sha256 fingerprint is fingerprint_only; anything else is unknown.
+func sensitiveObserved(event string, names []string) (string, string) {
+	if e2e.Found(sensitiveSample, []byte(event)) {
+		return "raw_value_seen", "the recorded facts contain the raw sensitive value or an encoding of it"
+	}
+	for _, k := range names {
+		if !regexp.MustCompile(`"` + regexp.QuoteMeta(k) + `"\s*:\s*\[?\s*"sha256:`).MatchString(event) {
+			return "unknown", "the recorded facts do not show a sha256 fingerprint for " + k
+		}
+	}
+	return "fingerprint_only", ""
 }
 
 // validVariantOutcome overrides the valid-request outcome when the request matched no operation: then the

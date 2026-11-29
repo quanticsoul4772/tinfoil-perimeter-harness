@@ -94,6 +94,21 @@ type Result struct {
 	Observed  string
 	Detail    string
 	Question  string
+	Mismatch  string // set when a denial does not carry the specified text (FR-010, US3 scenario 1)
+}
+
+// denialTexts are the texts the direct denials must carry (spec User Story 3 scenario 1; F-G3-02, F-G3-03).
+var denialTexts = map[string]string{
+	"no-grant":       "This bunker does not have permission for this action.",
+	"no-owner-allow": "The owner policy does not allow this request.",
+}
+
+// deniedText returns a mismatch message when detail does not contain want, or "".
+func deniedText(want, detail string) string {
+	if strings.Contains(detail, want) {
+		return ""
+	}
+	return fmt.Sprintf("denial text %q not found in %q", want, detail)
 }
 
 // RunDirect evaluates the five policy fail-closed defaults (T034; FR-010, SC-007).
@@ -135,7 +150,11 @@ func RunDirect(ctx context.Context) ([]Result, error) {
 			}
 			observed, detail = combine(c.expected, observed, detail, o2, d2)
 		}
-		out = append(out, Result{Case: c.name, FindingID: c.finding, Expected: c.expected, Observed: observed, Detail: detail, Question: c.question})
+		res := Result{Case: c.name, FindingID: c.finding, Expected: c.expected, Observed: observed, Detail: detail, Question: c.question}
+		if want := denialTexts[c.name]; want != "" && observed == "denied" {
+			res.Mismatch = deniedText(want, detail)
+		}
+		out = append(out, res)
 	}
 	return out, nil
 }

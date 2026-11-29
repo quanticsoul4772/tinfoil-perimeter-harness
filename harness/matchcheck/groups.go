@@ -212,7 +212,72 @@ func (ch *Checker) AddFixtures() error {
 	return nil
 }
 
-var violationSamples = []string{"harness-violation", "-", "_", "zz", "0", "1", "a", "harness.x", "x-1"}
+var violationSamples = []string{"harness-violation", "-", "_", "zz", "0", "1", "a", "harness.x", "x-1", "harness:x"}
+
+// violatingCandidates returns values to try against a capture pattern: the fixed samples, then the literal
+// text of each top-level alternative of the pattern. An exclusion pattern such as [^m].*|m(?:|[^e].*|e.+)
+// rejects only its excluded literal ("me"), which this yields.
+func violatingCandidates(pat string) []string {
+	out := append([]string{}, violationSamples...)
+	for _, branch := range topBranches(pat) {
+		if lit := literalOf(branch); lit != "" {
+			out = append(out, lit)
+		}
+	}
+	return out
+}
+
+// topBranches splits a regular expression at its top-level "|", outside groups and bracket expressions.
+func topBranches(pat string) []string {
+	var out []string
+	depth, inClass, start := 0, false, 0
+	for i := 0; i < len(pat); i++ {
+		switch c := pat[i]; {
+		case c == '\\':
+			i++
+		case inClass:
+			if c == ']' {
+				inClass = false
+			}
+		case c == '[':
+			inClass = true
+		case c == '(':
+			depth++
+		case c == ')':
+			depth--
+		case c == '|' && depth == 0:
+			out = append(out, pat[start:i])
+			start = i + 1
+		}
+	}
+	return append(out, pat[start:])
+}
+
+// literalOf keeps the literal characters of a branch: escapes give their character; bracket expressions,
+// group syntax and the operators . * + ? | are dropped.
+func literalOf(branch string) string {
+	var b strings.Builder
+	for i := 0; i < len(branch); i++ {
+		c := branch[i]
+		switch {
+		case c == '\\' && i+1 < len(branch):
+			i++
+			b.WriteByte(branch[i])
+		case c == '[':
+			for i++; i < len(branch) && branch[i] != ']'; i++ {
+				if branch[i] == '\\' {
+					i++
+				}
+			}
+		case c == '(' && strings.HasPrefix(branch[i:], "(?:"):
+			i += 2
+		case strings.IndexByte("()|.*+?{}^$", c) >= 0:
+		default:
+			b.WriteByte(c)
+		}
+	}
+	return b.String()
+}
 
 type fullDef struct {
 	opDef
@@ -232,6 +297,42 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 			FindingID: finding, Preset: preset, OperationID: op, Case: "violating", Request: encodeReq(req),
 			ExpectedVerdict: verdict, Group: "default", OpenQuestion: violationQuestions[finding]})
 	}
+	// notRunFeatures lists, as rows the run records not_run, each feature the preset's operations use for
+	// which no violating row was added (SC-003): capture patterns (F-G1-02), JSON field and present
+	// matchers (F-G1-05) and GraphQL matchers (F-G1-22).
+	notRunFeatures := func(p oracle.PresetOps, did map[string]bool, reason string) {
+		uses := map[string]string{}
+		for _, op := range p.Operations {
+			if op.Kind == "websocket" || RefusedMethods[op.Method] || op.Method == "*" {
+				continue
+			}
+			var d fullDef
+			if json.Unmarshal(op.Def, &d) != nil {
+				continue
+			}
+			if len(d.PathPatterns) > 0 && uses["F-G1-02"] == "" {
+				uses["F-G1-02"] = op.ID
+			}
+			if d.Body == "json" && len(d.Fields) > 0 && uses["F-G1-05"] == "" {
+				uses["F-G1-05"] = op.ID
+			}
+			if d.Body == "json" && len(d.Present) > 0 && uses["F-G1-05-present"] == "" {
+				uses["F-G1-05-present"] = op.ID
+			}
+			if d.GraphQL != nil && uses["F-G1-22"] == "" {
+				uses["F-G1-22"] = op.ID
+			}
+		}
+		for _, key := range []string{"F-G1-02", "F-G1-05", "F-G1-05-present", "F-G1-22"} {
+			if uses[key] == "" || did[key] {
+				continue
+			}
+			finding := strings.TrimSuffix(key, "-present")
+			rows = append(rows, oracle.Expectation{ID: fmt.Sprintf("%s/%s/%s/%d/not-run", finding, p.Name, uses[key], len(rows)),
+				FindingID: finding, Preset: p.Name, OperationID: uses[key], Case: "violating", ExpectedVerdict: "not_matched",
+				Group: "default", OpenQuestion: violationQuestions[finding], NotRun: reason})
+		}
+	}
 	withConfig := func(config map[string]any) {
 		rows[len(rows)-1].ConnectionConfig, _ = json.Marshal(config)
 	}
@@ -248,6 +349,7 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 				}
 			}
 			add(p.Name, "-", "F-G1-09", "refused", &Req{Method: "GET", URL: origin + "/harness//empty-segment"})
+			notRunFeatures(p, nil, "harness: the connection could not be opened: "+err.Error())
 			continue
 		}
 		var built []struct {
@@ -352,6 +454,7 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 			rows[len(rows)-1].ConnectionOrigin = conn.Origin + "/harness-base"
 		}
 		if len(built) == 0 {
+			notRunFeatures(p, nil, "harness: no conforming request could be built for any of the preset's operations")
 			continue
 		}
 		var did = map[string]bool{}
@@ -451,6 +554,7 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 				did["F-G1-22"] = true
 			}
 		}
+		notRunFeatures(p, did, "harness: no violating request could be built from the preset's buildable operations")
 	}
 	for _, f := range fixtureRows {
 		add(f.preset, f.op, f.finding, f.verdict, &Req{Method: f.method, URL: f.url})
@@ -475,14 +579,19 @@ func violateCapture(conn *Conn, op oracle.Op, d fullDef) (*Req, bool) {
 	}
 	sort.Strings(names)
 	for _, name := range names {
-		if !strings.Contains(d.Path, "{"+name+"}") {
-			continue
+		// The capture may be a single-segment {name} or a rest capture {name*}.
+		holder := "{" + name + "}"
+		if !strings.Contains(d.Path, holder) {
+			holder = "{" + name + "*}"
+			if !strings.Contains(d.Path, holder) {
+				continue
+			}
 		}
 		re, err := regexp.Compile(`\A(?:` + d.PathPatterns[name] + `)\z`)
 		if err != nil {
 			continue
 		}
-		for _, bad := range violationSamples {
+		for _, bad := range violatingCandidates(d.PathPatterns[name]) {
 			if re.MatchString(bad) {
 				continue
 			}
@@ -491,7 +600,7 @@ func violateCapture(conn *Conn, op oracle.Op, d fullDef) (*Req, bool) {
 				patterns[k] = v
 			}
 			delete(patterns, name)
-			path := strings.ReplaceAll(d.Path, "{"+name+"}", bad)
+			path := strings.ReplaceAll(d.Path, holder, bad)
 			v := op
 			def := map[string]any{}
 			if json.Unmarshal(op.Def, &def) != nil {
@@ -527,6 +636,8 @@ func violateFields(r *Req, d fullDef) (*Req, bool) {
 			changed = !v
 		case float64:
 			changed = v + 1
+		case nil:
+			changed = "harness" // the field must be absent; sending it violates the matcher
 		default:
 			continue
 		}
@@ -596,6 +707,13 @@ func RunRows(rows []oracle.Expectation, ch *Checker, commit string, emit Emit) e
 	for _, row := range rows {
 		r := report.Record{Preset: row.Preset, OperationID: row.OperationID, FindingID: row.FindingID,
 			Expected: row.ExpectedVerdict, Group: row.Group, OpenQuestion: row.OpenQuestion, PerimeterCommit: commit}
+		if row.NotRun != "" {
+			r.Observed, r.Outcome, r.Reason = "not_run", report.NotRun, row.NotRun
+			if err := emit(r); err != nil {
+				return err
+			}
+			continue
+		}
 		conn, err := ch.ConnWith(row.Preset, row.ConnectionConfig, row.ConnectionOrigin)
 		var res Result
 		if err == nil {

@@ -64,3 +64,22 @@ func TestCombineAskAllow(t *testing.T) {
 		t.Errorf("both approval_required: observed %s", got)
 	}
 }
+
+// T048 / FR-010, US3 scenario 1: the direct denials carry the specified texts.
+func TestDeniedText(t *testing.T) {
+	if deniedText("The owner policy does not allow this request.", "something else") == "" {
+		t.Error("a different denial text was accepted")
+	}
+	if deniedText("The owner policy does not allow this request.", "x; The owner policy does not allow this request.") != "" {
+		t.Error("the specified denial text was not accepted")
+	}
+	results, err := RunDirect(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, r := range results {
+		if r.Mismatch != "" {
+			t.Errorf("%s: %s", r.Case, r.Mismatch)
+		}
+	}
+}

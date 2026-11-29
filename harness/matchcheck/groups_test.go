@@ -1,12 +1,14 @@
 package matchcheck
 
 import (
+	"encoding/base64"
 	"bytes"
 	"encoding/json"
 	"io/fs"
 	"net/url"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -509,4 +511,128 @@ func fixtureSub(t *testing.T) fs.FS {
 		t.Fatal(err)
 	}
 	return sub
+}
+
+// T045: a capture pattern on a rest capture ({name*}) gets a violating value too.
+func TestViolateRestCapture(t *testing.T) {
+	c, ch := loaded(t)
+	op := findOp(t, c, "g_suite_admin", "directory.orgunits.get.nested")
+	conn, err := ch.Conn("g_suite_admin")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var d fullDef
+	if err := json.Unmarshal(op.Def, &d); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := violateCapture(conn, op, d); !ok {
+		t.Error("no violating request for the rest capture {orgUnitPath*}")
+	}
+}
+
+// T046: a feature a preset uses but for which no violating request can be built is listed as a row
+// that the run records not_run with the reason; T050: later operations are tried before that.
+func TestUnbuildableFeatureRecordedNotRun(t *testing.T) {
+	ch := NewChecker(map[string][]byte{"broken": []byte(`{"title":`)})
+	cat := oracle.Catalog{Presets: []oracle.PresetOps{{Name: "broken", Operations: []oracle.Op{{ID: "x", Method: "GET", Origin: "https://broken.test", Path: "/x/{id}", Kind: "http",
+		Def: json.RawMessage(`{"method":"GET","origin":"https://broken.test","path":"/x/{id}","path_patterns":{"id":"[0-9]+"}}`)}}}}}
+	rows, err := ViolationRows(cat, ch)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var notRun *oracle.Expectation
+	for i, r := range rows {
+		if r.FindingID == "F-G1-02" && r.NotRun != "" {
+			notRun = &rows[i]
+		}
+	}
+	if notRun == nil {
+		t.Fatal("no not_run F-G1-02 row for a preset whose connection cannot be opened")
+	}
+	var got collect
+	if err := RunRows([]oracle.Expectation{*notRun}, ch, report.PinnedCommit, got.add); err != nil {
+		t.Fatal(err)
+	}
+	if r := got.recs[0]; r.Outcome != report.NotRun || r.Reason != notRun.NotRun {
+		t.Errorf("record %+v, want not_run with reason %q", r, notRun.NotRun)
+	}
+}
+
+// T050: the F-G1-02 row comes from a later operation when the first capture-pattern operation has no
+// violating value (github has many capture-pattern operations; every preset with a buildable one gets a
+// row or a not_run row).
+func TestCapturePatternRowOrNotRun(t *testing.T) {
+	c, ch := loaded(t)
+	rows, err := ViolationRows(c, ch)
+	if err != nil {
+		t.Fatal(err)
+	}
+	has := map[string]bool{}
+	for _, r := range rows {
+		if r.FindingID == "F-G1-02" {
+			has[r.Preset] = true
+		}
+	}
+	for _, p := range c.Presets {
+		for _, op := range p.Operations {
+			var d fullDef
+			if json.Unmarshal(op.Def, &d) == nil && len(d.PathPatterns) > 0 && op.Kind != "websocket" {
+				if !has[p.Name] {
+					t.Errorf("%s uses path_patterns but has no F-G1-02 row or not_run row", p.Name)
+				}
+				break
+			}
+		}
+	}
+}
+
+// T049: fingerprint_only needs the sensitive key's own value fingerprinted and no encoded raw value.
+func TestSensitiveObserved(t *testing.T) {
+	keys := []string{"api_key"}
+	if got, _ := sensitiveObserved(`{"query":{"api_key":["sha256:ab"]}}`, keys); got != "fingerprint_only" {
+		t.Errorf("fingerprinted key: %s", got)
+	}
+	if got, _ := sensitiveObserved(`{"query":{"other":["sha256:ab"],"api_key":["x"]}}`, keys); got == "fingerprint_only" {
+		t.Error("a fingerprint on another key counted as the sensitive key's")
+	}
+	enc := base64.StdEncoding.EncodeToString([]byte(sensitiveSample))
+	if got, _ := sensitiveObserved(`{"query":{"api_key":["sha256:ab"]},"h":"`+enc+`"}`, keys); got != "raw_value_seen" {
+		t.Errorf("base64 raw value: %s", got)
+	}
+}
+
+// F-G1-02: an exclusion pattern rejects only its excluded literal ("me", "search", "$count"); the
+// violating candidates include that literal, and "[^:]+" gets a value with ":".
+func TestExcludedLiteralCandidates(t *testing.T) {
+	for pat, want := range map[string]string{
+		`[^m].*|m(?:|[^e].*|e.+)`: "me",
+		`[^s].*|s(?:|[^e].*|e(?:|[^a].*|a(?:|[^r].*|r(?:|[^c].*|c(?:|[^h].*|h.+)))))`: "search",
+		`[^\$].*|\$(?:|[^c].*|c(?:|[^o].*|o(?:|[^u].*|u(?:|[^n].*|n(?:|[^t].*|t.+)))))`: "$count",
+		`[^:]+`: "",
+	} {
+		re := regexp.MustCompile(`\A(?:` + pat + `)\z`)
+		found := false
+		for _, c := range violatingCandidates(pat) {
+			if !re.MatchString(c) && (want == "" || c == want) {
+				found = true
+			}
+		}
+		if !found {
+			t.Errorf("%s: no violating candidate (want %q) in %v", pat, want, violatingCandidates(pat))
+		}
+	}
+}
+
+// F-G1-05: a field required absent (null) is violated by sending it.
+func TestViolateNullField(t *testing.T) {
+	d := fullDef{opDef: opDef{Body: "json", Fields: map[string]any{"/web_search_options": nil}}}
+	req, ok := violateFields(&Req{Method: "POST", URL: "https://x.test/v1", Body: []byte(`{}`)}, d)
+	if !ok || !strings.Contains(string(req.Body), "web_search_options") {
+		t.Errorf("null-required field not violated: ok %v, body %s", ok, func() string {
+			if req == nil {
+				return ""
+			}
+			return string(req.Body)
+		}())
+	}
 }

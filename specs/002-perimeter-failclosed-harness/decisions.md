@@ -556,3 +556,14 @@ Decisions given in the goal text as made by parallax decide before the run start
 - Assessment: `mcp__parallax__grounded_verify` in two halves (matcher; cmd, e2e, inventory, report, policycheck), one pass each, after commit a1b9c27. Matcher half: refuted, 4 findings; other half: refuted, 2 findings. All 6 are on [X] tasks (T028, T029, T032, T034, T040).
 - Per D-I-07 they are appended to tasks.md as `## Phase 8: Convergence` (T045-T050) under the converge skill's append contract, and the I5 exit (converge adds no task for increments marked done) is recorded as not met.
 - Trend of findings per round: 24, 7, 5, 14 (7 + 7, round 4 in two halves), 6.
+
+### Phase 8 (T045-T050) record
+- The goal hook reported the goal not satisfied while I5's exit was unmet, so the Phase 8 tasks were implemented, test first (each test failed first: `undefined: NotRun`, `undefined: sensitiveObserved`, `undefined: deniedText`, `undefined: violatingCandidates`, the inventory command reading the stored catalog).
+  - T045: violateCapture handles rest captures (`{name*}`).
+  - T046: each feature a preset's operations use (capture patterns, JSON field and present matchers, GraphQL) with no violating row gets a row the run records not_run with the reason (row field `not_run`), including presets whose connection cannot be opened.
+  - T047: inventory reads the preset operations from the `--perimeter` checkout (the `--catalog` flag of `inventory` is removed), the same source as format_suffixes and trailing_slash.
+  - T048: the direct no-grant and no-owner-allow denials must carry "This bunker does not have permission for this action." and "The owner policy does not allow this request."; a different text is a failure. Both texts are present in the run.
+  - T049: fingerprint_only needs each sent sensitive name's own value shown as `sha256:` and no encoding of the raw value (e2e.Found).
+  - T050: the F-G1-02/F-G1-05/F-G1-22 loops already try later operations until one yields a row; T046 records the rest. A test checks that every preset with capture patterns has an F-G1-02 row.
+- T046's not_run rows first showed 45 presets with capture patterns and 10 with field matchers that had never been tested. Two builder gaps caused them, both fixed test first: exclusion patterns (`[^m].*|m(?:|[^e].*|e.+)` rejects only `me`) now yield their excluded literal as a violating value; fields required absent (`null`) are violated by sending them. All 55 rows then built and passed.
+- violations.json: 957 rows. Run `out/t6-run`: 65,839 records, pass 65,663, fail 3 (gitlab backslash paths), not_run 173; 0 schema-invalid. Inventory `out/t5-inventory`: 182 presets, 178 compared, 4 not_run; FR-015 106 = 106.

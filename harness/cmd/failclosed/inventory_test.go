@@ -12,7 +12,6 @@ import (
 	"strings"
 	"testing"
 
-	"perimeter-failclosed/harness/oracle"
 )
 
 func write(t *testing.T, path string, data []byte) {
@@ -49,23 +48,18 @@ func TestInventoryCommand(t *testing.T) {
 	sha := hex.EncodeToString(sum[:])
 	write(t, filepath.Join(perimeter, "dev/presets/sources.json"), []byte(`{"acme":{"specs":[{"format":"openapi","url":"https://acme.test/spec.json"}]}}`))
 	write(t, filepath.Join(perimeter, "dev/presets/sources.lock.json"), []byte(`{"acme":[{"source":"https://acme.test/spec.json","url":"https://acme.test/spec.json","sha256":"`+sha+`","bytes":1}]}`))
-	write(t, filepath.Join(perimeter, "connector/catalog/presets/acme.json"), []byte(`{"title":"Acme","catalog":{},"http":{"operations":{}}}`))
+	// T047: the preset operations come from the --perimeter checkout, the same source as its flags.
+	write(t, filepath.Join(perimeter, "connector/catalog/presets/acme.json"), []byte(`{"title":"Acme","catalog":{},"http":{"operations":{`+
+		`"get-user":{"action":"users.read","effects":["read"],"method":"GET","origin":"https://acme.test","path":"/v1/users/{user_id}","scope":{}},`+
+		`"peek":{"action":"peek","effects":["write"],"method":"GET","origin":"https://acme.test","path":"/v1/peek","scope":{}}}}}`))
 	specs := filepath.Join(root, "specs")
 	write(t, filepath.Join(specs, sha), spec)
 	manifest, _ := json.Marshal(map[string]any{"entries": []map[string]any{{"source": "https://acme.test/spec.json", "url": "https://acme.test/spec.json",
 		"locked_sha256": sha, "stored_sha256": sha, "status": "matches_lock"}}})
 	write(t, filepath.Join(specs, "manifest.json"), manifest)
-	cat := oracle.Catalog{Commit: oracle.PinnedCommit, Presets: []oracle.PresetOps{{Name: "acme", Operations: []oracle.Op{
-		{ID: "get-user", Method: "GET", Path: "/v1/users/{user_id}", Kind: "http", Def: json.RawMessage(`{"method":"GET","effects":["read"]}`)},
-		{ID: "peek", Method: "GET", Path: "/v1/peek", Kind: "http", Def: json.RawMessage(`{"method":"GET","effects":["write"]}`)},
-	}}}}
-	catPath := filepath.Join(root, "catalog.json")
-	if err := oracle.WriteCatalog(catPath, cat); err != nil {
-		t.Fatal(err)
-	}
 	out := filepath.Join(root, "out")
 	var stdout, stderr bytes.Buffer
-	code := run([]string{"inventory", "--perimeter", perimeter, "--specs", specs, "--catalog", catPath, "--out", out, "--no-commit-check"}, &stdout, &stderr)
+	code := run([]string{"inventory", "--perimeter", perimeter, "--specs", specs, "--out", out, "--no-commit-check"}, &stdout, &stderr)
 	if code != 0 {
 		t.Fatalf("exit %d, stderr %s", code, stderr.String())
 	}
@@ -113,7 +107,7 @@ func TestDifferingCopiesReported(t *testing.T) {
 	url := srv.URL + "/spec.json"
 	write(t, filepath.Join(perimeter, "dev/presets/sources.json"), []byte(`{"acme":{"specs":[{"format":"openapi","url":"`+url+`"}]}}`))
 	write(t, filepath.Join(perimeter, "dev/presets/sources.lock.json"), []byte(`{"acme":[{"source":"`+url+`","url":"`+url+`","sha256":"00","bytes":1}]}`))
-	write(t, filepath.Join(perimeter, "connector/catalog/presets/acme.json"), []byte(`{"title":"Acme","catalog":{},"http":{"operations":{}}}`))
+	write(t, filepath.Join(perimeter, "connector/catalog/presets/acme.json"), []byte(`{"title":"Acme","catalog":{},"http":{"operations":{"peek":{"action":"peek","effects":["read"],"method":"GET","origin":"https://acme.test","path":"/v1/peek","scope":{}}}}}`))
 	specs := filepath.Join(root, "specs")
 	var stdout, stderr bytes.Buffer
 	if code := run([]string{"fetch-vendor-specs", "--perimeter", perimeter, "--dir", specs}, &stdout, &stderr); code != 0 {
@@ -122,14 +116,8 @@ func TestDifferingCopiesReported(t *testing.T) {
 	if !strings.Contains(stdout.String(), "differs from the lock: acme ("+url+")") {
 		t.Errorf("fetch output lacks the differing source:\n%s", stdout.String())
 	}
-	cat := oracle.Catalog{Commit: oracle.PinnedCommit, Presets: []oracle.PresetOps{{Name: "acme", Operations: []oracle.Op{
-		{ID: "peek", Method: "GET", Path: "/v1/peek", Kind: "http", Def: json.RawMessage(`{"method":"GET","effects":["read"]}`)}}}}}
-	catPath := filepath.Join(root, "catalog.json")
-	if err := oracle.WriteCatalog(catPath, cat); err != nil {
-		t.Fatal(err)
-	}
 	out := filepath.Join(root, "out")
-	run([]string{"inventory", "--perimeter", perimeter, "--specs", specs, "--catalog", catPath, "--out", out, "--no-commit-check"}, &stdout, &stderr)
+	run([]string{"inventory", "--perimeter", perimeter, "--specs", specs, "--out", out, "--no-commit-check"}, &stdout, &stderr)
 	md, err := os.ReadFile(filepath.Join(out, "inventory.md"))
 	if err != nil {
 		t.Fatal(err)

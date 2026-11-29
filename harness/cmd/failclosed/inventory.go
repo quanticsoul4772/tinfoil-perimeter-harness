@@ -112,7 +112,6 @@ func cmdInventory(args []string, stdout, stderr io.Writer) int {
 	fs.SetOutput(stderr)
 	perimeter := fs.String("perimeter", "", "Perimeter checkout to compare")
 	specsDir := fs.String("specs", specsDirDefault, "stored vendor spec copies and manifest.json")
-	catalogPath := fs.String("catalog", "harness/oracle/catalog-f3cbf08.json", "stored f3cbf08 catalog")
 	out := fs.String("out", "", "output directory (default out/<timestamp>)")
 	noCommit := fs.Bool("no-commit-check", false, "do not read the checkout's commit (for test fixtures)")
 	if err := fs.Parse(args); err != nil {
@@ -134,7 +133,9 @@ func cmdInventory(args []string, stdout, stderr io.Writer) int {
 		}
 		commit = c
 	}
-	cat, err := oracle.ReadCatalog(*catalogPath)
+	// The preset operations come from the checkout under test, the same source as each preset's
+	// format_suffixes and trailing_slash (FR-014; tasks.md T047).
+	cat, err := checkoutCatalog(*perimeter)
 	if err != nil {
 		return fail(err)
 	}
