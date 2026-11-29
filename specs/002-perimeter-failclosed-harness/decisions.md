@@ -595,3 +595,12 @@ Decisions given in the goal text as made by parallax decide before the run start
   - T046 (SC-003, F-G1-07): the query-key rules (unlisted key without open_params, open_params, templated key) are included in the not_run rows for features with no violating row. One new not_run row: F-G1-07 for tinfoil (its shipped config serves no host, so no request is built).
   - T017 (FR-017, SC-018): `e2e/refusal/ambiguity` tests F-G1-01's behavior and now carries Q-G1-1.
 - violations.json: 956 rows. Run `out/t11-run`: 65,838 records, pass 65,659, fail 3, not_run 176; 0 schema-invalid.
+
+### D-G5-01
+- Phase: documentation (README.md commands) | Tool: mcp__parallax__decide
+- Question: which Go invocation README.md documents as the exact build, test and run commands.
+- Options: A explicit exports (GOMODCACHE, GOCACHE, GOTMPDIR, TMP, TEMP, TMPDIR, APPDATA under .scratch,
+  GOTOOLCHAIN=local, GOWORK) then plain go build, go test, go run, as run; B scripts/go.sh, noting GOCACHE and
+  GOMODCACHE stay at Go's defaults; C scripts/go.sh with GOCACHE and GOMODCACHE exported first
+- Scores: A 90, B 12, C 50 (confidence 0.70) | Lead: 40
+- Result: A.

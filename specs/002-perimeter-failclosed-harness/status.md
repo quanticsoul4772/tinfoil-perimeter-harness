@@ -200,3 +200,29 @@ All seven phases pass.
   exists. The I5 exit is therefore not shown by a completed check on the current code.
 - Latest run `out/t11-run`: 65,838 records, pass 65,659, fail 3 (gitlab backslash paths), not_run 176; 0
   schema-invalid; the run builds the Perimeter binary into its output directory.
+
+## Current state
+
+- START: `23b4c9f335bd837639e03ee5f0b4e5fb4c940742` (HEAD on 2026-11-29 when this section was written; harness code
+  unchanged since).
+- Results of one failclosed run on START, the go test output and a check of every number against the run's
+  summary.md: `RESULTS.md` at the workspace root. Totals: 65,838 records; pass 65,659, fail 3, reported 0, not_run 176.
+- Build, test and run commands, output locations and what is not covered on this host: `README.md`.
+- Unchecked tasks in tasks.md and the decision that leaves each unchecked:
+
+| Task | Decision |
+|---|---|
+| T013 per-run Perimeter setup (`harness/e2e/env.go`) | D-I-03 |
+| T014 stub upstream (`harness/e2e/stub.go`) | D-I-03 |
+| T015 `container/run.sh` | D-I-01 (replaced by the isolation check) |
+| T016 agent-side client (`harness/e2e/client.go`) | D-I-03 |
+| T018 refusal cases (`harness/e2e/refusal.go`) | D-I-03 |
+| T019 unclaimed-target case (`harness/e2e/routing.go`) | D-I-03 |
+| T020 allowed-request control (`harness/e2e/allowed.go`) | D-I-03 |
+| T021 identity-removed and configuration-changed refusals (`harness/e2e/gatestate.go`) | D-I-03 |
+| T022 audit-backlog case (`harness/e2e/gatestate.go`) | D-I-03 |
+| T023 egress comparison (`harness/e2e/egress.go`) | D-I-03 |
+| T033 refused-method operations through the binary (`harness/e2e/methods.go`) | D-I-03 |
+| T035 policy defaults end to end (`harness/e2e/policy.go`) | D-I-03 |
+| T036 approval outcomes (`harness/e2e/approval.go`) | D-I-03 |
+| T037 match-only connection (`harness/e2e/matchonly.go`) | D-I-03 |
