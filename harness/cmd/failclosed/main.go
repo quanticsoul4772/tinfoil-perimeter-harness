@@ -34,6 +34,7 @@ type group struct {
 var groups = []group{
 	{"matcher", runMatcher},
 	{"policy-direct", runPolicyDirect},
+	{"e2e", runE2E},
 }
 
 type runContext struct {

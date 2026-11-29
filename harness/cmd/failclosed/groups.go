@@ -7,6 +7,7 @@ import (
 	"runtime"
 	"strings"
 
+	"perimeter-failclosed/harness/e2e"
 	"perimeter-failclosed/harness/matchcheck"
 	"perimeter-failclosed/harness/oracle"
 	"perimeter-failclosed/harness/policycheck"
@@ -59,6 +60,49 @@ func runMatcher(ctx *runContext) error {
 		return err
 	}
 	return matchcheck.RunSensitive(ctx.catalog, ch, ctx.commit, emit)
+}
+
+var e2ePath = "harness/oracle/e2e.json"
+
+// e2eNotRunReason is why the end-to-end cases are not run on this host (decisions.md D-I-03).
+const e2eNotRunReason = "I3 precondition not met: FR-019 isolation (no route outside the test network) cannot be " +
+	"enforced on this Windows host without administrator rights or a container (decisions.md D-I-03)"
+
+// runE2E records the end-to-end cases (T013-T014, T016-T024, T033, T035-T037). On this host the I3
+// precondition is not met, so every case is recorded not_run with the reason, and SC-022 is reported.
+func runE2E(ctx *runContext) error {
+	f, err := os.Open(e2ePath)
+	if err != nil {
+		return err
+	}
+	rows, err := oracle.LoadExpectations(f, ctx.findings)
+	f.Close()
+	if err != nil {
+		return fmt.Errorf("%s: %w", e2ePath, err)
+	}
+	var recs []report.Record
+	emit := func(r report.Record) error {
+		if !ctx.slow && r.Group == "slow" {
+			r.Reason = "the slow group was not included (--slow); " + r.Reason
+		}
+		recs = append(recs, r)
+		return ctx.writer.Add(r)
+	}
+	if err := e2e.RecordNotRun(rows, e2eNotRunReason, ctx.commit, emit); err != nil {
+		return err
+	}
+	// SC-021 / FR-019 egress check is run-level: no end-to-end run, so it is not run either.
+	if err := emit(report.Record{Preset: "-", OperationID: "egress-check", FindingID: "F-G2-02", Expected: "no_egress",
+		Observed: "not_run", Outcome: report.NotRun, Group: "default", Reason: e2eNotRunReason, PerimeterCommit: ctx.commit}); err != nil {
+		return err
+	}
+	met, missing := report.SC022(rows, recs)
+	status := "met"
+	if !met {
+		status = fmt.Sprintf("not met: %d required default-group end-to-end cases did not run", missing)
+	}
+	ctx.writer.AddHeader("SC-022 (end-to-end coverage): " + status)
+	return nil
 }
 
 // runPolicyDirect evaluates the five policy fail-closed defaults in-process (T034).

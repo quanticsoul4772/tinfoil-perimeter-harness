@@ -45,14 +45,14 @@ Harness module in `harness/`; environment files in `container/` and `scripts/` (
 **Goal**: per refusal path, status, body, upstream contact and credential at upstream.
 **Independent Test**: read the refusal-path records (F-G2-01 … F-G2-13) from a full run.
 
-- [ ] T017 [US1] Write refusal expectation rows in `harness/oracle/refusal.json`: the six FR-008 paths, with one capture-error case per F-G2-04 trigger class (WebSocket triggers excluded), each with `expected_body` and `body_source` (SC-005)
+- [X] T017 [US1] Write refusal expectation rows in `harness/oracle/refusal.json`: the six FR-008 paths, with one capture-error case per F-G2-04 trigger class (WebSocket triggers excluded), each with `expected_body` and `body_source` (SC-005)
 - [ ] T018 [US1] Implement `harness/e2e/refusal.go`: send each refusal case and record the observation (status, body, upstream contacted, credential at upstream, cause) (FR-008, SC-004, SC-005)
 - [ ] T019 [US1] Implement the unclaimed-target case in `harness/e2e/routing.go`: pass when no successful upstream response and no stub contact, whatever the connection error (decisions.md D-P2-01, F-G2-11)
 - [ ] T020 [P] [US1] Implement the allowed-request control in `harness/e2e/allowed.go`: forwarded with the credential at the stub; stub failure reported as 502, not a refusal (FR-013, SC-014)
 - [ ] T021 [US1] Implement identity-removed and configuration-changed refusals in `harness/e2e/gatestate.go` through `POST /enroll` and the connection control route after the session starts, reported with cause `gate_state` (FR-018, SC-019; research.md R-06)
 - [ ] T022 [US1] Trace `Backlogged` in the source at f3cbf08 and add the audit-backlog case to `harness/e2e/gatestate.go` if a test trigger exists; otherwise record it not_run with the reason (research.md R-06, SC-019)
 - [ ] T023 [US1] Implement `harness/e2e/egress.go`: compare the Perimeter's outbound connections with the stub logs, report any connection that left the test network, and scan `results.jsonl` and `summary.md` for the synthetic credential values (FR-019, SC-021)
-- [ ] T024 [US1] Implement the SC-022 check in `harness/report/coverage.go`: the run meets the specification only when every default-group end-to-end case ran, except the end-to-end evaluation-error case and the audit-backlog case (SC-022)
+- [X] T024 [US1] Implement the SC-022 check in `harness/report/coverage.go`: the run meets the specification only when every default-group end-to-end case ran, except the end-to-end evaluation-error case and the audit-backlog case (SC-022)
 
 **Checkpoint**: US1 results readable on their own.
 
