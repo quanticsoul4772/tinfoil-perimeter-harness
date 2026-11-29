@@ -325,3 +325,13 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   the artifacts and the recorded evidence; C run it without --dangerously-skip-permissions and record the result
 - Scores: A 27, B 52, C 42 (confidence 0.55) | Lead: 10
 - Result: B; supersedes D-ST-03. Item 6 stays as recorded in "Evidence for goal item 6".
+
+### Item 6: remaining routes checked (2026-11-29)
+- `specify --help` (spec-kit 1.4.0) lists init, check, version, mcp, self, extension, integration, event, preset,
+  artifact, bundle, workflow; none generates a spec, plan, checklist or tasks file itself.
+- `specify mcp` (specify_cli/mcp_server/server.py lines 62-93) exposes specify_list_commands,
+  specify_describe_command, specify_run_command ("Run one supported CLI command and return its direct stable JSON
+  payload") and the artifact and workflow tools; running a spec-kit command through it reaches the same integration
+  dispatch as `specify workflow run` (D-ST-04).
+- In this project every route to the spec-kit commands ends in a Claude agent running the installed
+  `.claude/skills/speckit-*/SKILL.md` instructions, which is how the spec 003 artifacts were produced.
