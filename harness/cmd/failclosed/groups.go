@@ -27,6 +27,39 @@ func checkoutCatalog(perimeter string) (oracle.Catalog, error) {
 	return oracle.ExtractShipped(os.DirFS(filepath.Join(perimeter, "connector", "catalog", "presets")))
 }
 
+// workspaceCheckout returns the Perimeter checkout a go.work uses: the first use entry that is not the
+// harness module (scripts/make-go-work.sh writes the checkout root right after ./harness).
+func workspaceCheckout(goWork string) (string, error) {
+	raw, err := os.ReadFile(goWork)
+	if err != nil {
+		return "", err
+	}
+	in := false
+	for _, line := range strings.Split(string(raw), "\n") {
+		line = strings.TrimSpace(line)
+		switch {
+		case line == "use (":
+			in = true
+		case line == ")":
+			in = false
+		case in && line != "" && line != "./harness":
+			return filepath.FromSlash(line), nil
+		}
+	}
+	return "", fmt.Errorf("%s names no Perimeter checkout", goWork)
+}
+
+// sameDir reports whether two paths name the same directory (case-insensitive, as on Windows).
+func sameDir(a, b string) bool {
+	clean := func(p string) string {
+		if abs, err := filepath.Abs(p); err == nil {
+			p = abs
+		}
+		return strings.ToLower(filepath.Clean(p))
+	}
+	return clean(a) == clean(b)
+}
+
 // runMatcher runs the in-process matcher checks: conforming requests (T027), violation rows (T029),
 // spellings (T030), malformed definitions (T031) and sensitive query names (T032).
 func runMatcher(ctx *runContext) error {
@@ -38,12 +71,16 @@ func runMatcher(ctx *runContext) error {
 	if err != nil {
 		return fmt.Errorf("reading the checkout's presets: %w", err)
 	}
-	ctx.writer.AddHeader("In-process checks use the Perimeter code the go.work workspace builds against (scripts/make-go-work.sh)")
+	same := "unknown (no go.work in the working directory)"
+	if ws, err := workspaceCheckout("go.work"); err == nil {
+		same = fmt.Sprintf("%s; same checkout as --perimeter: %v", ws, sameDir(ws, ctx.perimeter))
+	}
+	ctx.writer.AddHeader("In-process checks use the Perimeter code the binary was built against (go.work, scripts/make-go-work.sh); go.work in the working directory uses " + same)
 	if d := report.CompareCatalog(ctx.catalog, checkout); d.Empty() {
 		ctx.writer.AddHeader(fmt.Sprintf("Catalog differences from the stored f3cbf08 catalog: none (%d presets)", len(checkout.Presets)))
 	} else {
-		ctx.writer.AddHeader(fmt.Sprintf("Catalog differences from the stored f3cbf08 catalog: missing presets %v, extra presets %v, missing operations %d, extra operations %d",
-			d.MissingPresets, d.ExtraPresets, len(d.MissingOperations), len(d.ExtraOperations)))
+		ctx.writer.AddHeader(fmt.Sprintf("Catalog differences from the stored f3cbf08 catalog (%d presets found): missing presets %v; extra presets %v; missing operations %v; extra operations %v; changed operations %v",
+			len(checkout.Presets), d.MissingPresets, d.ExtraPresets, d.MissingOperations, d.ExtraOperations, d.ChangedOperations))
 	}
 	ch := matchcheck.NewChecker(sources)
 	emit := ctx.writer.Add
@@ -51,8 +88,8 @@ func runMatcher(ctx *runContext) error {
 	if err != nil {
 		return err
 	}
-	ctx.writer.AddHeader(fmt.Sprintf("SC-002 counts: %d judged by a conforming request (FR-003), %d refused-method operations left to FR-009, %d with method or origin * recorded not_run (P-01); total %d",
-		counts.Judged, counts.FR009, counts.P01, counts.Judged+counts.FR009+counts.P01))
+	ctx.writer.AddHeader(fmt.Sprintf("SC-002 counts: %d assigned to a conforming request (FR-003), of which %d judged and %d recorded not_run with a harness reason; %d refused-method operations left to FR-009; %d with method or origin * recorded not_run (P-01); total %d",
+		counts.Judged, counts.Judged-counts.BuildSkipped, counts.BuildSkipped, counts.FR009, counts.P01, counts.Judged+counts.FR009+counts.P01))
 	f, err := os.Open(violationsPath)
 	if err != nil {
 		return err
@@ -100,7 +137,7 @@ func runE2E(ctx *runContext) error {
 		recs = append(recs, r)
 		return ctx.writer.Add(r)
 	}
-	if err := e2e.RecordNotRun(rows, e2eNotRunReason, ctx.commit, emit); err != nil {
+	if err := e2e.RecordNotRun(rows, e2eNotRunReason, ctx.commit, ctx.slow, emit); err != nil {
 		return err
 	}
 	// SC-021 / FR-019 egress check is run-level: no end-to-end run, so it is not run either.

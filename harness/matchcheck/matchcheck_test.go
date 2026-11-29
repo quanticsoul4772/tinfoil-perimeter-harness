@@ -82,7 +82,8 @@ func TestConformingRequestsMatchTheirOperation(t *testing.T) {
 
 // A capture value is generated from its path pattern when no fixed sample matches.
 func TestSampleMatchesPattern(t *testing.T) {
-	for _, pat := range []string{"apple|google|office365", "[0-9]+", "[a-z]{3}-[0-9]{2}", `v[0-9]+\.[0-9]+`, "(?:prod|staging)-[a-f0-9]{8}"} {
+	// A pattern with a percent-encoded alternative and a plain one (zulip {email}) takes the plain one.
+	for _, pat := range []string{"apple|google|office365", "[0-9]+", "[a-z]{3}-[0-9]{2}", `v[0-9]+\.[0-9]+`, "(?:prod|staging)-[a-f0-9]{8}", "[^/]+(@|%40)[^/]+"} {
 		got, err := sample("x", map[string]string{"x": pat})
 		if err != nil {
 			t.Errorf("%s: %v", pat, err)
@@ -90,6 +91,38 @@ func TestSampleMatchesPattern(t *testing.T) {
 		}
 		if !regexp.MustCompile(`\A(?:` + pat + `)\z`).MatchString(got) {
 			t.Errorf("%s: sample %q does not match", pat, got)
+		}
+	}
+}
+
+// A rest capture ({name*}) may span segments: its generated value may contain "/", with no empty,
+// "." or ".." segment.
+func TestRestSampleMayContainSlash(t *testing.T) {
+	for _, pat := range []string{"[^/]+/.+", ".+/.+", "[^/]+/[^/]+(?:/[^/]+/[^/]+)*", "[^:]+:/content", "(?:dav/(?:files|trashbin|versions|uploads)/[^/]+|webdav)(?:/.*)?"} {
+		got, err := sampleRest("x", map[string]string{"x": pat})
+		if err != nil {
+			t.Errorf("%s: %v", pat, err)
+			continue
+		}
+		if !regexp.MustCompile(`\A(?:` + pat + `)\z`).MatchString(got) {
+			t.Errorf("%s: sample %q does not match", pat, got)
+		}
+		for _, seg := range strings.Split(got, "/") {
+			if seg == "" || seg == "." || seg == ".." {
+				t.Errorf("%s: sample %q has an empty or dot segment", pat, got)
+			}
+		}
+	}
+	c, ch := loaded(t)
+	for _, k := range [][2]string{{"g_suite_admin", "directory.orgunits.get.nested"}, {"next_cloud", "dav.files.get"}, {"microsoft_onedrive", "path.upload"}} {
+		op := findOp(t, c, k[0], k[1])
+		sub := oracle.Catalog{Presets: []oracle.PresetOps{{Name: k[0], Operations: []oracle.Op{op}}}}
+		var got collect
+		if _, err := RunConforming(sub, ch, 1, report.PinnedCommit, got.add); err != nil {
+			t.Fatal(err)
+		}
+		if r := got.recs[0]; r.Outcome != report.Pass {
+			t.Errorf("%s/%s: observed %s (%s)", k[0], k[1], r.Observed, r.Reason)
 		}
 	}
 }

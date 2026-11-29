@@ -134,3 +134,20 @@ func TestWriterRefusesCredentialValues(t *testing.T) {
 		t.Error("record containing a credential value was accepted")
 	}
 }
+
+// T008: the summary is checked too; a header carrying a credential value makes Close fail.
+func TestSummaryRefusesCredentialValues(t *testing.T) {
+	schema, err := LoadSchema(schemaPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	secret := "tfm_synthetic_SECRET_123456"
+	w, err := NewWriter(t.TempDir(), schema, RunInfo{ExpectationsCommit: PinnedCommit, PerimeterCommit: PinnedCommit, Groups: "default"}, []string{secret})
+	if err != nil {
+		t.Fatal(err)
+	}
+	w.AddHeader("note " + secret)
+	if err := w.Close(); err == nil {
+		t.Error("summary containing a credential value was written without an error")
+	}
+}

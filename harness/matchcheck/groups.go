@@ -30,7 +30,7 @@ type Counts struct {
 	Judged       int // judged by a conforming request (FR-003)
 	FR009        int // refused-method operations left to FR-009
 	P01          int // method or origin * recorded not_run (P-01)
-	BuildSkipped int // of Judged: recorded not_run because the harness could not build a request
+	BuildSkipped int // of Judged: recorded not_run with a harness reason (no request built or sent, D-I-02)
 }
 
 // RunConforming sends one request built from each HTTP and GraphQL operation's definition and records
@@ -47,6 +47,9 @@ func RunConforming(cat oracle.Catalog, ch *Checker, workers int, commit string, 
 	record := func(r report.Record) {
 		mu.Lock()
 		defer mu.Unlock()
+		if r.Observed == "not_run" && !r.NotRunAllowed {
+			counts.BuildSkipped++
+		}
 		if firstErr == nil {
 			if err := emit(r); err != nil {
 				firstErr = err
@@ -167,6 +170,22 @@ func decodeReq(raw json.RawMessage) (*Req, error) {
 var fixtureFS embed.FS
 
 // fixtureRows are rules no shipped preset can exercise, checked on test presets (FR-004).
+// violationQuestions are the open questions FR-017 labels violation rows with.
+var violationQuestions = map[string]string{"F-G1-01": "Q-G1-1", "F-G1-13": "Q-G1-4", "F-G1-22": "Q-G1-6"}
+
+// httpConfigOf returns a preset's shipped HTTP connection config, or {}.
+func httpConfigOf(raw []byte) json.RawMessage {
+	var p struct {
+		Catalog struct {
+			Connection map[string]json.RawMessage `json:"connection"`
+		} `json:"catalog"`
+	}
+	if json.Unmarshal(raw, &p) == nil && len(p.Catalog.Connection["http"]) > 0 {
+		return p.Catalog.Connection["http"]
+	}
+	return json.RawMessage(`{}`)
+}
+
 var fixtureRows = []struct {
 	preset, finding, op, verdict, method, url string
 }{
@@ -214,7 +233,10 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 	add := func(preset, op, finding, verdict string, req *Req) {
 		rows = append(rows, oracle.Expectation{ID: fmt.Sprintf("%s/%s/%s/%d", finding, preset, op, len(rows)),
 			FindingID: finding, Preset: preset, OperationID: op, Case: "violating", Request: encodeReq(req),
-			ExpectedVerdict: verdict, Group: "default"})
+			ExpectedVerdict: verdict, Group: "default", OpenQuestion: violationQuestions[finding]})
+	}
+	withConfig := func(config map[string]any) {
+		rows[len(rows)-1].ConnectionConfig, _ = json.Marshal(config)
 	}
 	for _, p := range cat.Presets {
 		conn, err := ch.Conn(p.Name)
@@ -251,6 +273,77 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 			emptyOrigin = u.Scheme + "://" + u.Host
 		}
 		add(p.Name, "-", "F-G1-09", "refused", &Req{Method: "GET", URL: emptyOrigin + "/harness//empty-segment"})
+		// A request sent with the preset's own operation path where one exists, else a harness path.
+		opID, target := "-", &Req{Method: "GET", URL: conn.AnyOrigin + "/harness/outside"}
+		if len(built) > 0 {
+			opID, target = built[0].op.ID, built[0].req
+		}
+		u, _ := url.Parse(target.URL)
+		var def struct {
+			HTTP struct {
+				Slots   bool                `json:"slots"`
+				Origins map[string][]string `json:"origins"`
+			} `json:"http"`
+		}
+		json.Unmarshal(ch.sources[p.Name], &def)
+		// F-G1-10 (SC-003): with a configured address range that does not include the request's path, the
+		// request is refused. The range is a harness slot on the request's origin under /harness-range.
+		if def.HTTP.Slots {
+			origin := u.Scheme + "://" + u.Host
+			add(p.Name, opID, "F-G1-10", "refused", target)
+			withConfig(map[string]any{"hosts": []string{u.Hostname()}, "slots": []map[string]string{
+				{"origin": origin, "path": "/harness-range", "header": "X-Harness-Key", "value": "key"}}})
+		}
+		// F-G1-13 (SC-003): for a preset with an origin set or an origin template, a request to a host the
+		// connection claims but no origin candidate matches is unknown. The harness adds the host
+		// origin.harness-unmatched.test to the shipped config's hosts.
+		templated := len(def.HTTP.Origins) > 0
+		for _, op := range p.Operations {
+			templated = templated || strings.Contains(op.Origin, "{")
+		}
+		if templated {
+			config := map[string]any{}
+			json.Unmarshal(httpConfigOf(ch.sources[p.Name]), &config)
+			hosts, _ := config["hosts"].([]any)
+			config["hosts"] = append(hosts, "origin.harness-unmatched.test")
+			// With configured slots, the host also gets a slot, so the F-G1-10 address check passes and
+			// the request reaches origin matching. The slot is a wildcard so that slotOrigin still picks
+			// the preset's own slot as an {origin} operation's origin.
+			if slotList, ok := config["slots"].([]any); ok && len(slotList) > 0 {
+				config["slots"] = append(slotList, map[string]any{"origin": "https://*.harness-unmatched.test",
+					"path": "/", "header": "X-Harness-Key", "value": "key"})
+			}
+			req := *target
+			req.URL = "https://origin.harness-unmatched.test" + u.EscapedPath()
+			add(p.Name, opID, "F-G1-13", "unknown", &req)
+			withConfig(config)
+		}
+		// F-G1-13 base path (SC-003): with the {origin} option carrying a base path, a request that is not
+		// under it has no origin candidate, so it is unknown. The request is the operation's conforming
+		// request, built for the shipped option without a base path.
+		// A preset with an origin set named "origin" uses {origin} for that set, not for the option origin.
+		hasOriginOp := false
+		_, originIsSet := def.HTTP.Origins["origin"]
+		for _, op := range p.Operations {
+			if originIsSet {
+				break
+			}
+			if op.Origin == "{origin}" && op.Kind != "websocket" && !RefusedMethods[op.Method] && op.Method != "*" {
+				hasOriginOp = true
+				break
+			}
+		}
+		if hasOriginOp {
+			baseID, baseReq := "-", &Req{Method: "GET", URL: conn.Origin + "/harness/outside-base"}
+			for _, b := range built {
+				if b.op.Origin == "{origin}" {
+					baseID, baseReq = b.op.ID, b.req
+					break
+				}
+			}
+			add(p.Name, baseID, "F-G1-13", "unknown", baseReq)
+			rows[len(rows)-1].ConnectionOrigin = conn.Origin + "/harness-base"
+		}
 		if len(built) == 0 {
 			continue
 		}
@@ -278,6 +371,23 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 				req.Body = []byte(`[]`)
 				add(p.Name, b.op.ID, "F-G1-06", "refused", &req)
 				did["F-G1-06"] = true
+			}
+			// F-G1-06 second case: a query key repeated where its selector expects one string value.
+			if !did["F-G1-06-query"] {
+				// The key must have no query matcher, so the repeated value reaches the selector (a matcher on
+				// it is P-02, outside v1).
+				if key := stringQuerySelector(d.Scope); key != "" && d.Query[key] == nil {
+					u, _ := url.Parse(b.req.URL)
+					q := u.Query()
+					if q.Get(key) != "" {
+						q.Add(key, "harness2")
+						u.RawQuery = q.Encode()
+						req := *b.req
+						req.URL = u.String()
+						add(p.Name, b.op.ID, "F-G1-06", "refused", &req)
+						did["F-G1-06-query"] = true
+					}
+				}
 			}
 			// F-G1-07: an unlisted query key does not match, unless open_params is set.
 			if !did["F-G1-07-closed"] && !d.OpenParams && d.Body != "any" {
@@ -313,6 +423,13 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 				bad := *b.req
 				bad.Body = []byte(`{"query":"{"}`)
 				add(p.Name, b.op.ID, "F-G1-22", "refused", &bad)
+				// A second top-level field against an operation with a single named field.
+				if d.GraphQL.Field != "" && d.GraphQL.Field != "*" {
+					same := cmpOr(d.GraphQL.Operation, "query")
+					two := *b.req
+					two.Body, _ = json.Marshal(map[string]string{"query": fmt.Sprintf("%s { %s harness_other }", same, d.GraphQL.Field)})
+					add(p.Name, b.op.ID, "F-G1-22", "not_matched", &two)
+				}
 				did["F-G1-22"] = true
 			}
 		}
@@ -431,6 +548,23 @@ func hasObjectBodySelector(scope map[string]json.RawMessage) bool {
 	return false
 }
 
+// stringQuerySelector returns the query key of a required string-typed (or untyped) query selector, the
+// first in name order, or "".
+func stringQuerySelector(scope map[string]json.RawMessage) string {
+	names := make([]string, 0, len(scope))
+	for n := range scope {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	for _, n := range names {
+		var s selectorSpec
+		if json.Unmarshal(scope[n], &s) == nil && s.From == "query" && s.At != "" && !s.Optional && (s.Type == "" || s.Type == "string") {
+			return s.At
+		}
+	}
+	return ""
+}
+
 // RunRows sends each row's request and records the outcome against the row's expected verdict (T029).
 func RunRows(rows []oracle.Expectation, ch *Checker, commit string, emit Emit) error {
 	if err := ch.AddFixtures(); err != nil {
@@ -439,7 +573,7 @@ func RunRows(rows []oracle.Expectation, ch *Checker, commit string, emit Emit) e
 	for _, row := range rows {
 		r := report.Record{Preset: row.Preset, OperationID: row.OperationID, FindingID: row.FindingID,
 			Expected: row.ExpectedVerdict, Group: row.Group, OpenQuestion: row.OpenQuestion, PerimeterCommit: commit}
-		conn, err := ch.Conn(row.Preset)
+		conn, err := ch.ConnWith(row.Preset, row.ConnectionConfig, row.ConnectionOrigin)
 		var res Result
 		if err == nil {
 			var req *Req

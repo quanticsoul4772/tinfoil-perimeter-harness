@@ -2,6 +2,7 @@ package e2e
 
 import (
 	"os"
+	"strings"
 	"testing"
 
 	"perimeter-failclosed/harness/oracle"
@@ -43,6 +44,27 @@ func TestE2ERowsLoad(t *testing.T) {
 			t.Errorf("%s: refusal row without an expected body and its source", r.ID)
 		}
 	}
+	// decisions.md D-I-06: the four capture errors with a fixed text carry it from connector/web/http.go
+	// at f3cbf08; the other F-G2-04 rows have request-dependent or varying texts and no body.
+	fixed := map[string]string{
+		"e2e/refusal/capture-url-form":           "invalid upstream request target",
+		"e2e/refusal/capture-trailers":           "trailers are refused",
+		"e2e/refusal/capture-noncanonical-path":  "the path is not canonical",
+		"e2e/refusal/capture-invalid-text":       "the query or headers are not valid UTF-8 text",
+	}
+	for _, r := range rows {
+		if want, ok := fixed[r.ID]; ok && (r.ExpectedBody != want || !strings.HasPrefix(r.BodySource, "connector/web/http.go:")) {
+			t.Errorf("%s: expected_body %q (source %q), want %q from connector/web/http.go", r.ID, r.ExpectedBody, r.BodySource, want)
+		}
+	}
+	// FR-008 path 5 (match error) is distinct from path 6 (ambiguity): a selector error returned at
+	// connector/web/preset.go:703 (F-G2-06), with the text from core/facts/select.go:33.
+	for _, r := range rows {
+		if r.ID == "e2e/refusal/match-error" && (r.Preset != "active_campaign" || r.OperationID != "add-blocked-email-domains-to-a-form" ||
+			r.ExpectedBody != "the request has no request of the expected type" || !strings.HasPrefix(r.BodySource, "core/facts/select.go:33")) {
+			t.Errorf("match-error row is not a distinct selector-error case: %+v", r)
+		}
+	}
 	// violating: the unclaimed target (F-G2-11) and the seven refused-method operations (F-G2-05, FR-009).
 	want := map[string]int{"refusal_path": 16, "allowed_control": 2, "gate_state": 3, "policy_default": 5, "approval": 3, "match_only": 1, "violating": 8}
 	for c, n := range want {
@@ -59,7 +81,7 @@ func TestE2ERowsLoad(t *testing.T) {
 func TestRecordNotRun(t *testing.T) {
 	rows := e2eRows(t)
 	var recs []report.Record
-	err := RecordNotRun(rows, "isolation cannot be enforced", report.PinnedCommit, func(r report.Record) error {
+	err := RecordNotRun(rows, "isolation cannot be enforced", report.PinnedCommit, false, func(r report.Record) error {
 		if err := r.Check(); err != nil {
 			return err
 		}
@@ -72,9 +94,12 @@ func TestRecordNotRun(t *testing.T) {
 	if len(recs) != len(rows) {
 		t.Fatalf("records = %d, want %d", len(recs), len(rows))
 	}
+	// contracts/cli.md allowed not_run kinds: the slow-group timeout when --slow was omitted, and the two
+	// SC-022 allowances (end-to-end evaluation error, audit backlog). Every other row is not allowed.
+	allowed := map[string]bool{"approval-timeout": true, "policy-e2e/evaluation-error": true, "audit-backlog": true}
 	for _, r := range recs {
-		if r.Observed != "not_run" || r.NotRunAllowed || r.Reason == "" {
-			t.Errorf("%s/%s: %+v", r.Preset, r.OperationID, r)
+		if r.Observed != "not_run" || r.Reason == "" || r.NotRunAllowed != allowed[r.OperationID] {
+			t.Errorf("%s/%s: NotRunAllowed %v, want %v (%+v)", r.Preset, r.OperationID, r.NotRunAllowed, allowed[r.OperationID], r)
 		}
 	}
 }
@@ -103,5 +128,9 @@ func TestSC022(t *testing.T) {
 	}
 	if met, missing := report.SC022(rows, ran(map[string]bool{"e2e/refusal/ambiguity": true})); met || missing != 1 {
 		t.Errorf("one refusal case not run: met %v, missing %d", met, missing)
+	}	// Two rows share preset, operation and finding (next_cloud dav.files.copy F-G2-05): one record that
+	// ran does not cover both.
+	if met, missing := report.SC022(rows, ran(map[string]bool{"e2e/method/copy": true})); met || missing != 1 {
+		t.Errorf("one of two rows with the same key not run: met %v, missing %d", met, missing)
 	}
 }

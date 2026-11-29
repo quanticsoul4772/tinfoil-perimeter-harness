@@ -5,6 +5,8 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -78,5 +80,61 @@ func TestInventoryCommand(t *testing.T) {
 	}
 	if strings.Contains(string(md), "GET /v1/users/{}") {
 		t.Errorf("inventory.md lists an operation the preset has:\n%s", md)
+	}
+}
+
+// FR-001: the run reports whether the checkout go.work builds against is the --perimeter checkout.
+func TestWorkspaceCheckout(t *testing.T) {
+	dir := t.TempDir()
+	other := filepath.Join(dir, "perimeter")
+	work := filepath.Join(dir, "go.work")
+	write(t, work, []byte("go 1.27.3\n\nuse (\n\t./harness\n\t"+filepath.ToSlash(other)+"\n\t"+filepath.ToSlash(other)+"/connector/web\n)\n"))
+	got, err := workspaceCheckout(work)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !sameDir(got, other) {
+		t.Errorf("workspace checkout %q, want %q", got, other)
+	}
+	if sameDir(got, filepath.Join(dir, "elsewhere")) {
+		t.Error("different directories reported as the same")
+	}
+}
+
+// cli.md: fetch-vendor-specs reports each source whose copy differs from the lock, and inventory.md notes
+// a differing copy even when it does not parse (the dhl case: an HTML rejection page).
+func TestDifferingCopiesReported(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Write([]byte("<html>Request Rejected</html>"))
+	}))
+	defer srv.Close()
+	root := t.TempDir()
+	perimeter := filepath.Join(root, "perimeter")
+	url := srv.URL + "/spec.json"
+	write(t, filepath.Join(perimeter, "dev/presets/sources.json"), []byte(`{"acme":{"specs":[{"format":"openapi","url":"`+url+`"}]}}`))
+	write(t, filepath.Join(perimeter, "dev/presets/sources.lock.json"), []byte(`{"acme":[{"source":"`+url+`","url":"`+url+`","sha256":"00","bytes":1}]}`))
+	write(t, filepath.Join(perimeter, "connector/catalog/presets/acme.json"), []byte(`{"title":"Acme","catalog":{},"http":{"operations":{}}}`))
+	specs := filepath.Join(root, "specs")
+	var stdout, stderr bytes.Buffer
+	if code := run([]string{"fetch-vendor-specs", "--perimeter", perimeter, "--dir", specs}, &stdout, &stderr); code != 0 {
+		t.Fatalf("fetch exit %d, stderr %s", code, stderr.String())
+	}
+	if !strings.Contains(stdout.String(), "differs from the lock: acme ("+url+")") {
+		t.Errorf("fetch output lacks the differing source:\n%s", stdout.String())
+	}
+	cat := oracle.Catalog{Commit: oracle.PinnedCommit, Presets: []oracle.PresetOps{{Name: "acme", Operations: []oracle.Op{
+		{ID: "peek", Method: "GET", Path: "/v1/peek", Kind: "http", Def: json.RawMessage(`{"method":"GET","effects":["read"]}`)}}}}}
+	catPath := filepath.Join(root, "catalog.json")
+	if err := oracle.WriteCatalog(catPath, cat); err != nil {
+		t.Fatal(err)
+	}
+	out := filepath.Join(root, "out")
+	run([]string{"inventory", "--perimeter", perimeter, "--specs", specs, "--catalog", catPath, "--out", out, "--no-commit-check"}, &stdout, &stderr)
+	md, err := os.ReadFile(filepath.Join(out, "inventory.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(md), "stored copy differs from the lock: "+url+" (locked 00, stored ") {
+		t.Errorf("inventory.md lacks the differing copy:\n%s", md)
 	}
 }

@@ -23,6 +23,12 @@ type Expectation struct {
 	Citation        string          `json:"citation,omitempty"`
 	OpenQuestion    string          `json:"open_question,omitempty"`
 	Group           string          `json:"group"`
+	// ConnectionConfig, when set, is the HTTP connection config the request is sent through instead of
+	// the preset's shipped one (F-G1-10 configured address ranges, F-G1-13 a claimed unmatched host).
+	ConnectionConfig json.RawMessage `json:"connection_config,omitempty"`
+	// ConnectionOrigin, when set, is the origin option an {origin} operation is served under, possibly
+	// with a base path (F-G1-13), instead of the shipped config's first slot origin.
+	ConnectionOrigin string `json:"connection_origin,omitempty"`
 }
 
 // Cases, Groups and Verdicts are the closed lists in data-model.md.

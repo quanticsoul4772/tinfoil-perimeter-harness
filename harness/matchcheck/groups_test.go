@@ -3,6 +3,9 @@ package matchcheck
 import (
 	"bytes"
 	"encoding/json"
+	"net/url"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -50,6 +53,17 @@ func TestRunConformingRecordsEveryOperation(t *testing.T) {
 	if len(got.recs) != want || counts.Judged+counts.P01 != want {
 		t.Errorf("records = %d, counts %+v, want %d", len(got.recs), counts, want)
 	}
+	// Of the FR-003 operations, those recorded not_run for a reason other than P-01 are counted apart
+	// (BuildSkipped), so the judged count is not overstated.
+	skipped := 0
+	for _, r := range got.recs {
+		if r.Observed == "not_run" && !r.NotRunAllowed {
+			skipped++
+		}
+	}
+	if counts.BuildSkipped != skipped {
+		t.Errorf("BuildSkipped = %d, want %d", counts.BuildSkipped, skipped)
+	}
 	self := 0
 	for _, r := range got.recs {
 		if r.FindingID != "F-G1-21" || r.Expected != "matched_self" {
@@ -61,6 +75,23 @@ func TestRunConformingRecordsEveryOperation(t *testing.T) {
 	}
 	if self == 0 {
 		t.Error("no conforming request matched its own operation")
+	}
+}
+
+// The conforming builder fills a typed body root (string, not only array) and header_json selectors.
+func TestConformingTypedRootAndHeaderJSON(t *testing.T) {
+	c, ch := loaded(t)
+	cases := [][2]string{{"jira", "addWatcher"}, {"wise", "ottPinVerify"}, {"dropbox", "files.upload"}, {"dropbox", "files.download"}}
+	for _, k := range cases {
+		op := findOp(t, c, k[0], k[1])
+		sub := oracle.Catalog{Presets: []oracle.PresetOps{{Name: k[0], Operations: []oracle.Op{op}}}}
+		var got collect
+		if _, err := RunConforming(sub, ch, 1, report.PinnedCommit, got.add); err != nil {
+			t.Fatal(err)
+		}
+		if r := got.recs[0]; r.Outcome != report.Pass {
+			t.Errorf("%s/%s: observed %s (%s)", k[0], k[1], r.Observed, r.Reason)
+		}
 	}
 }
 
@@ -109,6 +140,148 @@ func TestViolationRows(t *testing.T) {
 	}
 	if seen["F-G1-09"] < 192 {
 		t.Errorf("empty-segment rows = %d, want one per preset (192)", seen["F-G1-09"])
+	}
+	// F-G1-22 (FR-004): a document with a second top-level field does not match a single-field operation.
+	twoField := 0
+	for _, r := range rows {
+		if r.FindingID == "F-G1-22" && strings.Contains(string(r.Request), "harness_other") {
+			twoField++
+			if r.ExpectedVerdict != "not_matched" {
+				t.Errorf("%s: expected %s, want not_matched", r.ID, r.ExpectedVerdict)
+			}
+		}
+	}
+	if twoField == 0 {
+		t.Error("no F-G1-22 row with a second top-level field")
+	}
+	// F-G1-06 second case: a query key repeated where one string value is expected is refused.
+	repeated := 0
+	for _, r := range rows {
+		if r.FindingID != "F-G1-06" || r.ExpectedVerdict != "refused" {
+			continue
+		}
+		req, err := decodeReq(r.Request)
+		if err != nil {
+			t.Fatal(err)
+		}
+		u, _ := url.Parse(req.URL)
+		for _, vs := range u.Query() {
+			if len(vs) > 1 {
+				repeated++
+				break
+			}
+		}
+	}
+	if repeated == 0 {
+		t.Error("no F-G1-06 row with a repeated query key")
+	}
+	// F-G1-13 base path: for every shipped preset with an {origin} operation, a row whose connection
+	// origin option carries a base path the request is not under.
+	based := map[string]bool{}
+	for _, r := range rows {
+		if r.FindingID == "F-G1-13" && strings.HasSuffix(r.ConnectionOrigin, "/harness-base") {
+			based[r.Preset] = true
+			if r.ExpectedVerdict != "unknown" {
+				t.Errorf("%s: expected %s, want unknown", r.ID, r.ExpectedVerdict)
+			}
+		}
+	}
+	for _, p := range c.Presets {
+		// A preset with an origin set named "origin" uses {origin} for that set, not the option origin.
+		var sets struct {
+			HTTP struct {
+				Origins map[string][]string `json:"origins"`
+			} `json:"http"`
+		}
+		json.Unmarshal(ch.sources[p.Name], &sets)
+		if _, isSet := sets.HTTP.Origins["origin"]; isSet {
+			continue
+		}
+		for _, op := range p.Operations {
+			if op.Origin == "{origin}" && op.Kind != "websocket" && !RefusedMethods[op.Method] && op.Method != "*" {
+				if !based[p.Name] {
+					t.Errorf("no F-G1-13 base-path row for %s", p.Name)
+				}
+				break
+			}
+		}
+	}
+	// FR-017: rules under an open question carry its label.
+	labels := map[string]string{"F-G1-01": "Q-G1-1", "F-G1-13": "Q-G1-4", "F-G1-22": "Q-G1-6"}
+	for _, r := range rows {
+		if want, ok := labels[r.FindingID]; ok && r.OpenQuestion != want {
+			t.Errorf("%s: open question %q, want %q", r.ID, r.OpenQuestion, want)
+		}
+	}
+	// SC-003: every shipped preset with configured address ranges (F-G1-10, 3) and every shipped preset
+	// with an origin set or an origin template (F-G1-13) has a row.
+	shippedRows := map[string]map[string]bool{"F-G1-10": {}, "F-G1-13": {}}
+	for _, r := range rows {
+		if m, ok := shippedRows[r.FindingID]; ok && !strings.HasPrefix(r.Preset, "test_") {
+			m[r.Preset] = true
+		}
+	}
+	slots, origins := 0, 0
+	for _, p := range c.Presets {
+		var d struct {
+			HTTP struct {
+				Slots   bool                `json:"slots"`
+				Origins map[string][]string `json:"origins"`
+			} `json:"http"`
+		}
+		json.Unmarshal(ch.sources[p.Name], &d)
+		templated := len(d.HTTP.Origins) > 0
+		for _, op := range p.Operations {
+			templated = templated || strings.Contains(op.Origin, "{")
+		}
+		if d.HTTP.Slots {
+			slots++
+			if !shippedRows["F-G1-10"][p.Name] {
+				t.Errorf("no F-G1-10 row for %s", p.Name)
+			}
+		}
+		if templated {
+			origins++
+			if !shippedRows["F-G1-13"][p.Name] {
+				t.Errorf("no F-G1-13 row for %s", p.Name)
+			}
+		}
+	}
+	if slots != 3 {
+		t.Errorf("shipped presets with http.slots = %d, want 3", slots)
+	}
+	t.Logf("F-G1-13 shipped presets with an origin set or template: %d", origins)
+}
+
+// F-G1-13 for a preset with configured slots: the unmatched host is inside a slot, so the request reaches
+// origin matching (not the F-G1-10 address-range refusal).
+func TestUnmatchedOriginWithSlots(t *testing.T) {
+	c, ch := loaded(t)
+	// open_router has concrete slot origins; bamboo_hr has a wildcard slot and an {origin} operation.
+	for _, preset := range []string{"open_router", "bamboo_hr"} {
+		rows, err := ViolationRows(only(c, preset), ch)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var keep []oracle.Expectation
+		for _, r := range rows {
+			if r.FindingID == "F-G1-13" && r.Preset == preset {
+				keep = append(keep, r)
+			}
+		}
+		// The unmatched-host row, plus the base-path row for a preset with an {origin} operation.
+		if len(keep) == 0 {
+			t.Fatalf("no F-G1-13 row for %s", preset)
+		}
+		var got collect
+		if err := RunRows(keep, ch, report.PinnedCommit, got.add); err != nil {
+			t.Fatal(err)
+		}
+		for _, r := range got.recs {
+			if r.Outcome != report.Pass {
+				t.Errorf("%s: outcome %s (observed %s, %s)", preset, r.Outcome, r.Observed, r.Reason)
+			}
+		}
 	}
 }
 
@@ -175,6 +348,16 @@ func TestRunMalformed(t *testing.T) {
 		if r.Observed != "rejected" {
 			t.Errorf("%s (%s): observed %s, want rejected; %s", r.OperationID, r.FindingID, r.Observed, r.Reason)
 		}
+	}
+	// A definition rejected for a reason other than the one its class names is not counted as rejected.
+	dir := t.TempDir()
+	os.WriteFile(filepath.Join(dir, "wrong-reason.json"), []byte(`{"finding":"F-G1-18","check":"connection","error_contains":"text no load error contains","preset":{"title":"x","catalog":{"connection":{"http":{"hosts":["api.harness.test"]}}},"http":{"operations":{"items":{"action":"","effects":["read"],"method":"GET","origin":"https://api.harness.test","path":"/items","scope":{}}}}}}`), 0o644)
+	var wrong collect
+	if err := RunMalformed(dir, report.PinnedCommit, wrong.add); err != nil {
+		t.Fatal(err)
+	}
+	if len(wrong.recs) != 1 || wrong.recs[0].Outcome != report.Fail {
+		t.Errorf("rejection for another reason counted as rejected: %+v", wrong.recs)
 	}
 }
 

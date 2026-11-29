@@ -41,6 +41,32 @@ var samples = []string{"harness", "1", "123", "a", "abc", "x1", "a1", "A1", "abc
 var placeholder = regexp.MustCompile(`\{([^{}]+)\}`)
 
 func sample(name string, patterns map[string]string) (string, error) {
+	return sampleWith(name, patterns, false)
+}
+
+// sampleRest is sample for a rest capture ({name*}), whose value may span path segments.
+func sampleRest(name string, patterns map[string]string) (string, error) {
+	return sampleWith(name, patterns, true)
+}
+
+// segmentsOK reports whether a generated value is usable in a path: a single-segment capture has no
+// "/", and a rest capture has no empty, "." or ".." segment.
+func segmentsOK(s string, rest bool) bool {
+	if strings.ContainsAny(s, "?#% ") {
+		return false
+	}
+	if !rest {
+		return !strings.Contains(s, "/")
+	}
+	for _, seg := range strings.Split(s, "/") {
+		if seg == "" || seg == "." || seg == ".." {
+			return false
+		}
+	}
+	return true
+}
+
+func sampleWith(name string, patterns map[string]string, rest bool) (string, error) {
 	pat, ok := patterns[name]
 	if !ok {
 		return "harness", nil
@@ -54,13 +80,14 @@ func sample(name string, patterns map[string]string) (string, error) {
 			return s, nil
 		}
 	}
-	if strings.Contains(pat, "%") {
-		return "", fmt.Errorf("the pattern of {%s} requires percent-encoding (P-03, outside v1)", name)
-	}
 	if parsed, err := syntax.Parse(pat, syntax.Perl); err == nil {
-		if s, ok := generate(parsed.Simplify()); ok && s != "" && re.MatchString(s) && !strings.ContainsAny(s, "/?#% ") {
+		if s, ok := generate(parsed.Simplify()); ok && s != "" && re.MatchString(s) && segmentsOK(s, rest) {
 			return s, nil
 		}
+	}
+	// Only when no value without percent-encoding was found is the pattern parked as P-03.
+	if strings.Contains(pat, "%") {
+		return "", fmt.Errorf("the pattern of {%s} requires percent-encoding (P-03, outside v1)", name)
 	}
 	return "", fmt.Errorf("no sample value matches the pattern of {%s}", name)
 }
@@ -216,7 +243,12 @@ func fill(template string, patterns map[string]string, rest string) (string, err
 			if _, ok := patterns[base]; !ok {
 				return rest
 			}
-			name = base // a rest capture with a pattern takes a value its pattern accepts
+			// A rest capture with a pattern takes a value its pattern accepts, which may span segments.
+			v, err := sampleRest(base, patterns)
+			if err != nil && fillErr == nil {
+				fillErr = err
+			}
+			return v
 		}
 		v, err := sample(name, patterns)
 		if err != nil && fillErr == nil {
@@ -271,7 +303,8 @@ func BuildConforming(conn *Conn, op oracle.Op) (*Req, string, error) {
 	// Required (non-optional) scope selectors need a value of their declared type; literal field
 	// matchers are applied after them and take precedence.
 	jsonBody, form, args := map[string]any{}, url.Values{}, map[string]any{}
-	rootArray := false
+	var root any // a typed selector on the whole JSON body (at "")
+	headerJSON := map[string]any{} // header name -> JSON document for header_json selectors
 	scopeNames := make([]string, 0, len(d.Scope))
 	for name := range d.Scope {
 		scopeNames = append(scopeNames, name)
@@ -286,8 +319,24 @@ func BuildConforming(conn *Conn, op oracle.Op) (*Req, string, error) {
 		case "body":
 			if s.At != "" {
 				setPointer(jsonBody, s.At, typed(s.Type))
-			} else if s.Type == "array" {
-				rootArray = true
+			} else {
+				root = typed(s.Type)
+			}
+		case "header_json":
+			if s.Header == "" {
+				break
+			}
+			if s.At == "" {
+				if _, ok := headerJSON[s.Header]; !ok {
+					headerJSON[s.Header] = typed(cmpOr(s.Type, "object"))
+				}
+			} else {
+				doc, ok := headerJSON[s.Header].(map[string]any)
+				if !ok {
+					doc = map[string]any{}
+					headerJSON[s.Header] = doc
+				}
+				setPointer(doc, s.At, typed(s.Type))
 			}
 		case "argument":
 			if s.At != "" {
@@ -307,6 +356,12 @@ func BuildConforming(conn *Conn, op oracle.Op) (*Req, string, error) {
 			}
 		}
 	}
+	for h, doc := range headerJSON {
+		if header.Get(h) == "" {
+			v, _ := json.Marshal(doc)
+			header.Set(h, string(v))
+		}
+	}
 	var body []byte
 	switch d.Body {
 	case "json":
@@ -318,8 +373,8 @@ func BuildConforming(conn *Conn, op oracle.Op) (*Req, string, error) {
 				setPointer(jsonBody, at, v)
 			}
 		}
-		if rootArray && len(jsonBody) == 0 {
-			body = []byte(`[]`)
+		if root != nil && len(jsonBody) == 0 {
+			body, _ = json.Marshal(root)
 		} else {
 			body, _ = json.Marshal(jsonBody)
 		}

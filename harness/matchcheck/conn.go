@@ -127,12 +127,15 @@ func (refusingTransport) RoundTrip(*http.Request) (*http.Response, error) {
 	return nil, errors.New("harness: no upstream is contacted")
 }
 
-func openConn(name string, raw []byte, auth *authority) (*Conn, error) {
+func openConn(name string, raw []byte, override json.RawMessage, originOption string, auth *authority) (*Conn, error) {
 	p, err := catalog.Decode(raw)
 	if err != nil {
 		return nil, err
 	}
 	config := p.Catalog.Connection["http"]
+	if len(override) > 0 {
+		config = override
+	}
 	if len(config) == 0 {
 		config = json.RawMessage(`{}`)
 	}
@@ -177,6 +180,9 @@ func openConn(name string, raw []byte, auth *authority) (*Conn, error) {
 	for _, op := range def.HTTP.Operations {
 		if op.Origin == "{origin}" {
 			c.Origin = slotOrigin(config)
+			if originOption != "" {
+				c.Origin = originOption
+			}
 			options, _ = json.Marshal(map[string]string{"origin": c.Origin})
 			break
 		}
@@ -376,11 +382,38 @@ func (ch *Checker) Conn(preset string) (*Conn, error) {
 	if !ok {
 		return nil, fmt.Errorf("preset %s is not shipped", preset)
 	}
-	c, err := openConn(preset, raw, ch.auth)
+	c, err := openConn(preset, raw, nil, "", ch.auth)
 	if err != nil {
 		ch.errs[preset] = err
 		return nil, err
 	}
 	ch.conns[preset] = c
+	return c, nil
+}
+
+// ConnWith returns a connection for a preset with config in place of its shipped HTTP connection config
+// and origin as the origin option of its {origin} operations; empty values keep the shipped ones.
+func (ch *Checker) ConnWith(preset string, config json.RawMessage, origin string) (*Conn, error) {
+	if len(config) == 0 && origin == "" {
+		return ch.Conn(preset)
+	}
+	if ch.authErr != nil {
+		return nil, ch.authErr
+	}
+	ch.mu.Lock()
+	defer ch.mu.Unlock()
+	key := preset + "|" + string(config) + "|" + origin
+	if c, ok := ch.conns[key]; ok {
+		return c, nil
+	}
+	raw, ok := ch.sources[preset]
+	if !ok {
+		return nil, fmt.Errorf("preset %s is not shipped", preset)
+	}
+	c, err := openConn(preset, raw, config, origin, ch.auth)
+	if err != nil {
+		return nil, err
+	}
+	ch.conns[key] = c
 	return c, nil
 }

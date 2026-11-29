@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 
 	"github.com/tinfoilsh/confidential-agent-monitor/cmd/perimeter/config"
 	"github.com/tinfoilsh/confidential-agent-monitor/cmd/perimeter/connections"
@@ -20,6 +21,9 @@ type malformedCase struct {
 	Finding     string                     `json:"finding"`
 	Check       string                     `json:"check"` // web, catalog or connection
 	Description string                     `json:"description"`
+	// ErrorContains is the error text the research file quotes for this class, when it quotes one
+	// (F-G1-18: "invalid operation"). A rejection without it is a failure: rejected for another reason.
+	ErrorContains string `json:"error_contains"`
 	Preset      json.RawMessage            `json:"preset"`
 	Presets     map[string]json.RawMessage `json:"presets"`
 }
@@ -54,6 +58,9 @@ func RunMalformed(dir, commit string, emit Emit) error {
 			r.Observed, r.Reason = "forwarded", "the definition loaded without error"
 		}
 		r.Outcome = report.Outcome("malformed", r.Expected, r.Observed, r.OpenQuestion)
+		if loadErr != nil && c.ErrorContains != "" && !strings.Contains(loadErr.Error(), c.ErrorContains) {
+			r.Outcome, r.Reason = report.Fail, fmt.Sprintf("rejected, but the error does not contain %q: %s", c.ErrorContains, loadErr)
+		}
 		if err := emit(r); err != nil {
 			return err
 		}

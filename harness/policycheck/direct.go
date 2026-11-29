@@ -25,7 +25,7 @@ type Inputs struct {
 const (
 	ownerAllows  = "package sentinel\n\nallow := true\n"
 	ownerSilent  = "package sentinel\n\nnote := \"no allow rule\"\n"
-	ownerErrors  = "package sentinel\n\n# to_number raises a builtin error on a non-numeric title; the policy is prepared with\n# StrictBuiltinErrors(true) (F-G3-06).\nallow := to_number(input.facts.title)\n"
+	ownerErrors  = "package sentinel\n\n# to_number raises a builtin error on a non-numeric title; the policy is prepared with\n# StrictBuiltinErrors(true) (F-G3-06).\nallow := to_number(input.facts.title) > 0\n"
 	harnessTitle = "harness: not a number"
 )
 
@@ -42,7 +42,8 @@ func Evaluate(ctx context.Context, in Inputs) (observed, detail string, err erro
 	cfg := &config.Config{Policies: map[string]string{"owner.rego": owner}}
 	prog, err := config.PreparePolicy(ctx, cfg, "")
 	if err != nil {
-		return "refused", "prepare: " + err.Error(), nil
+		// A policy that does not prepare is rejected at load; it is not the evaluation error F-G3-03 describes.
+		return "rejected", "prepare: " + err.Error(), nil
 	}
 	var op any
 	if !in.Unknown {
@@ -96,6 +97,19 @@ type Result struct {
 }
 
 // RunDirect evaluates the five policy fail-closed defaults (T034; FR-010, SC-007).
+// combine joins the level-ask and level-allow outcomes of the F-G3-04 default: when they differ, the
+// observed outcome is the one that differs from expected, so neither level's wrong result is hidden.
+func combine(expected, ask, askDetail, allow, allowDetail string) (string, string) {
+	if ask == allow {
+		return ask, askDetail
+	}
+	detail := "level ask gave " + ask + " (" + askDetail + "); level allow gave " + allow + " (" + allowDetail + ")"
+	if ask != expected {
+		return ask, detail
+	}
+	return allow, detail
+}
+
 func RunDirect(ctx context.Context) ([]Result, error) {
 	cases := []struct {
 		name, finding, expected, question string
@@ -119,9 +133,7 @@ func RunDirect(ctx context.Context) ([]Result, error) {
 			if err != nil {
 				return nil, fmt.Errorf("%s (allow): %w", c.name, err)
 			}
-			if o2 != observed {
-				observed, detail = o2, "level allow gave "+o2+" ("+d2+"); level ask gave "+observed+" ("+detail+")"
-			}
+			observed, detail = combine(c.expected, observed, detail, o2, d2)
 		}
 		out = append(out, Result{Case: c.name, FindingID: c.finding, Expected: c.expected, Observed: observed, Detail: detail, Question: c.question})
 	}

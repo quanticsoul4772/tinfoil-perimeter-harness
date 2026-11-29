@@ -100,8 +100,8 @@ Harness module in `harness/`; environment files in `container/` and `scripts/` (
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T043 Run quickstart.md scenarios 1-5 in the container; record duration and CPU count for SC-020, validate `results.jsonl` against the schema for SC-017, and record the results in `out/quickstart-results.md`
-- [ ] T044 Review `summary.md` output from `harness/report/writer.go` against constitution V: counts and pass/fail per finding ID, not_run counted apart, no evaluative wording
+- [X] T043 Run quickstart.md scenarios 1-5 in the container; record duration and CPU count for SC-020, validate `results.jsonl` against the schema for SC-017, and record the results in `out/quickstart-results.md`
+- [X] T044 Review `summary.md` output from `harness/report/writer.go` against constitution V: counts and pass/fail per finding ID, not_run counted apart, no evaluative wording
 
 ## Requirement Coverage
 

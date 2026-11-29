@@ -57,8 +57,16 @@ func cmdFetch(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 	var entries []inventory.LockEntry
-	for _, list := range lock {
+	presets := map[string][]string{} // locked URL -> the preset sources that lock it
+	for name, list := range lock {
 		entries = append(entries, list...)
+		for _, e := range list {
+			presets[e.URL] = append(presets[e.URL], name)
+		}
+	}
+	names := func(url string) string {
+		sort.Strings(presets[url])
+		return strings.Join(presets[url], ",")
 	}
 	m, err := inventory.Fetch(entries, *dir, &http.Client{Timeout: 3 * time.Minute}, 8)
 	if err != nil {
@@ -82,7 +90,10 @@ func cmdFetch(args []string, stdout, stderr io.Writer) int {
 		len(m.Entries), *dir, counts["matches_lock"], counts["differs_from_lock"], counts["fetch_failed"])
 	for _, e := range m.Entries {
 		if e.Status == "fetch_failed" {
-			fmt.Fprintf(stdout, "fetch failed: %s (%s): %s\n", e.Source, e.URL, e.Error)
+			fmt.Fprintf(stdout, "fetch failed: %s (%s): %s\n", names(e.URL), e.URL, e.Error)
+		}
+		if e.Status == "differs_from_lock" {
+			fmt.Fprintf(stdout, "differs from the lock: %s (%s): locked %s, stored %s\n", names(e.URL), e.URL, e.LockedSHA256, e.StoredSHA256)
 		}
 	}
 	return 0
@@ -191,6 +202,9 @@ func cmdInventory(args []string, stdout, stderr io.Writer) int {
 				notes = append(notes, "stored copy unreadable: "+ls.Spec.URL)
 				continue
 			}
+			if e.Status == "differs_from_lock" {
+				notes = append(notes, fmt.Sprintf("stored copy differs from the lock: %s (locked %s, stored %s)", ls.Lock.URL, e.LockedSHA256, e.StoredSHA256))
+			}
 			specOps, err := inventory.ParseSpec(ls.Spec.Format, data, ls.Spec)
 			if errors.Is(err, inventory.ErrNotComparable) {
 				notes = append(notes, ls.Spec.Format+" spec not comparable by method and path: "+ls.Spec.URL)
@@ -199,9 +213,6 @@ func cmdInventory(args []string, stdout, stderr io.Writer) int {
 			if err != nil {
 				notes = append(notes, "parse error in "+ls.Spec.URL+": "+err.Error())
 				continue
-			}
-			if e.Status == "differs_from_lock" {
-				notes = append(notes, "stored copy differs from the lock: "+ls.Spec.URL)
 			}
 			parsed++
 			vendor = append(vendor, specOps...)
