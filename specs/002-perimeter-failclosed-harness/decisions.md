@@ -604,3 +604,12 @@ Decisions given in the goal text as made by parallax decide before the run start
   GOMODCACHE stay at Go's defaults; C scripts/go.sh with GOCACHE and GOMODCACHE exported first
 - Scores: A 90, B 12, C 50 (confidence 0.70) | Lead: 40
 - Result: A.
+
+### D-G5-02
+- Phase: documentation (RESULTS.md check) | Tool: mcp__parallax__decide
+- Question: how RESULTS.md's recorded check is extended to the other values it shares with summary.md (exit status,
+  Perimeter and expectations commits, commit mismatch, CPU count).
+- Options: A extend scripts/check-results.py and RESULTS.md's check section on branch 002, commit, then merge branch
+  002 into 003-sdk-coverage; B the same change on 003-sdk-coverage only; C leave RESULTS.md as is
+- Scores: A 88, B 35, C 10 (confidence 0.765) | Lead: 53
+- Result: A. The check output now covers the header values; ALL EQUAL.

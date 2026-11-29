@@ -15,6 +15,17 @@ def check(label, a, b):
     print(f'{label}: RESULTS.md {a} | run {b} | equal {a == b}')
 
 
+# Header values RESULTS.md shares with summary.md
+def one(rx, text):
+    return re.search(rx, text).group(1)
+
+
+check('exit status vs summary.md Exit status', one(r'Exit status: (\d+)', res), one(r'Exit status: (\d+)', summ))
+check('Perimeter commit vs summary.md Perimeter commit', one(r'Perimeter checkout: commit `(\w+)`', res), one(r'Perimeter commit: (\w+)', summ))
+check('Perimeter commit vs summary.md Expectations commit', one(r'Perimeter checkout: commit `(\w+)`', res), one(r'Expectations commit: (\w+)', summ))
+check('commit mismatch vs summary.md Commit mismatch', one(r'commit mismatch: (\w+)', res), one(r'Commit mismatch: (\w+)', summ))
+check('CPU count vs summary.md CPU count', one(r'(\d+) CPUs', res), one(r'CPU count: (\d+)', summ))
+
 # Totals
 tot = dict(re.findall(r'^\| (total|pass|fail|reported|not_run) \| (\d+) \|$', res, re.M))
 m = re.search(r'Totals: pass (\d+), fail (\d+), reported (\d+), not_run (\d+)', summ)
