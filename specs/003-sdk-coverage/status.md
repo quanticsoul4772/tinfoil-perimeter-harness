@@ -145,3 +145,11 @@ recount-2.md, D-RC-03, count changes).
 | 5 decision | decisions.md D-RC-03: parallax decide, options A 96 / B 3 / C 4, lead 92, result A, old and new numbers listed | pass |
 | 6 tests and harness | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/...`: 7 packages ok, exit 0; `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: 3 packages ok, exit 0; `git diff 23b4c9f HEAD -- harness`: 0 lines (`.scratch/g9-gotest.txt`) | pass |
 | 7 analyze | speckit-analyze after the count changes, full report printed: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 2 LOW (T033 and T031 sampling wording); coverage 23 of 23 FR; 0 placeholders, 0 ambiguity, 0 duplication; no constitution issue; no unmapped task; grounded_verify of spec, plan, tasks against recount-2.md and the constitution supported, 0 findings | pass |
+
+GOAL 9 item 4, diff evidence: `git diff -U0 1ae0bce HEAD -- spec.md plan.md quickstart.md tasks.md`, unfiltered
+(`.scratch/g9-item4-diff.txt`): spec.md SC-009 bullet "2,069 endpoints (... gitlab 129, Google API 1,667, google_gemini
+29 ...)" -> "402 endpoints (... gitlab 129, google_gemini 29 ...)" with "D-RC-03, recount-2.md" added to its
+citations; spec.md FR-018 citation line adds D-RC-03; plan.md Scale/Scope "2,069 endpoints" -> "402 endpoints" with
+"D-RC-03, recount-2.md" cited; quickstart.md scenario 2 "2,069 unmatched endpoints" -> "402 unmatched endpoints" with
+"D-RC-03, recount-2.md" cited; tasks.md no change. Stat: 3 files changed, 7 insertions, 7 deletions. Only count changes
+and citations of D-RC-03 and recount-2.md. Result: pass.
