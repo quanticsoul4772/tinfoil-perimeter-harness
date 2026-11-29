@@ -722,3 +722,39 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   identifiers; genai, the positional arguments, with the SDK's name checks (Vertex models keep a models/ prefix,
   batch names batches/<id> or a numeric id), found while the genai test failed (`.scratch/g10-genai-run1.txt`).
 - argcheck: a call-table path parameter matches across segments (Google resource names such as cachedContents/x).
+- D-IM-15 limitation (side-agent note, GOAL 11): the 29 Vertex AI rows send Vertex-shaped requests to the Gemini API
+  host, where no real Vertex client sends them (a Vertex client sends to aiplatform.googleapis.com with
+  projects/{p}/locations/{l} paths); their results show how the Perimeter handles those requests on the
+  google_gemini connection, and the sdk command's summary is to label them (T035/T036).
+
+## Sampled vendor SDKs (GOAL 11)
+
+### D-IM-17 (AWS rows sent)
+- Phase: GOAL 11 T033 | Tool: mcp__parallax__decide (3 runs, as stated in the GOAL 11 text)
+- Question: does the AWS builder build and send all 1,309 AWS call-table rows (the table's send column: every AWS table
+  is under 200 one-operation pairs, so its rows are full or unmatched, D-IM-07), or a sample per preset as tasks.md T033
+  says?
+- Options: A follow the call table's send column: all 1,309 rows built and sent; B a sample per preset
+- Scores: run 1 A 84 / B 78, run 2 A 82 / B 76, run 3 A 88 / B 72 | Lead: under 10 in runs 1 and 2 (6, 6), 16 in run 3;
+  majority A (3 of 3)
+- Result: A. Supersedes T033's "sampled per preset" wording; sending every row meets FR-018's minimum (at least one
+  read-only and one change-effect call per SDK and per family preset).
+
+### D-IM-16
+- Phase: GOAL 11 T027/T029/T031/T033 | Tool: mcp__parallax__decide
+- Question: how the cloudflare (117 rows), gitlab (131), Google API (38) and AWS (1,309 rows, 1,130 distinct
+  operations) argument builders are produced so every call fills each required parameter (D-IM-11).
+- Options: A extend scripts/gen-args.py with per-SDK modes (cloudflare Stainless with param.Field; aws Input members
+  documented as required; googleapi call constructors' positional arguments; gitlab positional arguments, public
+  wrappers for internal helpers listed in the script), committed static Go; B generators for cloudflare and AWS, gitlab
+  and Google API by hand; C all by hand; D generator for AWS only
+- Scores: A 82, B 55, C 8, D 35 (confidence 0.64) | Lead: 27
+- Result: A.
+- T027 (test first): `sdkharness/sdk/cloudflare/args_test.go` failed before args.go existed (undefined: Table, Build,
+  NewClient, Params; `.scratch/g11-cloudflare-testfirst.txt`) and passes after (`.scratch/g11-cloudflare-after.txt`):
+  117 rows with arguments, 0 not run. Generator rules added while the test failed (anthropic and openai output
+  unchanged): param.Field values through the SDK's F helper; union interfaces through their first implementing type;
+  pointer service fields; positional arguments of named, alias, numeric and io.Reader types; method lookup by source
+  folder; AccountID filled where the SDK requires exactly one of account ID and zone ID. argcheck: a field without a
+  json tag is a path or query parameter; a required field that is the params type's only body field is the body root
+  (MarshalRoot), checked as a non-empty body.

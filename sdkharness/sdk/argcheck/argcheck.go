@@ -47,6 +47,7 @@ type Field struct {
 	Name   string // body key, query key or argument name
 	Query  bool   // carried in the query string
 	Path   bool   // carried in the URL path
+	Root   bool   // the whole request body (the params type's only body field, sent as the body root)
 	Filled bool
 }
 
@@ -58,12 +59,22 @@ func TagRequired(p any) []Field {
 		v = v.Elem()
 	}
 	var out []Field
+	bodyFields := 0
+	for i := 0; i < v.NumField(); i++ {
+		name, _, _ := strings.Cut(v.Type().Field(i).Tag.Get("json"), ",")
+		if name != "" && name != "-" {
+			bodyFields++
+		}
+	}
 	for i := 0; i < v.NumField(); i++ {
 		f := v.Type().Field(i)
 		if f.Tag.Get("api") != "required" {
 			continue
 		}
 		name, _, _ := strings.Cut(f.Tag.Get("json"), ",")
+		if name == "" {
+			name = "-" // no json tag: a path or query parameter
+		}
 		q, _, _ := strings.Cut(f.Tag.Get("query"), ",")
 		pth, _, _ := strings.Cut(f.Tag.Get("path"), ",")
 		field := Field{Name: name, Filled: !v.Field(i).IsZero()}
@@ -72,6 +83,8 @@ func TagRequired(p any) []Field {
 			field.Name, field.Query = q, true
 		case name == "-" && pth != "":
 			field.Name, field.Path = pth, true
+		case bodyFields == 1:
+			field.Root = true
 		}
 		out = append(out, field)
 	}
@@ -215,6 +228,10 @@ func Check(t *testing.T, s SDK) {
 			switch {
 			case f.Path:
 				// a filled path parameter is in the URL path, which the method and path check above matched
+			case f.Root:
+				if b := bytes.TrimSpace(rec.Body[0]); len(b) <= 2 {
+					t.Errorf("%s: request body %q lacks required %s, the body root", r.SDKMethod, b, f.Name)
+				}
 			case f.Query:
 				if got.URL.Query().Get(f.Name) == "" {
 					t.Errorf("%s: request query lacks required %s", r.SDKMethod, f.Name)

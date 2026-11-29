@@ -15,6 +15,8 @@ import re
 import sys
 
 SRC, MODULE, TABLE, GOPKG, OUT = sys.argv[1:6]
+# Optional: 'pointer' when the SDK's NewClient returns *Client (cloudflare).
+POINTER = len(sys.argv) > 6 and sys.argv[6] == 'pointer'
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Index the SDK source: packages, imports per file, structs, string enum types and their first constant, aliases,
@@ -51,7 +53,7 @@ def import_path(f):
     return MODULE + ('/' + f.dir if f.dir else '')
 
 
-structs, enums, aliases, named, methods, maps = {}, {}, {}, {}, {}, {}
+structs, enums, aliases, named, methods, maps, ifaces, impls = {}, {}, {}, {}, {}, {}, {}, {}
 for f in files:
     ip = import_path(f)
     for m in re.finditer(r'^type (\w+) struct \{\n(.*?)^\}', f.text, re.M | re.S):
@@ -65,7 +67,12 @@ for f in files:
     for m in re.finditer(r'^\t(\w+)\s+(\w+)\s+= ("[^"]*"|[-\d.]+)$', f.text, re.M):
         enums.setdefault((ip, m.group(2)), m.group(1))
     for m in re.finditer(r'^func \(r \*(\w+)\) (\w+)\((.*?)\) (\(.*?\)|\S.*?) \{$', f.text, re.M):
-        methods[(m.group(1), m.group(2))] = (f, m.group(3), m.group(4))
+        methods[(f.dir, m.group(1), m.group(2))] = (f, m.group(3), m.group(4))
+    # union interfaces (cloudflare): type X interface { implementsX() }, implemented by func (r T) implementsX() {}
+    for m in re.finditer(r'^type (\w+) interface \{\n\t(implements\w+)\(\)\n\}', f.text, re.M):
+        ifaces[(ip, m.group(1))] = m.group(2)
+    for m in re.finditer(r'^func \(\w+ \*?(\w+)\) (implements\w+)\(\) \{', f.text, re.M):
+        impls.setdefault((ip, m.group(2)), []).append(m.group(1))
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Output imports.
@@ -135,6 +142,10 @@ def value(f, typ, depth=0):
     if m:
         path, _ = resolve(f, (m.group(1) or '') + 'Opt')
         return f'{alias(path)}.NewOpt({gotype(f, m.group(2))}({value(f, m.group(2), depth + 1)}))'
+    m = re.match(r'(\w+\.)?Field\[(.+)\]$', typ)
+    if m:
+        # param.Field lives in an internal package: build it with the SDK's exported F helper
+        return f'{alias(MODULE)}.F[{gotype(f, m.group(2))}]({value(f, m.group(2), depth + 1)})'
     path, name = resolve(f, typ)
     key = (path, name)
     if path.endswith('/constant'):
@@ -143,6 +154,11 @@ def value(f, typ, depth=0):
     if key in aliases:
         af, target = aliases[key]
         return value(af, target, depth + 1) if target in BUILTIN else value(af, target, depth + 1)
+    if key in ifaces:
+        types = impls.get((path, ifaces[key]), [])
+        if not types:
+            raise ValueError(f'no type implements {typ}')
+        return value(f if path == import_path(f) else next(x for x in files if import_path(x) == path), types[0], depth + 1)
     if key in maps:
         mf, inner = maps[key]
         return f'{qual(path, name)}{{"harness": {value(mf, inner, depth + 1)}}}'
@@ -163,6 +179,10 @@ def value(f, typ, depth=0):
             # struct is left out of the request by omitzero)
             fname, ftyp, _ = fl[0]
             return f'{qual(path, name)}{{{fname}: {value(sf, ftyp, depth + 1)}}}'
+        names = {x[0] for x in fl}
+        if depth == 0 and {'AccountID', 'ZoneID'} <= names and not {'AccountID', 'ZoneID'} & {x[0] for x in req}:
+            # the SDK's own check (cloudflare): exactly one of account ID and zone ID must be set
+            req = req + [x for x in fl if x[0] == 'AccountID']
         parts = [f'{fname}: {value(sf, ftyp, depth + 1)}' for fname, ftyp, _ in req]
         return f'{qual(path, name)}{{{", ".join(parts)}}}'
     raise ValueError(f'no placeholder for type {typ} ({path}.{name})')
@@ -191,6 +211,8 @@ def gotype(f, typ):
     if m:
         path, _ = resolve(f, (m.group(1) or '') + 'Opt')
         return f'{alias(path)}.Opt[{gotype(f, m.group(2))}]'
+    if re.match(r'(\w+\.)?Field\[', typ):
+        raise ValueError(f'type {typ} is internal to the SDK')
     path, name = resolve(f, typ)
     return qual(path, name)
 
@@ -204,7 +226,7 @@ for (ip, name), (sf, body) in structs.items():
     if name.endswith('Service') or name == 'Client':
         out = []
         for line in body.splitlines():
-            m = re.match(r'\t(\w+)\s+([\w.]+Service)\s*$', line)
+            m = re.match(r'\t(\w+)\s+\*?([\w.]+Service)\s*$', line)
             if m:
                 out.append((m.group(1), resolve(sf, m.group(2))))
         service_fields[(ip, name)] = out
@@ -232,10 +254,10 @@ entries, skipped = [], []
 for row in table['rows']:
     svc, meth = row['sdk_method'].split('.')
     src_dir = os.path.dirname(row['source'].rsplit(':', 1)[0])
-    if (svc, meth) not in methods:
+    if (src_dir, svc, meth) not in methods:
         skipped.append((row['sdk_method'], 'method not found in the SDK source'))
         continue
-    f, args, ret = methods[(svc, meth)]
+    f, args, ret = methods[(src_dir, svc, meth)]
     sp = service_path(svc, f.dir)
     if sp is None:
         skipped.append((row['sdk_method'], f'no path from the client to {svc}'))
@@ -256,11 +278,15 @@ for row in table['rows']:
         for n in names:
             if typ == 'string':
                 call_args.append('"harness_id"')
-            elif typ in ('int64', 'int'):
-                call_args.append('1')
-            else:
+            elif typ.lstrip('*') and resolve(f, typ.lstrip('*')) in structs and ptype is None:
+                # the params value: the method's struct argument
                 ptype = typ
                 call_args.append('p')
+            elif typ == 'io.Reader':
+                call_args.append('strings.NewReader("harness")')
+            else:
+                # any other positional argument (number, named or alias type) takes a placeholder of its type
+                call_args.append(value(f, typ))
     stream = 'Stream[' in ret
     binary = '*http.Response' in ret
     nret = len([x for x in ret.strip('()').split(',') if x.strip()])
@@ -290,7 +316,7 @@ for row in table['rows']:
                        f'\t\t{body}\n\t}}),')
 
 CLIENT_PLACEHOLDER = '{CLIENT}'
-client_type = qual(MODULE, 'Client')
+client_type = ('*' if POINTER else '') + qual(MODULE, 'Client')
 text = '\n'.join(entries).replace(CLIENT_PLACEHOLDER, client_type)
 used = sorted(imports.items(), key=lambda kv: kv[0])
 imp = '\n'.join(f'\t{a} "{p}"' if p.rsplit("/", 1)[1] != a else f'\t"{p}"' for p, a in used)
