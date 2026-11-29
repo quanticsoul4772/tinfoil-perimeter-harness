@@ -325,12 +325,27 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 			if d.GraphQL != nil && d.GraphQL.Field != "" && d.GraphQL.Field != "*" && uses["F-G1-22-field"] == "" {
 				uses["F-G1-22-field"] = op.ID
 			}
+			// F-G1-07 query keys: an unlisted key (no open_params), open_params, and a templated key.
+			if !d.OpenParams && d.Body != "any" && uses["F-G1-07-closed"] == "" {
+				uses["F-G1-07-closed"] = op.ID
+			}
+			if d.OpenParams && uses["F-G1-07-open"] == "" {
+				uses["F-G1-07-open"] = op.ID
+			}
+			if !d.OpenParams && uses["F-G1-07-template"] == "" {
+				for _, key := range d.Params {
+					if strings.Contains(key, "{") {
+						uses["F-G1-07-template"] = op.ID
+						break
+					}
+				}
+			}
 		}
-		for _, key := range []string{"F-G1-02", "F-G1-05", "F-G1-05-present", "F-G1-22", "F-G1-22-field"} {
+		for _, key := range []string{"F-G1-02", "F-G1-05", "F-G1-05-present", "F-G1-07-closed", "F-G1-07-open", "F-G1-07-template", "F-G1-22", "F-G1-22-field"} {
 			if uses[key] == "" || did[key] {
 				continue
 			}
-			finding := strings.TrimSuffix(strings.TrimSuffix(key, "-present"), "-field")
+			finding := key[:len("F-G1-00")]
 			rows = append(rows, oracle.Expectation{ID: fmt.Sprintf("%s/%s/%s/%d/not-run", finding, p.Name, uses[key], len(rows)),
 				FindingID: finding, Preset: p.Name, OperationID: uses[key], Case: "violating", ExpectedVerdict: "not_matched",
 				Group: "default", OpenQuestion: violationQuestions[finding], NotRun: reason})

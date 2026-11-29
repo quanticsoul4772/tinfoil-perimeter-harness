@@ -589,3 +589,9 @@ Decisions given in the goal text as made by parallax decide before the run start
 - Options: A implement (build cmd/perimeter from the checkout into <out>/bin with an overlay placeholder under <out>, exit 2 on failure); B record only (the end-to-end group does not run on this host, D-I-03)
 - Scores: A 75, B 36 (confidence 0.695) | Lead: 39
 - Result: A. `harness/cmd/failclosed/build.go`: `go build -overlay <out>/build/overlay.json -o <out>/bin/perimeter.exe .` in `<checkout>/cmd/perimeter` with GOWORK=off; the overlay replaces the checkout's `ui/dist/index.html`, which a source checkout lacks. summary.md names the binary. Test: a git repository with no cmd/perimeter gives exit 2 with "building the Perimeter binary". The checkout stays clean (git status empty, HEAD f3cbf08). Run `out/t10-run`: 65,837 records, pass 65,659, fail 3, not_run 175; binary 106 MB.
+
+### Converge round 9 (full-record combined check)
+- Same full-record check after 2ceefae: refuted, 2 findings, both fixed test first.
+  - T046 (SC-003, F-G1-07): the query-key rules (unlisted key without open_params, open_params, templated key) are included in the not_run rows for features with no violating row. One new not_run row: F-G1-07 for tinfoil (its shipped config serves no host, so no request is built).
+  - T017 (FR-017, SC-018): `e2e/refusal/ambiguity` tests F-G1-01's behavior and now carries Q-G1-1.
+- violations.json: 956 rows. Run `out/t11-run`: 65,838 records, pass 65,659, fail 3, not_run 176; 0 schema-invalid.

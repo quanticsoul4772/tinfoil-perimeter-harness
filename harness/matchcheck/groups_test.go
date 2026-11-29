@@ -727,3 +727,26 @@ func TestUnservedHostRowsByRule(t *testing.T) {
 		}
 	}
 }
+
+// T046 for F-G1-07: query-key rules (closed, open_params, templated key) a preset uses with no buildable
+// operation are listed as not_run rows.
+func TestUnbuildableQueryRulesRecordedNotRun(t *testing.T) {
+	ch := NewChecker(map[string][]byte{"broken": []byte(`{"title":`)})
+	cat := oracle.Catalog{Presets: []oracle.PresetOps{{Name: "broken", Operations: []oracle.Op{
+		{ID: "open", Method: "GET", Origin: "https://broken.test", Path: "/a", Kind: "http", Def: json.RawMessage(`{"method":"GET","path":"/a","open_params":true}`)},
+		{ID: "tmpl", Method: "GET", Origin: "https://broken.test", Path: "/b", Kind: "http", Def: json.RawMessage(`{"method":"GET","path":"/b","params":["filter[{field}]"]}`)},
+	}}}}
+	rows, err := ViolationRows(cat, ch)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ops := map[string]bool{}
+	for _, r := range rows {
+		if r.FindingID == "F-G1-07" && r.NotRun != "" {
+			ops[r.OperationID] = true
+		}
+	}
+	if !ops["open"] || !ops["tmpl"] {
+		t.Errorf("F-G1-07 not_run rows for %v, want open and tmpl", ops)
+	}
+}

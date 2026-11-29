@@ -65,6 +65,12 @@ func TestE2ERowsLoad(t *testing.T) {
 			t.Errorf("match-error row is not a distinct selector-error case: %+v", r)
 		}
 	}
+	// FR-017: the end-to-end ambiguity row tests F-G1-01's behavior and carries its open question.
+	for _, r := range rows {
+		if r.ID == "e2e/refusal/ambiguity" && r.OpenQuestion != "Q-G1-1" {
+			t.Errorf("e2e/refusal/ambiguity: open question %q, want Q-G1-1", r.OpenQuestion)
+		}
+	}
 	// violating: the unclaimed target (F-G2-11) and the seven refused-method operations (F-G2-05, FR-009).
 	want := map[string]int{"refusal_path": 16, "allowed_control": 2, "gate_state": 3, "policy_default": 5, "approval": 3, "match_only": 1, "violating": 8}
 	for c, n := range want {
