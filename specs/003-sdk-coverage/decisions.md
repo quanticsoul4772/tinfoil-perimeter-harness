@@ -800,3 +800,7 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   preset's path-style client turns off S3 Express session auth; a bidirectional event stream is drained; argcheck
   records a streaming body after 2 s unread, and matches AWS members by JSON, form, XML, lower-camel and CBOR names or
   by value text.
+- D-IM-19 decide (correction: the entry above says "Tool: none"; the choice was put to mcp__parallax__decide after
+  implementation): question, how the family test knows each google preset's effect classes before sampling; options A
+  record them in the call table (classes field written by sdkcalls), B re-extract from the module cache at test time,
+  C take them from the sampled rows; scores A 88, B 35, C 20 (confidence 0.77), lead 53; result A, as implemented.
