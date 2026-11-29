@@ -95,3 +95,18 @@ build on undefined names). Choices made during implementation: decisions.md D-IM
   packages on a preset's host, as the research did (F-S6-08).
 - The catalog names the virtual-hosted forms of the core s3 object operations object.get, object.put, object.delete
   and object.list, not `<Name>.virtual_hosted` as research F-S6-07 inferred (D-IM-06).
+
+## GOAL 7 (2026-11-29): spec 003 recount
+
+Evidence produced after GOAL 7 was set, on branch 003-sdk-coverage. Recount commit adaaf64 (generator change, tests,
+recount.md, decisions D-IM-07, D-IM-08, D-RC-01, and the count changes).
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 aws-s3 | Cause of the GOAL 6 smoke figures (112 endpoints, 212 pairs, 8 rows) shown from the smoke table and the s3 module: one table matched against aws_s3 and s3, 108 + 104 = 212 one-operation pairs, over the 200 threshold, sampled to 2 sample rows per preset plus 4 unmatched = 8 rows. `TestOneRowPerEndpointPerTable` failed before the change ("aws-s3: 3 rows for 2 endpoints", `.scratch/g7-aws-testfirst.txt`) and passes after (D-IM-07: one table per module and preset). Fresh run: aws-s3 112 endpoints, 108 one-operation pairs, 112 rows; s3 112, 104, 112; recount.md "aws-s3: the smoke figures and the recount" explains the 108 | pass |
+| 2 Google API | `ClassifyChecked` keeps only packages on a preset host (D-IM-08: operation origins in the stored catalog plus shipped slot origins for {origin} presets); `TestGooglePackagesOnPresetHostsOnly` shows unrelated.googleapis.com excluded (2 of 3 fixture endpoints kept); `TestTemplatedOriginPresetHosts` passes. Fresh run: googleapi 2,590 endpoints (was 24,168), 738 one-operation pairs, 1,705 rows | pass |
+| 3 recount.md | specs/003-sdk-coverage/recount.md with per-table and per-SDK endpoint and one-operation counts, committed in adaaf64 with the generator change | pass |
+| 4 fixed counts | spec.md FR-018 (15, 141, 96, 16, 10, 28; 2,727, 894, 738, 1,254), SC-003 306 of 306, SC-009 2,069, SC-002 8 of 8 and 5 of 5, SC-010 37 of 37 (unchanged); plan.md 306, 2,069, 15 + 70; quickstart.md 306 of 306, 2,069; tasks.md T019 15 and 70. `git diff 19b29bf HEAD` on spec.md, plan.md, quickstart.md and tasks.md: count changes, D-RC-01 citations and the T001-T018 checkboxes only | pass |
+| 5 decision | decisions.md D-RC-01: parallax decide, options A 96 / B 4 / C 8, lead 88, result A, old and new numbers listed | pass |
+| 6 tests and harness | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/...`: exit 0, all 7 packages ok; `git diff 23b4c9f HEAD -- harness`: 0 lines | pass |
+| 7 analyze | speckit-analyze after the count changes: placeholders 0 in spec, plan, tasks; `mcp__parallax__grounded_verify` of spec.md, plan.md, tasks.md against recount.md and the constitution: supported, confidence 1, 0 findings; 0 CRITICAL, 0 HIGH | pass |
