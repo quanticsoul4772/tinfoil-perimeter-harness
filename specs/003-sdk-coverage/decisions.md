@@ -758,3 +758,24 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   folder; AccountID filled where the SDK requires exactly one of account ID and zone ID. argcheck: a field without a
   json tag is a path or query parameter; a required field that is the params type's only body field is the body root
   (MarshalRoot), checked as a non-empty body.
+
+### D-IM-18
+- Phase: GOAL 11 T029 | Tool: mcp__parallax__decide
+- Question: sdkcalls' gitlab extractor misses a withMethod after withPath, so 18 gitlab endpoints are recorded as GET
+  (9 integration Set* send PUT, 9 Delete* send DELETE). Fixed (test first; measured into `.scratch/g11-gitlab-fixed`,
+  `.scratch/g11-gitlab-fixed.txt`), the gitlab table becomes 1,155 endpoints, 903 one-operation pairs (was 894) and 120
+  unmatched (was 129), which changes FR-018 (gitlab 894) and SC-009 (402 -> 393). GOAL 11 does not call for a recount.
+  What is done now?
+- Options: A keep the committed gitlab table, revert the uncommitted extractor fix and fixture, record the defect, the
+  measured effect and the fix (`.scratch/g11-gitlab-extractor-fix.diff`) for the next recount goal; the gitlab args
+  test lists the 18 rows, checking their recorded path and the SDK's own method, and every row still gets arguments;
+  B commit the fix and the regenerated table now, spec figures stale; C commit fix, table and spec count changes now
+- Scores: A 82, B 30, C 12 (confidence 0.76) | Lead: 52
+- Result: A. The fix (search for withMethod over the whole do[...] call) and its fixture are applied under the next
+  goal that calls for a recount, which recounts FR-018 and SC-009.
+- T029 (test first): `sdkharness/sdk/gitlab/args_test.go` failed before args.go existed (undefined: Table, Build,
+  NewClient, Required; `.scratch/g11-gitlab-testfirst.txt`) and passes after (`.scratch/g11-gitlab-after.txt`): 131
+  rows with arguments, 0 not run. scripts/gen-args.py gitlab (scripts/gen-args-gitlab.py) calls internal helpers
+  through the first exported method that calls them (22 rows), fills value-struct arguments' string fields
+  (CustomAttribute) and sends readers as the upload body. argcheck: a parameter appended to a segment may be empty
+  (repository/archive{}); SentMethod for rows whose recorded method is wrong.

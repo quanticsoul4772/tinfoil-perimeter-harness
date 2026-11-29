@@ -14,6 +14,14 @@ import os
 import re
 import sys
 
+# Modes for SDKs that are not Stainless-generated (decisions.md D-IM-16): scripts/gen-args.py <mode> <args...> runs
+# scripts/gen-args-<mode>.py with the remaining arguments.
+if len(sys.argv) > 1 and sys.argv[1] in ('gitlab', 'aws', 'googleapi'):
+    import runpy
+    mode = sys.argv.pop(1)
+    runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), f'gen-args-{mode}.py'), run_name='__main__')
+    sys.exit(0)
+
 SRC, MODULE, TABLE, GOPKG, OUT = sys.argv[1:6]
 # Optional: 'pointer' when the SDK's NewClient returns *Client (cloudflare).
 POINTER = len(sys.argv) > 6 and sys.argv[6] == 'pointer'

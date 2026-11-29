@@ -128,6 +128,8 @@ func ArgField(in string, value any) Field {
 		f.Path = true
 	case "query":
 		f.Query = true
+	case "root":
+		f.Root = true
 	}
 	return f
 }
@@ -171,18 +173,32 @@ type SDK struct {
 	Run func(r calltable.Row, h *http.Client) (ran bool, reason string)
 	// Required returns the row's required parameters as the call fills them (the SDK's own rule).
 	Required func(r calltable.Row) []Field
+	// SentMethod lists, by call-table source, rows whose recorded HTTP method is wrong, with the method the SDK sends
+	// (the gitlab extractor defect of decisions.md D-IM-18); their path is checked as recorded.
+	SentMethod map[string]string
 }
 
 var param = regexp.MustCompile(`\{[^}]*\}`)
 
 // pathPattern turns a call-table path such as /v1/messages/{message_id} into a pattern for request paths; a parameter
-// may span segments, as Google resource names do (cachedContents/harness).
+// may span segments, as Google resource names do (cachedContents/harness); a parameter appended to a segment (gitlab
+// repository/archive{} for an optional .format) may be empty.
 func pathPattern(p string) *regexp.Regexp {
 	parts := param.Split(p, -1)
-	for i := range parts {
-		parts[i] = regexp.QuoteMeta(parts[i])
+	var b strings.Builder
+	b.WriteString("^")
+	for i, part := range parts {
+		b.WriteString(regexp.QuoteMeta(part))
+		if i < len(parts)-1 {
+			if strings.HasSuffix(part, "/") || part == "" {
+				b.WriteString(".+")
+			} else {
+				b.WriteString(".*")
+			}
+		}
 	}
-	return regexp.MustCompile("^" + strings.Join(parts, ".+") + "$")
+	b.WriteString("$")
+	return regexp.MustCompile(b.String())
 }
 
 // Check runs every check on the SDK's builder and logs the counts of rows with arguments and with a not-run reason.
@@ -212,6 +228,9 @@ func Check(t *testing.T, s SDK) {
 		got := rec.Reqs[0]
 		if r.Endpoint != "" && strings.Contains(r.Endpoint, " ") {
 			method, path, _ := strings.Cut(r.Endpoint, " ")
+			if sent, ok := s.SentMethod[r.Source]; ok {
+				method = sent
+			}
 			if got.Method != method || !pathPattern(path).MatchString(got.URL.Path) {
 				t.Errorf("%s: first request %s %s, want %s %s", r.SDKMethod, got.Method, got.URL.Path, method, path)
 			}
