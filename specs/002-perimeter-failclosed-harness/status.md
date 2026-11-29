@@ -188,3 +188,7 @@ All seven phases pass.
 - Combined converge check (one call covering every [X] task, all non-test Go code under harness/ except load.go,
   schema.go and the extract tool, e2e.json, spec.md, tasks.md, cli.md, and decisions.md lines 560-870):
   supported, no findings.
+- The same combined check with decisions.md from line 380 (D-I-00 to D-I-09, every converge round) timed out
+  (120 s). With the full decision record, the evidence is beyond what one grounded_verify call completes; the
+  per-half checks (each given decisions.md from line 470, 2 passes) and the combined check with lines 560-870 are
+  the completed assessments, all supported with no findings.
