@@ -199,3 +199,11 @@ regenerated gitlab table and builder, recount-3.md, D-RC-04, count changes).
 | 6 gitlab builder | `sdkharness/sdk/gitlab/args_test.go` on the regenerated table: 122 rows, 122 with arguments, 0 not run; no per-row method override (argcheck SentMethod removed; the 9 integration Delete* rows are recorded as DELETE, the 9 Set* rows now match one operation each) (`.scratch/g12-gitlab-args.txt`) | pass |
 | 7 tests and harness | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/... ./sdkharness/...`: 16 packages ok, exit 0; `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: 3 packages ok, exit 0; `git diff 23b4c9f HEAD -- harness`: 0 lines (`.scratch/g12-gotest.txt`) | pass |
 | 8 analyze | speckit-analyze after the count changes, full report printed: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (T033 sampling wording, superseded by D-IM-17); coverage 23 of 23 FR; 0 placeholders, 0 ambiguity, 0 duplication; no constitution issue; no unmapped task; grounded_verify against recount-3.md and the constitution supported, 0 findings | pass |
+
+GOAL 12 items 2 and 5, explicit evidence: per-table comparison of the fresh run with recount-2.md
+(`.scratch/g12-item2-tables.txt`): 25 of 26 tables equal in endpoints, one-operation pairs and unmatched endpoints;
+gitlab (1155, 894, 129) -> (1155, 903, 120), equal to D-IM-18's measured 903 and 120. `git diff --stat a59aa19 39652db
+-- sdkharness/sdk/*/calltable.json`: 1 file changed, sdkharness/sdk/gitlab/calltable.json (10 insertions, 100
+deletions). decisions.md at HEAD, lines 829-832: "Scripts note: the GOAL 11 edits to scripts/gen-args.py and the new
+scripts/gen-args-gitlab.py (commits 0f558d7, fe272c7) were made before CLAUDE.md listed scripts/ among the folders whose
+code may change test first". Result: pass.
