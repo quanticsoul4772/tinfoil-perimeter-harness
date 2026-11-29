@@ -36,3 +36,15 @@ func TestFoundCredential(t *testing.T) {
 		t.Error("unrelated request reported as containing the credential")
 	}
 }
+
+// FR-008: lowercase percent-encoding next to a stray "%", and mixed-case hex, are still found.
+func TestFoundLenientEncodings(t *testing.T) {
+	secret := "tfm/SECRET"
+	if !Found(secret, []byte("q=tfm%2fSECRET&discount=100%")) {
+		t.Error("lowercase percent-encoded secret beside a stray % not found")
+	}
+	mixed := []byte("7466" + "6D2f" + "534543524554")
+	if !Found(secret, mixed) {
+		t.Error("mixed-case hex not found")
+	}
+}

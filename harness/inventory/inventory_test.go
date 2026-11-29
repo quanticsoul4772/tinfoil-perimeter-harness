@@ -1,6 +1,7 @@
 package inventory
 
 import (
+	"encoding/json"
 	"bytes"
 	"compress/gzip"
 	"crypto/sha256"
@@ -192,5 +193,26 @@ func TestReadOnlyChangeEffects(t *testing.T) {
 	list := ReadOnlyChangeOps(c)
 	if n := DirectCount(c); n != len(list) {
 		t.Errorf("list has %d operations, direct count %d", len(list), n)
+	}
+}
+
+// FR-014: an allowed format suffix is removed even after a parameter in the last segment.
+func TestKeyStripsSuffixAfterParameter(t *testing.T) {
+	if got := Key("GET", "/items/{id}.json", []string{".json"}, false); got != "GET /items/{}" {
+		t.Errorf("Key = %q, want GET /items/{}", got)
+	}
+}
+
+// FR-015 / SC-016: WebSocket operations are outside v1 and are neither listed nor counted.
+func TestReadOnlyChangeOpsSkipsWebSocket(t *testing.T) {
+	c := oracle.Catalog{Presets: []oracle.PresetOps{{Name: "p", Operations: []oracle.Op{
+		{ID: "ws", Method: "GET", Kind: "websocket", Def: json.RawMessage(`{"method":"GET","effects":["write"]}`)},
+		{ID: "h", Method: "GET", Kind: "http", Def: json.RawMessage(`{"method":"GET","effects":["write"]}`)},
+	}}}}
+	if got := ReadOnlyChangeOps(c); len(got) != 1 || got[0] != "p/h" {
+		t.Errorf("ReadOnlyChangeOps = %v, want [p/h]", got)
+	}
+	if n := DirectCount(c); n != 1 {
+		t.Errorf("DirectCount = %d, want 1", n)
 	}
 }

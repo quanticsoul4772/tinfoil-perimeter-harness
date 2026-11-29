@@ -13,6 +13,16 @@ import (
 
 var base64Token = regexp.MustCompile(`[A-Za-z0-9+/_-]{8,}={0,2}`)
 
+var percentEscape = regexp.MustCompile(`%[0-9A-Fa-f]{2}`)
+
+// percentDecode replaces each %XX escape with its byte and leaves anything else, including a stray "%".
+func percentDecode(s string) string {
+	return percentEscape.ReplaceAllStringFunc(s, func(m string) string {
+		b, _ := hex.DecodeString(m[1:])
+		return string(b)
+	})
+}
+
 var encodings = []*base64.Encoding{base64.StdEncoding, base64.URLEncoding, base64.RawStdEncoding, base64.RawURLEncoding}
 
 // Found reports whether secret appears in data as written, URL-encoded, hex-encoded (either case),
@@ -32,6 +42,14 @@ func Found(secret string, data []byte) bool {
 		}
 	}
 	if unescaped, err := url.QueryUnescape(string(data)); err == nil && strings.Contains(unescaped, secret) {
+		return true
+	}
+	// Percent-escapes decoded one by one, so a stray "%" elsewhere does not hide an encoded secret.
+	if strings.Contains(percentDecode(string(data)), secret) {
+		return true
+	}
+	// Hex in any letter case.
+	if bytes.Contains(bytes.ToLower(data), []byte(hex.EncodeToString([]byte(secret)))) {
 		return true
 	}
 	for _, tok := range base64Token.FindAll(data, -1) {

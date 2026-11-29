@@ -51,7 +51,7 @@ func RunMalformed(dir, commit string, emit Emit) error {
 		if q := map[string]string{"F-G1-03": "Q-G1-2", "F-G1-13": "Q-G1-4", "F-G1-18": "Q-G1-5"}[c.Finding]; q != "" {
 			r.OpenQuestion = q
 		}
-		loadErr := loadMalformed(c)
+		stage, loadErr := loadMalformed(c)
 		if loadErr != nil {
 			r.Observed, r.Reason = "rejected", loadErr.Error()
 		} else {
@@ -61,6 +61,10 @@ func RunMalformed(dir, commit string, emit Emit) error {
 		if loadErr != nil && c.ErrorContains != "" && !strings.Contains(loadErr.Error(), c.ErrorContains) {
 			r.Outcome, r.Reason = report.Fail, fmt.Sprintf("rejected, but the error does not contain %q: %s", c.ErrorContains, loadErr)
 		}
+		// The rejection must come from the stage the class names (FR-006), not from decoding the JSON.
+		if loadErr != nil && stage != c.Check {
+			r.Outcome, r.Reason = report.Fail, fmt.Sprintf("rejected at %s, not at %s: %s", stage, c.Check, loadErr)
+		}
 		if err := emit(r); err != nil {
 			return err
 		}
@@ -68,36 +72,38 @@ func RunMalformed(dir, commit string, emit Emit) error {
 	return nil
 }
 
-func loadMalformed(c malformedCase) error {
+// loadMalformed loads a definition and returns the stage that rejected it: "decode" for catalog.Decode,
+// else the check's own stage (web, connection or catalog).
+func loadMalformed(c malformedCase) (string, error) {
 	switch c.Check {
 	case "web":
 		p, err := catalog.Decode(c.Preset)
 		if err != nil {
-			return err
+			return "decode", err
 		}
 		_, err = web.Parse(httpConfig(p), c.Preset, nil, func(r json.RawMessage) (web.Slots, error) {
 			return slots.Parse(r, slots.Options{Prefix: "tfm_", MaxSignedBody: 16 << 20})
 		})
-		return err
+		return "web", err
 	case "connection":
 		p, err := catalog.Decode(c.Preset)
 		if err != nil {
-			return err
+			return "decode", err
 		}
 		_, err = connections.Parse(config.ConnectionSpec{Name: "harness", Protocol: "http", Config: httpConfig(p), Definition: c.Preset})
-		return err
+		return "connection", err
 	case "catalog":
 		presets := map[string]*catalog.Preset{}
 		for name, raw := range c.Presets {
 			p, err := catalog.Decode(raw)
 			if err != nil {
-				return err
+				return "decode", err
 			}
 			presets[name] = p
 		}
-		return catalog.Compose(presets)
+		return "catalog", catalog.Compose(presets)
 	}
-	return fmt.Errorf("unknown check %q", c.Check)
+	return "", fmt.Errorf("unknown check %q", c.Check)
 }
 
 func httpConfig(p *catalog.Preset) json.RawMessage {

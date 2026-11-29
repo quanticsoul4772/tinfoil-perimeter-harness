@@ -111,6 +111,9 @@ func RunSpellings(cat oracle.Catalog, ch *Checker, commit string, emit Emit) err
 	if err := send(name, "-", "F-G1-20", "matched_self", "", &Req{Method: "POST", URL: origin + "/harness"}, "submit"); err != nil {
 		return err
 	}
+	if err := send(name, "-", "F-G1-20", "matched_self", "", &Req{Method: "GET", URL: origin + "/harness"}, "browse"); err != nil {
+		return err
+	}
 	return send(name, "-", "F-G1-20", "refused", "", &Req{Method: "POST", URL: origin + "/harness//x"}, "")
 }
 

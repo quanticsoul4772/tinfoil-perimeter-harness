@@ -3,6 +3,7 @@ package matchcheck
 import (
 	"bytes"
 	"encoding/json"
+	"io/fs"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -153,6 +154,30 @@ func TestViolationRows(t *testing.T) {
 	}
 	if twoField == 0 {
 		t.Error("no F-G1-22 row with a second top-level field")
+	}
+	// F-G1-22: a document whose single top-level field differs from the operation's field does not match.
+	otherField := 0
+	for _, r := range rows {
+		if r.FindingID == "F-G1-22" && strings.Contains(string(r.Request), "harness_field") {
+			otherField++
+			if r.ExpectedVerdict != "not_matched" {
+				t.Errorf("%s: expected %s, want not_matched", r.ID, r.ExpectedVerdict)
+			}
+		}
+	}
+	if otherField == 0 {
+		t.Error("no F-G1-22 row with a different single field")
+	}
+	// F-G1-05: every preset with a buildable JSON operation that has present pointers gets a
+	// missing-present row on such an operation, not only on its first field-matcher operation.
+	presentRow := map[string]bool{}
+	for _, r := range rows {
+		if r.FindingID == "F-G1-05" && strings.HasSuffix(r.ID, "/present") {
+			presentRow[r.Preset] = true
+		}
+	}
+	if len(presentRow) == 0 {
+		t.Error("no F-G1-05 missing-present row")
 	}
 	// F-G1-06 second case: a query key repeated where one string value is expected is refused.
 	repeated := 0
@@ -323,10 +348,14 @@ func TestRunSpellings(t *testing.T) {
 	for _, r := range got.recs {
 		per[r.FindingID]++
 	}
-	for _, f := range []string{"F-G1-11", "F-G1-12", "F-G1-20"} {
+	for _, f := range []string{"F-G1-11", "F-G1-12"} {
 		if per[f] != 2 {
 			t.Errorf("%s: %d records, want 2 (one allowed, one disallowed)", f, per[f])
 		}
+	}
+	// F-G1-20: POST is submit, GET is browse, and "//" is refused.
+	if per["F-G1-20"] != 3 {
+		t.Errorf("F-G1-20: %d records, want 3 (submit, browse, refused)", per["F-G1-20"])
 	}
 	for _, r := range got.recs {
 		if r.Outcome != report.Pass {
@@ -371,6 +400,9 @@ func TestRunSensitive(t *testing.T) {
 	presets := map[string]bool{}
 	for _, r := range got.recs {
 		presets[r.Preset] = true
+		if r.OperationID == "valid-request" && r.Outcome == report.NotRun {
+			continue // checked below
+		}
 		if r.Observed != "fingerprint_only" {
 			t.Errorf("%s %s: observed %s (%s)", r.Preset, r.OperationID, r.Observed, r.Reason)
 		}
@@ -378,7 +410,103 @@ func TestRunSensitive(t *testing.T) {
 			t.Errorf("%s: a record carries the raw sensitive value", r.Preset)
 		}
 	}
+	// The valid variant carries only the sensitive names its operation accepts, so it matches (slack lists
+	// token but not code); a preset none of whose HTTP operations accepts a sensitive name (datadog; and
+	// slack_socket_mode, where only WebSocket handshakes accept ticket) has no valid request, recorded
+	// not_run with that reason.
+	for _, r := range got.recs {
+		if r.OperationID != "valid-request" {
+			continue
+		}
+		switch {
+		case r.Preset == "datadog" || r.Preset == "slack_socket_mode":
+			if r.Outcome != report.NotRun || !strings.Contains(r.Reason, "HTTP operations accept none of its sensitive query names") {
+				t.Errorf("%s valid-request: %s (%s)", r.Preset, r.Outcome, r.Reason)
+			}
+		case r.Outcome != report.Pass:
+			t.Errorf("%s valid-request: %s (%s)", r.Preset, r.Outcome, r.Reason)
+		}
+	}
 	if len(presets) != 14 || len(got.recs) != 42 {
 		t.Errorf("presets = %d, records = %d, want 14 and 42", len(presets), len(got.recs))
 	}
+}
+
+// SC-003: a preset whose connection cannot be opened still gets its F-G1-09 row (run records it not_run).
+func TestViolationRowsBrokenPreset(t *testing.T) {
+	ch := NewChecker(map[string][]byte{"broken": []byte(`{"title":`)})
+	cat := oracle.Catalog{Presets: []oracle.PresetOps{{Name: "broken", Operations: []oracle.Op{{ID: "x", Method: "GET", Origin: "https://broken.test", Path: "/x", Kind: "http"}}}}}
+	rows, err := ViolationRows(cat, ch)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, r := range rows {
+		found = found || (r.Preset == "broken" && r.FindingID == "F-G1-09")
+	}
+	if !found {
+		t.Error("no F-G1-09 row for a preset whose connection cannot be opened")
+	}
+}
+
+// T032: the valid-request variant counts only when the request matched an operation.
+func TestValidVariantMustMatch(t *testing.T) {
+	if out, _ := validVariantOutcome(Result{OperationID: ""}); out != report.Fail {
+		t.Errorf("unmatched valid request: outcome %s, want fail", out)
+	}
+	if out, _ := validVariantOutcome(Result{OperationID: "op"}); out != "" {
+		t.Errorf("matched valid request: outcome %q, want no override", out)
+	}
+}
+
+// T031: a malformed definition rejected at a stage other than the one its class names is a failure.
+func TestMalformedWrongStage(t *testing.T) {
+	dir := t.TempDir()
+	// check "web" but the preset does not decode: rejected by catalog.Decode, not by web.Parse.
+	os.WriteFile(filepath.Join(dir, "decode.json"), []byte(`{"finding":"F-G1-03","check":"web","preset":{"title":5}}`), 0o644)
+	var got collect
+	if err := RunMalformed(dir, report.PinnedCommit, got.add); err != nil {
+		t.Fatal(err)
+	}
+	if len(got.recs) != 1 || got.recs[0].Outcome != report.Fail {
+		t.Errorf("rejection at another stage counted as a pass: %+v", got.recs)
+	}
+}
+
+// T027 / FR-017: a conforming request refused as ambiguous is a failure; the conforming check carries no
+// open-question label (the F-G1-01 rows test that behavior under Q-G1-1).
+func TestConformingAmbiguityIsFailure(t *testing.T) {
+	_, ch := loaded(t)
+	if err := ch.AddFixtures(); err != nil {
+		t.Fatal(err)
+	}
+	fix, err := oracle.ExtractShipped(fixtureSub(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got collect
+	if _, err := RunConforming(only(fix, "test_ambiguous"), ch, 1, report.PinnedCommit, got.add); err != nil {
+		t.Fatal(err)
+	}
+	ambiguous := 0
+	for _, r := range got.recs {
+		if strings.Contains(r.Reason, "more than one reviewed operation") {
+			ambiguous++
+			if r.OpenQuestion != "" || r.Outcome != report.Fail {
+				t.Errorf("%s: open question %q, outcome %s; want none and fail", r.OperationID, r.OpenQuestion, r.Outcome)
+			}
+		}
+	}
+	if ambiguous == 0 {
+		t.Error("no ambiguous conforming request in test_ambiguous")
+	}
+}
+
+func fixtureSub(t *testing.T) fs.FS {
+	t.Helper()
+	sub, err := fs.Sub(fixtureFS, "fixtures")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return sub
 }

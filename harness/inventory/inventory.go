@@ -430,7 +430,7 @@ func Key(method, path string, suffixes []string, trailingSlash bool) string {
 	}
 	for _, s := range suffixes {
 		last := path[strings.LastIndex(path, "/")+1:]
-		if strings.HasSuffix(last, s) && !strings.Contains(last, "{") {
+		if strings.HasSuffix(last, s) && len(last) > len(s) {
 			path = strings.TrimSuffix(path, s)
 			break
 		}
@@ -470,6 +470,9 @@ func ReadOnlyChangeOps(c oracle.Catalog) []string {
 	var out []string
 	for _, p := range c.Presets {
 		for _, op := range p.Operations {
+			if op.Kind == "websocket" {
+				continue // outside v1 (spec Assumptions)
+			}
 			switch op.Method {
 			case "GET", "HEAD", "OPTIONS":
 			default:
@@ -499,6 +502,9 @@ func DirectCount(c oracle.Catalog) int {
 	n := 0
 	for _, p := range c.Presets {
 		for _, op := range p.Operations {
+			if op.Kind == "websocket" {
+				continue
+			}
 			var m map[string]any
 			if json.Unmarshal(op.Def, &m) != nil {
 				continue

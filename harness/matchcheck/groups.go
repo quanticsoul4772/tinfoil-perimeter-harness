@@ -96,9 +96,6 @@ func RunConforming(cat oracle.Catalog, ch *Checker, workers int, commit string, 
 					record(notRun(r, "harness: the shipped connection config serves none of this operation's origins ("+res.Err+")", false))
 					continue
 				}
-				if observed == "refused" && strings.Contains(res.Err, "more than one reviewed operation") {
-					r.OpenQuestion = "Q-G1-1"
-				}
 				r.Observed = observed
 				r.Outcome = report.Outcome("conforming", r.Expected, observed, r.OpenQuestion)
 				if observed != "matched_self" {
@@ -241,6 +238,16 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 	for _, p := range cat.Presets {
 		conn, err := ch.Conn(p.Name)
 		if err != nil {
+			// The connection cannot be opened: the F-G1-09 row is still listed, and the run records it
+			// not_run with the harness error (SC-003 requires a result for every preset).
+			origin := "https://example.com"
+			for _, op := range p.Operations {
+				if strings.HasPrefix(op.Origin, "https://") && !strings.ContainsAny(op.Origin, "{*") {
+					origin = op.Origin
+					break
+				}
+			}
+			add(p.Name, "-", "F-G1-09", "refused", &Req{Method: "GET", URL: origin + "/harness//empty-segment"})
 			continue
 		}
 		var built []struct {
@@ -357,11 +364,18 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 					did["F-G1-02"] = true
 				}
 			}
-			// F-G1-05: a JSON field with a different value, or a missing present field.
-			if !did["F-G1-05"] && d.Body == "json" && (len(d.Fields) > 0 || len(d.Present) > 0) {
+			// F-G1-05: a JSON field with a different value, and, separately, a missing present field.
+			if !did["F-G1-05"] && d.Body == "json" && len(d.Fields) > 0 {
 				if req, ok := violateFields(b.req, d); ok {
 					add(p.Name, b.op.ID, "F-G1-05", "not_matched", req)
 					did["F-G1-05"] = true
+				}
+			}
+			if !did["F-G1-05-present"] && d.Body == "json" && len(d.Present) > 0 {
+				if req, ok := violatePresent(b.req, d); ok {
+					add(p.Name, b.op.ID, "F-G1-05", "not_matched", req)
+					rows[len(rows)-1].ID += "/present"
+					did["F-G1-05-present"] = true
 				}
 			}
 			// F-G1-06: a body of the wrong type for a body selector is refused.
@@ -429,6 +443,10 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 					two := *b.req
 					two.Body, _ = json.Marshal(map[string]string{"query": fmt.Sprintf("%s { %s harness_other }", same, d.GraphQL.Field)})
 					add(p.Name, b.op.ID, "F-G1-22", "not_matched", &two)
+					// A single top-level field with another name.
+					one := *b.req
+					one.Body, _ = json.Marshal(map[string]string{"query": fmt.Sprintf("%s { harness_field }", same)})
+					add(p.Name, b.op.ID, "F-G1-22", "not_matched", &one)
 				}
 				did["F-G1-22"] = true
 			}
@@ -517,6 +535,11 @@ func violateFields(r *Req, d fullDef) (*Req, bool) {
 		out.Body, _ = json.Marshal(obj)
 		return &out, true
 	}
+	return nil, false
+}
+
+// violatePresent returns the request with the operation's first present pointer missing (F-G1-05).
+func violatePresent(r *Req, d fullDef) (*Req, bool) {
 	if len(d.Present) > 0 {
 		out := *r
 		fresh := map[string]any{}

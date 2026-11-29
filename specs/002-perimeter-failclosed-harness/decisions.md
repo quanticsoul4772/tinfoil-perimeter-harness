@@ -532,3 +532,22 @@ Decisions given in the goal text as made by parallax decide before the run start
 - Options: A stop per the goal's stop procedure; B redirect GOCACHE and temp output into .scratch and continue; C delete this run's Go build cache and continue (the goal forbids deletes)
 - Scores: A 90, B 22, C 3 (confidence 0.84) | Lead: 68
 - Result: A. Stop section and final report in status.md.
+
+### D-I-09
+- Phase: implementation I5 (after the D-I-08 stop) | Tool: mcp__parallax__decide
+- Question: C: is still at 0 bytes free, but small shell commands run again (the stop records committed as 10dfe02). Keep the stop, or resume with GOCACHE in .scratch and minimal output written to files in out/?
+- Options: A keep the stop; B resume, stop again if a command cannot start
+- Scores: A 32, B 68 (confidence 0.68) | Lead: 36
+- Result: B. Go commands run with `GOCACHE=<workspace>/.scratch/gocache` set on the command line (no file changed); command output goes to `out/r4-*.log` and is read from there.
+
+### Converge round 4 fixes
+- Matcher half (the 7 findings above), test first:
+  1. F-G1-22: a row with a single top-level field of another name (`{ harness_field }`), not_matched.
+  2. F-G1-05: the missing-present violation is tried on each JSON operation with present pointers, separately from the field-value violation (row IDs end in `/present`).
+  3. SC-003: a preset whose connection cannot be opened still gets its F-G1-09 row; the run records it not_run with the harness error.
+  4. T032: the valid-request variant fails when it matches no operation, and carries only the sensitive names its operation accepts. This turned 3 presets from pass to fail, then: slack (its operations list `token` but not `code` or `client_secret`) now passes; datadog (no operation accepts `api_key` or `application_key`) and slack_socket_mode (only WebSocket handshakes accept `ticket`) have no valid request and are recorded not_run with that reason. These are properties of the presets.
+  5. F-G1-20: the GET/browse request is sent as well (3 records: submit, browse, refused).
+  6. T031: a rejection must come from the stage the class names; a rejection by `catalog.Decode` is a failure. The research file quotes error text only for F-G1-18, which keeps its text check.
+  7. T027: a conforming request refused as ambiguous is a failure with no open-question label; the F-G1-01 rows carry Q-G1-1.
+- Other half (assessed after D-I-09): 7 findings. Fixed, test first: T039 an allowed format suffix is removed after a parameter in the last segment (`/items/{id}.json`); T041 WebSocket operations are excluded from the FR-015 list and its direct count (111 → 106, SC-016 pass); T012 the detector decodes percent-escapes one by one (a stray `%` no longer hides `%2f`) and matches hex in any case. Covered by earlier records, not changed: T017 bodies for 8 capture errors (D-I-06); T017 file name refusal.json vs e2e.json (round 3; tasks.md may change only checkboxes and converge additions); T043 container and SC-020/SC-022 (D-I-01, D-I-03). Recorded here: the CLI has flags beyond contracts/cli.md (`run --schema --catalog --research`, `inventory --specs --catalog --no-commit-check`, `fetch-vendor-specs --dir`) with defaults that are the paths cli.md assumes; `--research` defaults to `../perimeter-harness-research.md` relative to the workspace root.
+- violations.json: 898 rows. Run `out/r4-run2`: 65,780 records, pass 65,604, fail 3 (gitlab backslash paths), not_run 173 (126 D-I-02, 39 D-I-03, 4 P-01, 2 P-03, 2 sensitive valid variants with no accepting HTTP operation); 0 schema-invalid. Inventory `out/r4-inventory`: 182 presets, 178 compared, 4 not_run; FR-015 106 = 106.

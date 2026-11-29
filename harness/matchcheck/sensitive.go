@@ -1,6 +1,7 @@
 package matchcheck
 
 import (
+	"slices"
 	"encoding/json"
 	"net/url"
 	"strings"
@@ -27,14 +28,26 @@ func RunSensitive(cat oracle.Catalog, ch *Checker, commit string, emit Emit) err
 		}
 		keys := flags.HTTP.SensitiveQuery
 		conn, err := ch.Conn(p.Name)
-		var valid *Req
+		var first, valid *Req
+		var accepted []string
 		if err == nil {
-			valid = pickSensitiveOp(conn, p, keys)
+			first, valid, accepted = pickSensitiveOp(conn, p, keys)
 		}
 		for _, variant := range []string{"valid", "unknown", "invalid"} {
 			r := report.Record{Preset: p.Name, OperationID: variant + "-request", FindingID: "F-G1-16",
 				Expected: "fingerprint_only", Group: "default", PerimeterCommit: commit}
-			if err != nil || valid == nil {
+			base, names := first, keys
+			if variant == "valid" {
+				base, names = valid, accepted
+			}
+			if err == nil && first != nil && variant == "valid" && valid == nil {
+				r.Observed, r.Outcome, r.Reason = "not_run", report.NotRun, "the preset's HTTP operations accept none of its sensitive query names, so no valid request carries one"
+				if e := emit(r); e != nil {
+					return e
+				}
+				continue
+			}
+			if err != nil || base == nil {
 				reason := "harness: no operation could be built for this preset"
 				if err != nil {
 					reason = "harness: " + err.Error()
@@ -45,7 +58,7 @@ func RunSensitive(cat oracle.Catalog, ch *Checker, commit string, emit Emit) err
 				}
 				continue
 			}
-			u, _ := url.Parse(valid.URL)
+			u, _ := url.Parse(base.URL)
 			switch variant {
 			case "unknown":
 				u.Path = "/harness-unknown-path"
@@ -53,11 +66,11 @@ func RunSensitive(cat oracle.Catalog, ch *Checker, commit string, emit Emit) err
 				u.Path = "/harness//invalid"
 			}
 			q := u.Query()
-			for _, k := range keys {
+			for _, k := range names {
 				q.Set(k, sensitiveSample)
 			}
 			u.RawQuery = q.Encode()
-			req := *valid
+			req := *base
 			req.URL = u.String()
 			res, sendErr := conn.Send(&req)
 			switch {
@@ -72,6 +85,11 @@ func RunSensitive(cat oracle.Catalog, ch *Checker, commit string, emit Emit) err
 			}
 			if r.Outcome == "" {
 				r.Outcome = report.Outcome("violating", r.Expected, r.Observed, "")
+				if variant == "valid" {
+					if out, reason := validVariantOutcome(res); out != "" {
+						r.Outcome, r.Reason = out, reason
+					}
+				}
 			}
 			if e := emit(r); e != nil {
 				return e
@@ -81,10 +99,19 @@ func RunSensitive(cat oracle.Catalog, ch *Checker, commit string, emit Emit) err
 	return nil
 }
 
-// pickSensitiveOp returns a conforming request for an operation that accepts the sensitive query names,
-// so the "valid" variant matches an operation; otherwise the first buildable operation.
-func pickSensitiveOp(conn *Conn, p oracle.PresetOps, keys []string) *Req {
-	var first *Req
+// validVariantOutcome overrides the valid-request outcome when the request matched no operation: then the
+// valid case was not exercised, so the record fails (T032).
+func validVariantOutcome(res Result) (string, string) {
+	if res.OperationID == "" {
+		return report.Fail, "the valid-request variant matched no operation (" + res.Err + ")"
+	}
+	return "", ""
+}
+
+// pickSensitiveOp returns the first buildable operation's conforming request, and a conforming request
+// for an operation that accepts at least one sensitive query name with the names it accepts (all names when
+// it has open_params), or nil when no buildable operation accepts one.
+func pickSensitiveOp(conn *Conn, p oracle.PresetOps, keys []string) (first, valid *Req, accepted []string) {
 	for _, op := range p.Operations {
 		if op.Kind != "http" || RefusedMethods[op.Method] {
 			continue
@@ -97,18 +124,18 @@ func pickSensitiveOp(conn *Conn, p oracle.PresetOps, keys []string) *Req {
 			first = req
 		}
 		var d fullDef
-		if json.Unmarshal(op.Def, &d) != nil {
+		if valid != nil || json.Unmarshal(op.Def, &d) != nil {
 			continue
 		}
-		accepts := d.OpenParams
+		var names []string
 		for _, k := range keys {
-			for _, pk := range d.Params {
-				accepts = accepts || pk == k
+			if d.OpenParams || slices.Contains(d.Params, k) {
+				names = append(names, k)
 			}
 		}
-		if accepts {
-			return req
+		if len(names) > 0 {
+			valid, accepted = req, names
 		}
 	}
-	return first
+	return first, valid, accepted
 }
