@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Perimeter fail-closed harness result record (one JSON Lines object)",
+  "type": "object",
+  "required": [
+    "preset",
+    "operation_id",
+    "finding_id",
+    "expected",
+    "observed",
+    "pass",
+    "group",
+    "perimeter_commit"
+  ],
+  "properties": {
+    "preset": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "finding_id": {
+      "type": "string",
+      "pattern": "^F-G[1-7]-[0-9]{2}$"
+    },
+    "expected": {
+      "$ref": "#/$defs/verdict"
+    },
+    "observed": {
+      "$ref": "#/$defs/verdict"
+    },
+    "pass": {
+      "type": "boolean"
+    },
+    "group": {
+      "enum": [
+        "default",
+        "slow"
+      ]
+    },
+    "open_question": {
+      "type": "string",
+      "pattern": "^(|Q-G1-[1-6]|Q-G3-1)$"
+    },
+    "perimeter_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "observation": {
+      "type": "object",
+      "required": [
+        "status",
+        "body",
+        "upstream_contacted",
+        "credential_at_upstream",
+        "cause"
+      ],
+      "properties": {
+        "status": {
+          "type": "integer"
+        },
+        "body": {
+          "type": "string"
+        },
+        "upstream_contacted": {
+          "type": "boolean"
+        },
+        "credential_at_upstream": {
+          "type": "boolean"
+        },
+        "cause": {
+          "enum": [
+            "matcher",
+            "policy",
+            "gate_state",
+            "capture",
+            "routing"
+          ]
+        }
+      }
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "citation": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "observed": {
+            "const": "not_run"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ],
+        "properties": {
+          "pass": {
+            "const": false
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "verdict": {
+      "enum": [
+        "matched_self",
+        "matched_other",
+        "unknown",
+        "refused",
+        "not_matched",
+        "rejected_at_load",
+        "forwarded",
+        "denied",
+        "approval_required",
+        "custom_request",
+        "upstream_failed_502",
+        "listed",
+        "not_run"
+      ]
+    }
+  }
+}

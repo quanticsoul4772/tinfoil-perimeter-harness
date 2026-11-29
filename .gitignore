@@ -1,0 +1,4 @@
+.hardcopy/
+.scratch/
+out/
+go.work

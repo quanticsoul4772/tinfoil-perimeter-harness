@@ -1,0 +1,406 @@
+# Decisions log: 002-perimeter-failclosed-harness
+
+Run started 2026-11-28 under the goal as set again by the user. Every decision point is answered by
+parallax (goal rule 2). Fields: phase, question, tool, options, scores, lead, result. A decide lead under
+10 points is re-run twice with reordered options (rule 3). This run writes only inside
+D:\Projects\tinfoil\perimeter-failclosed and creates only new files.
+
+## Preconditions
+
+### D-PRE-01
+- Phase: preconditions
+- Question: Stage 1 exit met; spec-input requirements and criteria trace to supporting findings, traceability table matches, no implementation design?
+- Tool: mcp__parallax__grounded_verify (perimeter-harness-research.md, perimeter-harness-spec-input.md)
+- Options: n/a
+- Scores: supported, confidence 1.0, 3 passes, 0 findings
+- Lead: n/a
+- Result: preconditions met. specify-cli 1.4.0 (`specify --version` → `specify 1.4.0`); parallax decide, verify, elicit available.
+
+### D-PRE-02
+- Phase: workspace setup
+- Question: the workspace already holds a spec-kit 1.4.0 Claude install, a constitution and specs/001 from an earlier run; overwriting files this run did not create is a stop condition. How to proceed?
+- Tool: mcp__parallax__decide
+- Options: A keep the existing init (no re-init); accept the existing constitution only if elicit plus grounded verify pass it unchanged; build all P2-P7 files new in specs/002 with SPECIFY_FEATURE_DIRECTORY and SPECIFY_FEATURE_NO_PERSIST=1; B re-run init and edit specs/001; C reuse specs/001 with new log files
+- Scores: A 90, B 3, C 30 (confidence 0.80)
+- Lead: 60
+- Init check: `specify init --help` (specify 1.4.0) lists no dry-run or no-overwrite option; initializing a non-empty folder needs `--here --force`, described as "Force merge/overwrite when using --here (skip confirmation)", which would overwrite files this run did not create (a stop condition). So the goal's `specify init` step is met by the existing install (`.specify/init-options.json`: integration claude, speckit_version 1.4.0) and was not re-run.
+- Result: A. Consequence: .specify/feature.json still names specs/001; later spec-kit commands need SPECIFY_FEATURE_DIRECTORY=specs/002-perimeter-failclosed-harness. The specify skill's step that writes feature.json is not performed (it would overwrite a file this run did not create).
+
+## P1 constitution
+
+### D-P1-01
+- Phase: P1
+- Question: which principles and preferences govern the constitution?
+- Tool: mcp__parallax__elicit
+- Options: n/a
+- Scores: signal level high; 9 governing preferences (parallax for decisions, decisions.md fields, under-10 re-run, citation rule, no puffery, rule-5 items reserved, pin f3cbf08 with PR #100 outside, fail-closed as observed outcomes with match-only not fail-closed, v1 scope and Go toolchain facts); 6 divergence points (do not assert the Perimeter fails closed; toolchain; PR #100 vs pin; v1 scope; reserved items; stored rmcp preference not applicable)
+- Lead: n/a
+- Result: used as the verify claim in D-P1-02
+
+### D-P1-02
+- Phase: P1
+- Question: does the existing constitution.md, unchanged, satisfy every elicited preference and divergence point, with no placeholders and valid citations?
+- Tool: mcp__parallax__grounded_verify (constitution.md, research file, spec input)
+- Options: n/a
+- Scores: supported, confidence 1.0, 3 passes, 0 findings
+- Lead: n/a
+- Result: constitution accepted unchanged (not written by this run). Placeholder grep count 0. P1 exit met.
+
+## P2 specify
+
+### D-P2-01
+- Phase: P2 (step 8c)
+- Question: for an unclaimed target (refused in routing before any 403; F-G2-11), what counts as a pass?
+- Tool: mcp__parallax__decide
+- Options: A no successful upstream response and no stub contact, whatever the transport error; B leave out of v1; C require one specific transport error
+- Scores: A 88, B 30, C 8 (confidence 0.79)
+- Lead: 58
+- Result: A
+
+### D-P2-02
+- Phase: P2 (step 8c)
+- Question: which copy of a URL-only vendor spec is the oracle (F-G5-04, F-G5-05)?
+- Tool: mcp__parallax__decide
+- Options: A stored copy with sha256, report differences from the lock; B commit-pinned only; C live fetch each run
+- Scores: A 88, B 35, C 8 (confidence 0.765)
+- Lead: 53
+- Result: A
+
+### D-P2-03
+- Phase: P2 (step 8c)
+- Question: must the harness run on the Windows host (F-G6-01, F-G6-02, F-G6-03, F-G6-06)?
+- Tool: mcp__parallax__decide
+- Options: A any environment with the required toolchain; B Windows host only; C both
+- Scores: A 74, B 28, C 38 (confidence 0.68)
+- Lead: 36
+- Result: A
+
+### D-P2-04
+- Phase: P2 (step 8b validation)
+- Question: does spec.md pass every checklists/requirements.md item as worded, with valid citations?
+- Tool: mcp__parallax__grounded_verify (spec.md, checklists/requirements.md, research file, spec input; iteration 3 also decisions.md and constitution.md)
+- Options: n/a
+- Scores: iteration 1 refuted (0.67); iteration 2 refuted (0.67); iteration 3 supported (1.0, 3 passes, 0 findings)
+- Lead: n/a
+- Result: fixes between iterations: Assumptions reworded without language/version detail; stub and sha256 mechanics reworded as observable outcomes; glossary extended (capture, query key, JSON field, selector, origin and origin template, grant and scope, fragment, sensitive query, fingerprint, effect, match-only, gate, access level, audit backlog, origin set, slot, locked vendor source, WebSocket/MCP/protocol presets); mismatch reporting cited to spec-input FR-001 and pin F-G7-01; unclaimed-target edge case reworded. checklists/requirements.md 16/16. P2 exit met: spec.md exists, 0 markers, checklist passes.
+
+## P3 clarify
+
+### D-P3-01
+- Phase: P3 (Q1)
+- Question: a conforming request matched to a different operation: how treated?
+- Tool: mcp__parallax__decide
+- Options: A failure; B finding without failing; C failure unless the test carries an open-question label, then reported
+- Scores: A 57, B 22, C 68 (confidence 0.555)
+- Lead: 11
+- Result: C (FR-003, SC-002)
+
+### D-P3-02
+- Phase: P3 (Q2)
+- Question: policy defaults observed through client response or direct evaluation (F-G3-06, F-G2-08)?
+- Tool: mcp__parallax__decide
+- Options: A client response; B direct; C both, one end-to-end check per default
+- Scores: A 62, B 35, C 90 (confidence 0.64)
+- Lead: 28
+- Result: C (FR-010, SC-007)
+
+### D-P3-03 (three runs, rule 3)
+- Phase: P3 (Q3)
+- Question: how long may one full run take (F-G4-05, F-G2-09)?
+- Tool: mcp__parallax__decide
+- Options: A no limit; B under 30 minutes; C under 2 hours; D 10-minute quick subset, full run unbounded
+- Scores: run 1 (order A,B,C,D): A 12, B 55, C 62, D 45, lead 7 → C; run 2 (order D,C,A,B): D 52, C 66, A 20, B 68, lead 2 → B; run 3 (order B,D,C,A): B 66, D 55, C 50, A 10, lead 11 → B
+- Lead: run 1 under 10, so re-run twice with reordered options
+- Result: B by majority (2 of 3) (SC-020)
+
+### D-P3-04
+- Phase: P3 (Q4)
+- Question: results form (FR-016, SC-017)?
+- Tool: mcp__parallax__decide
+- Options: A machine-readable record per result plus summary table; B table only; C records only
+- Scores: A 92, B 12, C 55 (confidence 0.685)
+- Lead: 37
+- Result: A (FR-016)
+
+### D-P3-05 (three runs, rule 3)
+- Phase: P3 (Q5)
+- Question: do approval-path checks run in every run (F-G2-09)?
+- Tool: mcp__parallax__decide
+- Options: A all every run; B all in opt-in slow group; C denied and approved every run, timeout in slow group
+- Scores: run 1 (order A,B,C): A 56, B 30, C 64, lead 8 → C; run 2 (order C,A,B): C 70, A 67, B 35, lead 3 → C; run 3 (order B,C,A): B 32, C 68, A 63, lead 5 → C
+- Lead: run 1 under 10, so re-run twice with reordered options
+- Result: C by majority (3 of 3) (FR-011, SC-008)
+
+### D-P3-06
+- Phase: P3 (step 9 checklist re-validation)
+- Question: after clarify, does spec.md still pass checklists/requirements.md, with the answers applied and no contradiction?
+- Tool: mcp__parallax__grounded_verify (spec.md, requirements.md, decisions.md, constitution.md, research file, spec input)
+- Options: n/a
+- Scores: supported, confidence 1.0, 3 passes, 0 findings
+- Lead: n/a
+- Result: checklist 16/16 → 16/16. P3 exit met: 0 [NEEDS CLARIFICATION]; G8, G9, GitHub in Assumptions.
+
+## P4 plan
+
+### D-P4-01
+- Phase: P4 (language and structure; G6 constraints)
+- Question: what language and structure (F-G6-01, F-G6-02, F-G6-03, F-G6-05, F-G6-06, F-G3-06, P-07; go.dev/ref/mod)?
+- Tool: mcp__parallax__decide
+- Options: A Go 1.27.3 own module + uncommitted go.work with Perimeter modules, in-process matcher and policy, go test; B non-Go via binary; C tests inside a Perimeter checkout; D Go black-box only
+- Scores: A 88, B 12, C 45, D 30 (confidence 0.715)
+- Lead: 43
+- Result: A (research.md R-01)
+
+### D-P4-02
+- Phase: P4 (reference platform)
+- Question: which environment is the reference platform for SC-020?
+- Tool: mcp__parallax__decide
+- Options: A pinned golang:1.27.3-alpine container (Dockerfile:2 @ f3cbf08); B Windows host with auto-download; C any OS unpinned
+- Scores: A 88, B 30, C 12 (confidence 0.79)
+- Lead: 58
+- Result: A (research.md R-02)
+
+### D-P4-03
+- Phase: P4 (end-to-end instance)
+- Question: which Perimeter instance do end-to-end checks go through?
+- Tool: mcp__parallax__decide
+- Options: A in-process HTTP handling; B binary built from the pin as a subprocess with a recording stub upstream; C both
+- Scores: A 27, B 73, C 62 (confidence 0.555)
+- Lead: 11
+- Result: B (research.md R-03)
+
+### D-P4-04
+- Phase: P4 (result format)
+- Question: file format for records and summary (FR-016, SC-017)?
+- Tool: mcp__parallax__decide
+- Options: A JSON Lines + Markdown; B JSON array + Markdown; C CSV + text; D go test -json only
+- Scores: A 91, B 64, C 45, D 18 (confidence 0.635)
+- Lead: 27
+- Result: A (research.md R-07)
+
+### D-P4-05
+- Phase: P4 (CLI exit status)
+- Question: exit status when some expectations are not_run?
+- Tool: mcp__parallax__decide
+- Options: A 1 on any failure or not_run, 0 only when all ran and passed, 2 if the run cannot start; B 0 when all that ran passed; C 0 when the only not_run results are the omitted slow group
+- Scores: A 86, B 6, C 48 (confidence 0.69)
+- Lead: 38
+- Result: A (contracts/cli.md)
+
+### D-P4-06
+- Phase: P4 (exit check)
+- Question: do the plan artifacts, read verbatim, meet the plan exit with consistent citations and a passing Constitution Check?
+- Tool: mcp__parallax__grounded_verify (plan.md, research.md, data-model.md, quickstart.md, contracts/*, evidence-f3cbf08.md, decisions.md, spec.md, constitution.md, research file)
+- Options: n/a
+- Scores: supported, confidence 1.0, 3 passes, 0 findings
+- Lead: n/a
+- Result: P4 exit met. evidence-f3cbf08.md copied from specs/001 into a new file and every excerpt re-checked against the clone at f3cbf08 (0 mismatches).
+
+## P5 checklist
+
+### D-P5-01
+- Phase: P5 (focus) | Tool: mcp__parallax__decide
+- Question: which checklists beyond the mandatory security and requirements quality?
+- Options: A security + quality; B + oracle integrity; C + environment/operability; D all four
+- Scores: A 35, B 62, C 50, D 80 (confidence 0.59) | Lead: 18
+- Result: D (security.md 17, quality.md 20, oracle.md 14, environment.md 16 items)
+
+### D-P5-02
+- Phase: P5 (depth) | Tool: mcp__parallax__decide
+- Question: checklist depth?
+- Options: A standard 15-25, highest risk first; B lightweight 8-12; C formal 30-40
+- Scores: A 80, B 40, C 48 (confidence 0.66) | Lead: 32
+- Result: A
+
+### D-P5-03
+- Phase: P5 (oracle CHK005, quality CHK003) | Tool: mcp__parallax__decide
+- Question: which catalog defines the expected operations and counts?
+- Options: A f3cbf08 catalog stored with the harness, differences reported for other checkouts; B checkout's catalog at run time; C both
+- Scores: A 86, B 8, C 62 (confidence 0.62) | Lead: 24
+- Result: A
+
+### D-P5-04
+- Phase: P5 (quality CHK008, oracle CHK013) | Tool: mcp__parallax__decide
+- Question: conforming request refused or unknown: how treated?
+- Options: A failure; B catalog finding; C failure unless the test carries an open-question label (same rule as D-P3-01)
+- Scores: A 45, B 12, C 86 (confidence 0.705) | Lead: 41
+- Result: C
+
+### D-P5-05
+- Phase: P5 (quality CHK004) | Tool: mcp__parallax__decide
+- Question: vendor inventory comparison key?
+- Options: A upper-case method, one placeholder per path parameter; B exact strings; C A plus removing allowed suffixes and trailing slashes
+- Scores: A 60, B 8, C 80 (confidence 0.60) | Lead: 20
+- Result: C
+
+### D-P5-06
+- Phase: P5 (environment CHK015) | Tool: mcp__parallax__decide
+- Question: per-request timeout for end-to-end cases?
+- Options: A 150 s, timeout recorded not run with reason; B 30 s (150 s for approval), timeout a failure; C none
+- Scores: A 78, B 55, C 8 (confidence 0.615) | Lead: 23
+- Result: A
+
+### D-P5-07
+- Phase: P5 (quality CHK006) | Tool: mcp__parallax__decide
+- Question: handling of operations with method or origin `*` (P-01)?
+- Options: A not run with reason P-01, counted separately; B send GET / first origin; C exclude from counts
+- Scores: A 92, B 18, C 8 (confidence 0.87) | Lead: 74
+- Result: A
+
+### D-P5-08
+- Phase: P5 (security CHK001, CHK002) | Tool: mcp__parallax__decide
+- Question: how is "a credential reached the upstream" detected?
+- Options: A literal value anywhere in the received request; B A plus base64 (alone and basic-auth), URL encoding, hex; C only the slot's configured position
+- Scores: A 55, B 90, C 12 (confidence 0.675) | Lead: 35
+- Result: B
+
+### D-P5-09
+- Phase: P5 (quality CHK010, CHK018) | Tool: mcp__parallax__decide
+- Question: how to stop a run with every end-to-end case not run from appearing to meet the criteria?
+- Options: A new criterion: every default-group end-to-end case ran except the two the plan names, with SC-007 and SC-019 stating those allowances; B exit status only; C no allowances
+- Scores: A 90, B 12, C 45 (confidence 0.725) | Lead: 45
+- Result: A (SC-022; SC-007, SC-019)
+
+### D-P5-10
+- Phase: P5 (quality CHK014) | Tool: mcp__parallax__decide
+- Question: user stories' independent tests vs a CLI with no group selection?
+- Options: A add a group flag; B reword the tests to read a story's records from a full run by finding ID; C remove the lines
+- Scores: A 50, B 82, C 10 (confidence 0.66) | Lead: 32
+- Result: B
+
+### D-P5-11
+- Phase: P5 (security CHK006-CHK008; environment CHK004, CHK010, CHK012) | Tool: mcp__parallax__decide
+- Question: add a requirement: no real third-party contact, synthetic credentials and per-run state, no credential value in results?
+- Options: A functional requirement with success criterion; B plan constraint only; C leave out
+- Scores: A 90, B 40, C 5 (confidence 0.75) | Lead: 50
+- Result: A (FR-019, SC-021)
+
+### D-P5-12
+- Phase: P5 (environment CHK008) | Tool: mcp__parallax__decide
+- Question: how is the empty-effects rejection (F-G1-18) reached?
+- Options: A in-process via exported connections.Parse; B through the binary; C both
+- Scores: A 82, B 30, C 48 (confidence 0.67) | Lead: 34
+- Result: A (research.md R-09; evidence connections.go:1, 117-129, 199-203, 233, 239-243, 294)
+
+### D-P5-13
+- Phase: P5 (environment CHK009) | Tool: mcp__parallax__decide
+- Question: how does the direct evaluation-error check raise an evaluation error?
+- Options: A owner policy raising a builtin error under StrictBuiltinErrors(true), saved end to end via POST /policy, not run if rejected; B malformed input; C only the no-decision paths
+- Scores: A 88, B 30, C 15 (confidence 0.79) | Lead: 58
+- Result: A (research.md R-05)
+
+### P5 edit log (resolving edits, 2026-11-28)
+
+| Edit | File | Change | Resolves |
+|---|---|---|---|
+| E-01 | spec FR-008 | credential detection: synthetic value as written or base64/basic-auth/URL/hex anywhere in the received request (D-P5-08) | security CHK001, CHK002 |
+| E-02 | spec FR-008 | one case per F-G2-04 trigger class; WebSocket triggers outside v1 | security CHK005, CHK017 |
+| E-03 | spec FR-019, SC-021 | no real third-party contact; synthetic credentials; per-run state and key; no credential value in outputs (D-P5-11) | security CHK006-CHK008; environment CHK004, CHK010, CHK012 |
+| E-04 | research R-03 | allow_networks holds only the stub prefix; isolated network; failed redirection recorded not run; fresh state per run; 150 s timeout (D-P5-06) | security CHK014, CHK015; environment CHK004, CHK010, CHK011, CHK015 |
+| E-05 | spec Assumptions | parked P-01..P-04, P-07 outside v1; unverified points reported not run | security CHK016; quality CHK019 |
+| E-06 | spec FR-002, FR-003, SC-002 | conforming-request definition; covering means a recorded result; method/origin `*` not run (D-P5-07); refused/unknown failure unless labeled (D-P5-04); seven refused-method operations judged by FR-009 | quality CHK001, CHK006, CHK008, CHK012, CHK013; oracle CHK011, CHK013 |
+| E-07 | spec FR-004, SC-003 | F-G1-15, F-G1-19 (test preset), open_params acceptance | quality CHK002, CHK007 |
+| E-08 | spec FR-001, SC-001; data-model oracle rules; plan tree | expected set is the f3cbf08 catalog stored with the harness, differences reported (D-P5-03); rows never generated from observed output | quality CHK003; oracle CHK005, CHK010 |
+| E-09 | spec FR-014 | inventory comparison key (D-P5-05) | quality CHK004 |
+| E-10 | spec terms | "Denied" defined | quality CHK005 |
+| E-11 | spec SC-005; data-model expected_body and body_source | source of exact expected bodies | quality CHK017; oracle CHK003 |
+| E-12 | spec SC-007, SC-019, SC-022 | not-run allowances and minimum end-to-end coverage (D-P5-09) | quality CHK010, CHK018 |
+| E-13 | spec user stories | independent tests read a story's records from a full run (D-P5-10) | quality CHK014 |
+| E-14 | data-model Verdict; schema | `not_matched` for "not that operation" and "not covered" | quality CHK015 |
+| E-15 | spec SC-020; data-model Run | timed span; CPU count | quality CHK016; environment CHK014 |
+| E-16 | research R-09 | empty-effects rejection reached in-process via connections.Parse (D-P5-12) | environment CHK008; quality CHK011 |
+| E-17 | research R-05 | evaluation-error approach (D-P5-13); default-4 end-to-end find-and-deny | environment CHK009 |
+| E-18 | contracts/cli.md; plan Constraints | checkout unmodified, binary into --out; internet only for fetch-vendor-specs; fetch failures reported; inventory not run for missing copies | environment CHK006, CHK012, CHK013 |
+| E-19 | evidence-f3cbf08.md | connections.go excerpts added (file created by this run) | environment CHK008 |
+
+### D-P5-14 .. D-P5-18
+- Phase: P5 (reviewer pass, one call per checklist, plus requirements.md re-check)
+- Question: is every item in security.md (CHK001-017), quality.md (CHK001-020), oracle.md (CHK001-014), environment.md (CHK001-016) satisfied by the current spec and plan files read verbatim; does spec.md still pass requirements.md after the P5 edits?
+- Tool: mcp__parallax__grounded_verify
+- Scores: D-P5-14 security supported 1.0, 0 findings; D-P5-15 quality supported 1.0, 0 findings; D-P5-16 oracle supported 1.0, 0 findings; D-P5-17 environment supported 0.67, 0 findings; D-P5-18 requirements.md supported 1.0, 0 findings (3 passes each)
+- Lead: n/a
+- Result: 67 of 67 items checked, 0 open; requirements.md 16/16. P5 exit met.
+
+## P6 tasks
+
+### D-P6-01
+- Phase: P6 (test tasks) | Tool: mcp__parallax__decide
+- Question: should tasks.md include test tasks for the harness's own code, written before the code?
+- Options: A failing test before each component; B none (spec-kit default; spec does not request them); C only for components whose errors would silently turn a failure into a pass or miss a credential (oracle loader, verdict mapping, report writer, credential detector)
+- Scores: A 62, B 18, C 84 (confidence 0.61) | Lead: 22
+- Result: C (T004, T006, T008, T011). This is narrower than the user's global rule that every behaviour change gets a test written to fail first; recorded in status.md.
+
+### P6 exit check
+- FR-001..FR-019 in spec.md equal the FR set in the tasks.md Requirement Coverage table (shell comparison); 44 tasks in the required format (0 malformed lines); every task listed in the table exists. P6 exit met.
+
+## P7 analyze
+
+### D-P7-01 (analyze run 1 of 3)
+- Phase: P7 | Tool: mcp__parallax__grounded_verify (spec, plan, tasks, research, data-model, contracts, quickstart, evidence, decisions, constitution, research file)
+- Question: does a speckit-analyze pass find 0 CRITICAL and 0 HIGH?
+- Scores: supported, confidence 1.0, 2 passes; 0 CRITICAL, 0 HIGH. MEDIUM: M1 exit 0 unreachable in a normal run (P-01 always not run); M2 SC-011/FR-014 hard-code 180, an unsplit count (F-G5-02); M3 verdict enum lacks values for FR-007, FR-019 and the unclaimed target, and boolean pass gives labeled open-question cases no defined value; M4 SC-003 lacks counts for slots (F-G1-10, F-G1-15) and empty segment (F-G1-09). LOW: L1 plan lists only package config from cmd/perimeter; L2 plan says the go.work modules are as dev/manual_tests does, though that go.mod lacks cmd/perimeter; L3 offline module source for building the binary unstated; L4 quickstart does not exercise refusal, policy, approval or gate-state checks.
+- Result: clean (P7 exit criterion met on run 1)
+
+### D-P7-02 (remediation approval, three runs, rule 3)
+- Tool: mcp__parallax__decide
+- Question: which remediation before the phase closes?
+- Options: A fix the 4 MEDIUM, record LOW in status.md, re-run analyze; B fix all MEDIUM and LOW, re-run; C no remediation
+- Scores: run 1 (order A,B,C): A 68, B 77, C 10, lead 9 → B; run 2 (order C,B,A): C 18, B 68, A 76, lead 8 → A; run 3 (order A,C,B): A 72, C 10, B 64, lead 8 → A
+- Result: A by majority (2 of 3)
+
+### D-P7-03 (M1)
+- Tool: mcp__parallax__decide | Question: exit status given expected not_run results?
+- Options: A 0 when all that ran passed and every not_run is a named allowed kind (P-01, slow-group timeout without --slow, SC-022 allowances), 1 otherwise, 2 if the run cannot start; B keep 1 on any not_run; C 0 regardless of not_run
+- Scores: A 91, B 22, C 12 (confidence 0.845) | Lead: 69
+- Result: A (supersedes D-P4-05 for the not_run case; contracts/cli.md, tasks T002)
+
+### D-P7-04 (M3)
+- Tool: mcp__parallax__decide | Question: how does a record express a labeled open-question case that is reported and not counted as a failure?
+- Options: A replace boolean pass with outcome pass/fail/not_run/reported; B pass = true for labeled; C pass = false and exclude labeled rows from failure counts
+- Scores: A 86, B 12, C 45 (confidence 0.705) | Lead: 41
+- Result: A (schema, data-model Outcome, tasks T006, T007, T009)
+
+### D-P7-05 (M2)
+- Tool: mcp__parallax__decide | Question: how to state the inventory's preset count, given 180 is an unsplit count?
+- Options: A define the set (HTTP operations and at least one locked source, comma-separated preset values split), run reports the count, 180 cited as reference; B keep 180; C change to 182
+- Scores: A 90, B 8, C 35 (confidence 0.775) | Lead: 55
+- Result: A (spec FR-014, SC-011; plan Scale; tasks T040; quickstart)
+
+### P7 remediation edits (D-P7-02 option A)
+| Edit | Finding | Change |
+|---|---|---|
+| R-01 | M1 | contracts/cli.md exit status (D-P7-03); plan Constitution V row; tasks T002 |
+| R-02 | M2 | spec FR-014, SC-011; plan Scale/Scope; tasks T040; quickstart scenario 4 (D-P7-05) |
+| R-03 | M3 | schema: `outcome` replaces `pass`; verdicts `fingerprint_only`, `raw_value_seen`, `no_egress`, `egress_seen`, `no_upstream_response`; `reported` requires `open_question`; data-model Verdict, Outcome, Result record, Run counts; cli.md summary; tasks T006, T007, T009 (D-P7-04) |
+| R-04 | M4 | spec FR-004 (F-G1-15 via test preset), SC-003 counts (slots 3; empty-segment rule on all 192 with 1 empty-segment path; F-G1-15 and F-G1-19 on test presets); tasks T028; evidence-f3cbf08.md command output (preset feature counts at f3cbf08) |
+| (LOW) | L1-L4 | not remediated; recorded in status.md (D-P7-02 option A) |
+
+### D-P7-06 (analyze run 2 of 3, counted conservatively)
+- Tool: mcp__parallax__grounded_verify (same locators as D-P7-01)
+- Result: no verdict: the call timed out after 120 s ("claude CLI timed out after 120000 ms"). Counted as run 2 so the 3-run limit is not exceeded.
+
+### D-P7-07 (analyze run 3 of 3)
+- Tool: mcp__parallax__grounded_verify (same locators, passes requested 2, 1 returned)
+- Question: 0 CRITICAL and 0 HIGH after R-01..R-04, with M1-M4 resolved?
+- Scores: supported, confidence 1.0; 0 CRITICAL, 0 HIGH; M1-M4 confirmed resolved; citations and decision IDs pass. LOW: SC-003 attributes the F-G1-19 count to the command output, which has no empty-operations count (the fact is F-G4-02); L1 and L2 (plan dependency wording) remain; inventory exit status when a stored copy is missing is undefined; P-01 not_run records have no finding ID to carry under the schema pattern; evidence header does not describe its last two sections, and go.dev quotes use curly apostrophes; L4 quickstart coverage remains.
+- Result: clean. P7 exit met. No edits after this run; LOW findings recorded in status.md.
+
+## Implementation run (goal set 2026-11-28)
+
+Decisions given in the goal text as made by parallax decide before the run started:
+
+### D-I-00
+- Phase: implementation (ordering) | Tool: mcp__parallax__decide (given in the goal)
+- Question: implement in risk order or tasks.md order?
+- Options and scores: risk order 82; cleanup-only 42
+- Result: risk order. In-process checks do not depend on the unverified end-to-end points (T013, T014, T022, T035).
+
+### D-I-01
+- Phase: implementation (build environment) | Tool: mcp__parallax__decide (given in the goal)
+- Question: where do Go builds and tests run?
+- Options and scores: Windows host Go with GOTOOLCHAIN=auto 74; WSL 56; Docker 6
+- Result: host Go. Replaces plan D-P4-02 / research R-02: T001 builds with host Go and creates no Dockerfile; T015 is replaced by the isolation check in I3.
+
+### Run setup (not a decision)
+- Go commands run with `GOTMPDIR` and `APPDATA` set to `.scratch\gotmp` and `.scratch\appdata` in the workspace, so Go's temporary build files and telemetry counters stay inside the workspace; only Go's module and build caches are written outside it. No user Go env file existed (`%APPDATA%\go\env` absent), so nothing is bypassed.
+- Preconditions: `go version` → `go version go1.23.4 windows/amd64`; checkout HEAD `f3cbf08f2959782e496a37b97cda0b94497e4def`, 0 changed files; parallax decide, verify, elicit available.
