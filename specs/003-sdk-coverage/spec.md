@@ -35,6 +35,25 @@ MCP session gating, token placement, scope selection and pinning.
 
 ### Session 2026-11-29
 
+The spec input's 5 open clarification items, each answered by parallax decide before the spec was written:
+
+- Q: (spec input item 1) Should google_gemini be covered through google.golang.org/genai, and google_ads through
+  another Go client, both outside the v1 set? → A: google_gemini through google.golang.org/genai v1.79.1, whose
+  custom-client and base-URL options were confirmed; google_ads reported not covered (D-SP-02; FR-014, FR-015).
+- Q: (spec input item 2) tinfoil_websearch declares an MCP scope but its catalog has no MCP connection; is it in scope
+  for scope selection? → A: No; it is reported not covered with that reason, and scope selection is checked for
+  github_mcp (D-SP-03; FR-012).
+- Q: (spec input item 3) Should the harness check whether the tinfoil preset accepts requests whose bodies the
+  Tinfoil SDK encrypts, or only plain requests? → A: Plain requests only; EHBP-encrypted requests are out of scope
+  (D-SP-04; FR-002).
+- Q: (spec input item 4) How is a failed Tinfoil connection open judged, given it returns an error and no connection
+  instance? → A: Pass when the error text contains the refusal's expected text and no connection instance is returned
+  (D-SP-05; FR-008).
+- Q: (spec input item 5) Does an SDK's reaction to the gate's 403 count toward the result? → A: Only the first request
+  of each SDK call is judged; the number of further requests is recorded (D-SP-06; FR-016).
+
+Clarify session answers:
+
 - Q: When the connection config a preset ships with serves none of the hosts an SDK sends to, how do that SDK's
   requests reach the Perimeter's matching? → A: Through a test-supplied connection config for the same preset that
   serves the SDK's host; each result records that the config was test-supplied, and the shipped-config result is kept

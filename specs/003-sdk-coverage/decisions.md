@@ -247,3 +247,18 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   TODO or ??? marker in spec, plan or tasks), plus `mcp__parallax__grounded_verify` on data-model.md, contracts/cli.md
   and the record schema with spec.md and plan.md as sources: supported, confidence 1, 3 passes, 0 findings.
 - Findings: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (L1 from run 1, left as is).
+
+### Analyze run 4 (2026-11-29)
+- Trigger: the spec input's 5 clarification answers (D-SP-02 to D-SP-06) were added to spec.md's Clarifications
+  section, and RESULTS.md's check was extended on branch 002 (D-G5-02 in spec 002's decisions.md) and merged.
+- Method: re-scan, plus `mcp__parallax__grounded_verify` on spec.md with tasks.md, plan.md and the constitution as
+  sources: supported, confidence 1, 3 passes, 0 findings.
+- Findings: 0 CRITICAL, 0 HIGH, 1 MEDIUM (A1: the new sentence in spec.md Clarifications contained the literal string
+  "[NEEDS CLARIFICATION]"), 1 LOW (L1, unchanged).
+- Fix: A1, sentence reworded to "open clarification items".
+
+### Analyze run 5 (2026-11-29, last allowed run)
+- Method: re-scan (spec, plan and tasks: 0 matches for NEEDS CLARIFICATION, TODO, TKTK or ???; 47 tasks; 23 FR rows
+  in tasks.md Requirement Coverage), plus `mcp__parallax__grounded_verify` on spec.md, plan.md and tasks.md with the
+  constitution: supported, confidence 1, 3 passes, 0 findings.
+- Findings: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (L1, left as is).

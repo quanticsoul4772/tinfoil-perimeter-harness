@@ -27,3 +27,20 @@ choice was made through parallax and is recorded in decisions.md; no decide lead
 ### Not in this run
 
 - Implementation of spec 003 (tasks T001-T047 unchecked).
+
+## Final state after analyze run 5 (2026-11-29)
+
+This table supersedes the table above; it was written after the last analyze run.
+
+| Phase | Exit criterion | Evidence | Result |
+|---|---|---|---|
+| Specify | spec.md written from the spec input; quality checklist passes | spec.md; checklists/requirements.md 16/16 | pass |
+| Spec input clarifications | the 5 open items answered by parallax decide, recorded in decisions.md and shown in spec.md | decisions.md D-SP-02 to D-SP-06; spec.md Clarifications, spec input items 1 to 5 | pass |
+| Clarify | answers written into spec.md; no [NEEDS CLARIFICATION] marker | spec.md Clarifications (clarify session, D-CL-01 to D-CL-04); `grep -c "NEEDS CLARIFICATION" spec.md`: 0 | pass |
+| Assumptions | G8, G9 and GitHub posting recorded as Assumptions | spec.md Assumptions | pass |
+| Constitution | amended through the constitution command with a version bump covering spec 003 | constitution.md 1.1.0, IV Scoped Coverage; decisions.md D-CO-01 | pass |
+| Plan | plan.md with research.md, data-model.md, contracts/, quickstart.md; constitution check passes | plan.md Constitution Check; decisions.md D-PL-01 to D-PL-08, D-AN-01 | pass |
+| Checklist | requirements-quality checklist generated | checklists/traceability.md (33 items, reviewer-owned) | pass |
+| Tasks | every FR maps to a task; every SC is a count or pass/fail | tasks.md Requirement Coverage 23/23 FR; analyze run 5 grounded_verify supported | pass |
+| Analyze | last run 0 CRITICAL and 0 HIGH, within 5 runs | run 5 of 5: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (decisions.md Analyze) | pass |
+| Part 1 record | RESULTS.md check covers every value shared with summary.md | RESULTS.md check section, 25 lines "equal True", ALL EQUAL (spec 002 decisions.md D-G5-02, merged at bedb6e9) | pass |
