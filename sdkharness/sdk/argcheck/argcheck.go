@@ -1,0 +1,189 @@
+// Package argcheck holds the checks every vendor SDK's args_test.go runs on its argument builder (tasks.md T025-T033;
+// spec FR-021; decisions.md D-IM-11): each call-table row gets a call or a not-run reason, each call sends the row's
+// request, and each call fills every parameter the SDK marks required and the request carries it.
+package argcheck
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"io"
+	"mime"
+	"mime/multipart"
+	"net/http"
+	"reflect"
+	"regexp"
+	"strings"
+	"sync"
+	"testing"
+
+	"perimeter-failclosed/sdkcore/calltable"
+)
+
+// Recorder is an HTTP client transport that keeps every request and answers 403, the status the Perimeter's gate
+// gives a recorded request (research F-S2-01).
+type Recorder struct {
+	mu   sync.Mutex
+	Reqs []*http.Request
+	Body [][]byte
+}
+
+// RoundTrip records the request.
+func (r *Recorder) RoundTrip(req *http.Request) (*http.Response, error) {
+	var b []byte
+	if req.Body != nil {
+		b, _ = io.ReadAll(req.Body)
+	}
+	r.mu.Lock()
+	r.Reqs = append(r.Reqs, req)
+	r.Body = append(r.Body, b)
+	r.mu.Unlock()
+	return &http.Response{StatusCode: http.StatusForbidden, Header: http.Header{"Content-Type": {"application/json"}},
+		Body: io.NopCloser(strings.NewReader(`{"error":{"message":"refused"}}`)), Request: req}, nil
+}
+
+// Field is one required parameter of a call.
+type Field struct {
+	Name   string // body key, query key or argument name
+	Query  bool   // carried in the query string
+	Path   bool   // carried in the URL path
+	Filled bool
+}
+
+// TagRequired is the rule for Stainless SDKs (anthropic, openai, cloudflare): a params field is required when its
+// struct tag has api:"required"; its name is the json key, or for a json:"-" field the query or path key.
+func TagRequired(p any) []Field {
+	v := reflect.ValueOf(p)
+	if v.Kind() == reflect.Pointer {
+		v = v.Elem()
+	}
+	var out []Field
+	for i := 0; i < v.NumField(); i++ {
+		f := v.Type().Field(i)
+		if f.Tag.Get("api") != "required" {
+			continue
+		}
+		name, _, _ := strings.Cut(f.Tag.Get("json"), ",")
+		q, _, _ := strings.Cut(f.Tag.Get("query"), ",")
+		pth, _, _ := strings.Cut(f.Tag.Get("path"), ",")
+		field := Field{Name: name, Filled: !v.Field(i).IsZero()}
+		switch {
+		case name == "-" && q != "":
+			field.Name, field.Query = q, true
+		case name == "-" && pth != "":
+			field.Name, field.Path = pth, true
+		}
+		out = append(out, field)
+	}
+	return out
+}
+
+// BodyKeys returns the top-level keys of a JSON body (null values left out) or the field names of a multipart body.
+func BodyKeys(req *http.Request, body []byte) map[string]bool {
+	keys := map[string]bool{}
+	ct, params, _ := mime.ParseMediaType(req.Header.Get("Content-Type"))
+	switch {
+	case ct == "application/json":
+		var m map[string]json.RawMessage
+		if json.Unmarshal(body, &m) == nil {
+			for k, v := range m {
+				if string(v) != "null" {
+					keys[k] = true
+				}
+			}
+		}
+	case strings.HasPrefix(ct, "multipart/"):
+		r := multipart.NewReader(bytes.NewReader(body), params["boundary"])
+		for {
+			part, err := r.NextPart()
+			if err != nil {
+				break
+			}
+			name := part.FormName()
+			if i := strings.IndexByte(name, '['); i > 0 {
+				name = name[:i]
+			}
+			keys[name] = true
+		}
+	}
+	return keys
+}
+
+// SDK is what the checks need from one SDK's builder.
+type SDK struct {
+	Table calltable.Table
+	Host  string // the host the SDK sends to
+	// Run makes the row's call through h, or returns the reason it is not run.
+	Run func(r calltable.Row, h *http.Client) (ran bool, reason string)
+	// Required returns the row's required parameters as the call fills them (the SDK's own rule).
+	Required func(r calltable.Row) []Field
+}
+
+var param = regexp.MustCompile(`\{[^}]*\}|:[a-z_]+`)
+
+// pathPattern turns a call-table path such as /v1/messages/{message_id} into a pattern for request paths.
+func pathPattern(p string) *regexp.Regexp {
+	parts := param.Split(p, -1)
+	for i := range parts {
+		parts[i] = regexp.QuoteMeta(parts[i])
+	}
+	return regexp.MustCompile("^" + strings.Join(parts, "[^/]+") + "$")
+}
+
+// Check runs every check on the SDK's builder and logs the counts of rows with arguments and with a not-run reason.
+func Check(t *testing.T, s SDK) {
+	t.Helper()
+	withArgs, notRun := 0, 0
+	for _, r := range s.Table.Rows {
+		rec := &Recorder{}
+		ran, reason := s.Run(r, &http.Client{Transport: rec})
+		if ran == (reason != "") {
+			t.Errorf("%s: ran %v, not-run reason %q; want exactly one (FR-021)", r.SDKMethod, ran, reason)
+			continue
+		}
+		if !ran {
+			notRun++
+			if r.Match == calltable.MatchOne || r.Match == calltable.MatchNone {
+				t.Errorf("%s: %s row is not run (%s); every one-operation and unmatched row needs arguments (SC-003, SC-009)",
+					r.SDKMethod, r.Match, reason)
+			}
+			continue
+		}
+		withArgs++
+		if len(rec.Reqs) == 0 {
+			t.Errorf("%s: sent no request", r.SDKMethod)
+			continue
+		}
+		got := rec.Reqs[0]
+		if r.Endpoint != "" && strings.Contains(r.Endpoint, " ") {
+			method, path, _ := strings.Cut(r.Endpoint, " ")
+			if got.Method != method || !pathPattern(path).MatchString(got.URL.Path) {
+				t.Errorf("%s: first request %s %s, want %s %s", r.SDKMethod, got.Method, got.URL.Path, method, path)
+			}
+		}
+		if s.Host != "" && got.URL.Host != s.Host {
+			t.Errorf("%s: request host %s, want %s", r.SDKMethod, got.URL.Host, s.Host)
+		}
+		keys := BodyKeys(got, rec.Body[0])
+		for _, f := range s.Required(r) {
+			if !f.Filled {
+				t.Errorf("%s: required %s is not filled (D-IM-11)", r.SDKMethod, f.Name)
+				continue
+			}
+			switch {
+			case f.Path:
+				// a filled path parameter is in the URL path, which the method and path check above matched
+			case f.Query:
+				if got.URL.Query().Get(f.Name) == "" {
+					t.Errorf("%s: request query lacks required %s", r.SDKMethod, f.Name)
+				}
+			case !keys[f.Name]:
+				t.Errorf("%s: request body lacks required %s", r.SDKMethod, f.Name)
+			}
+		}
+	}
+	t.Logf("%s: %d rows, %d with arguments, %d with a not-run reason", s.Table.SDK, len(s.Table.Rows), withArgs, notRun)
+}
+
+// Background is the context the checks call with.
+var Background = context.Background

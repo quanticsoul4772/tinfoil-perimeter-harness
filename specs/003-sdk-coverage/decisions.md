@@ -691,3 +691,14 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   reflection for service lookup and params
 - Scores: A 82, B 48, C 22, D 7 (confidence 0.67) | Lead: 34
 - Result: A.
+- Relation to D-PL-07: D-IM-14 replaces D-PL-07's "hand-written" for the anthropic and openai builders only: their
+  calls_gen.go is written by the committed scripts/gen-args.py from the pinned SDK source and committed as ordinary Go;
+  D-PL-07's committed call tables, fixed placeholder values, not-run reasons and its rejection of run-time reflection
+  stand. The cohere, customer.io and Google GenAI builders stay hand-written.
+- T025/T026 (test first): `sdkharness/sdk/anthropic/args_test.go` and `sdkharness/sdk/openai/args_test.go` failed
+  before args.go existed (undefined: Table, Build, NewClient, Params; `.scratch/g10-anthropic-testfirst.txt`,
+  `.scratch/g10-openai-testfirst.txt`) and pass after (`.scratch/g10-anthropic-after.txt`,
+  `.scratch/g10-openai-after.txt`): anthropic 337 rows with arguments, 0 not run; openai 119 with arguments, 0 not run.
+  Generator rules added while the test failed: a required struct whose fields are all optional gets its first field
+  filled (an empty struct is left out by omitzero; anthropic federation-rule match); a constant type takes its Default
+  value; a named map type gets one entry.
