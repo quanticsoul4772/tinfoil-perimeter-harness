@@ -365,3 +365,12 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   analyze a sixth time (breaks item 10); C regenerate without analyze (last analyze result describes earlier files)
 - Scores: A 82, B 12, C 22 (confidence 0.80) | Lead: 60
 - Result: A.
+
+### D-ST-07
+- Phase: Goal 5 item check | Tool: mcp__parallax__decide
+- Question: whether to add a per-item evidence table for the condition as set by the last /goal (item 6: files exist
+  and each of the six speckit-* skills was invoked) to status.md, since the goal hook keeps judging item 6 by the
+  superseded "produced by" wording.
+- Options: A add the section and commit; B no change
+- Scores: A 88, B 15 (confidence 0.865) | Lead: 73
+- Result: A (status.md section "Goal 5 item check").

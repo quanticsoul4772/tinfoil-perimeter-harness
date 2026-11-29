@@ -32,3 +32,24 @@ command run for each phase (decisions.md, Evidence for goal item 6).
 ### Not in this run
 
 - Implementation of spec 003 (tasks T001-T047 unchecked).
+
+## Goal 5 item check (condition as set by the last /goal, 2026-11-29)
+
+Item 6 in the condition now in force reads: "specs/003-sdk-coverage contains spec.md, plan.md with its generated
+artifacts, checklists, tasks.md, decisions.md and status.md, and each of the six speckit-* skills (specify, clarify,
+plan, checklist, tasks, analyze) was invoked in this session." It no longer requires the files to be produced by the
+skills; that earlier wording was replaced (decisions.md D-ST-07).
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 README | README.md at the root; grounded_verify supported, 0 findings | pass |
+| 2 RESULTS | run out/g5-run on START 23b4c9f (harness/ unchanged since: `git diff 23b4c9f HEAD -- harness` empty); `python -I scripts/check-results.py`: 25 lines equal True, ALL EQUAL | pass |
+| 3 spec 002 status.md | first 202 lines byte-identical to START (`cmp`); ends with "Current state" naming START, pointing to RESULTS.md, 14 unchecked tasks with D-I-03 / D-I-01 | pass |
+| 4 go test | `go test ./harness/...` exit 0 on START code; output in RESULTS.md | pass |
+| 5 Part 1 committed | a91c451 (check extended in 934bc7c) | pass |
+| 6 files and skill invocations | present: spec.md, plan.md, research.md, data-model.md, contracts/cli.md, contracts/sdk-result-record.schema.json, quickstart.md, checklists/requirements.md, checklists/traceability.md, tasks.md, decisions.md, status.md; invoked in this session: speckit-specify, speckit-clarify, speckit-plan, speckit-checklist, speckit-tasks (each twice) and speckit-analyze (5 runs) | pass |
+| 7 clarifications | D-SP-02 to D-SP-06 by parallax decide; `grep -c "NEEDS CLARIFICATION" spec.md`: 0; G8, G9, GitHub posting in spec.md Assumptions | pass |
+| 8 constitution | 1.1.0, IV Scoped Coverage, via speckit-constitution; D-CO-01 | pass |
+| 9 coverage | tasks.md Requirement Coverage 23/23 FR; SC-001 to SC-017 counts or pass/fail | pass |
+| 10 analyze | run 5 of 5: 0 CRITICAL, 0 HIGH (decisions.md Analyze) | pass |
+| 11 status and commit | one phase table above, all pass; Part 2 committed on 003-sdk-coverage | pass |
