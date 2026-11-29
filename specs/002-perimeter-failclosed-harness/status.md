@@ -71,3 +71,42 @@ All seven phases pass.
 - What is committed: nothing. The workspace repository (branch `master`) has no commits; `.claude/`,
   `.specify/` and `specs/` are untracked. No file was created or changed by this run except this section.
 - To resume: start the Docker engine (Docker Desktop), then set the goal again.
+
+## Implementation run (host Go): STOPPED in I5 (2026-11-28)
+
+- Increment: I5 (Polish). Task: speckit converge, round 4 (T043 and T044 are done).
+- Reason: drive C: reached 100% full (953 GB used, 0 bytes free); D: has 31 GB free. This run's Go build cache on
+  C: is 1.6 GB. Bash tool output, captured in a temp file on C:, fails: first
+  `sed: couldn't flush stdout: No space left on device`, then the tool refuses to start commands (ENOSPC on
+  `C:\Users\rbsmi\AppData\Local\Temp\claude`). Go builds also write their cache on C:. The goal forbids deletes.
+  Decision D-I-08 (stop 90, redirect 22, delete 3).
+- What is committed: I0 9698f61, I1 057b761, I2 9c4b37c, I3 dce103b, I4 08c1710, and I5 up to converge round 3
+  a3bbeb6. Not committed (the shell cannot run): the converge round 4, D-I-07 and D-I-08 entries in decisions.md
+  and this section.
+- To resume: free space on C:, or restart Claude Code with CLAUDE_CODE_TMPDIR on D:; commit decisions.md and
+  status.md; then fix the 7 round 4 findings (decisions.md "Converge round 4"), assess the other half (cmd, e2e,
+  inventory, report, policycheck), and apply D-I-07.
+
+### Final report
+
+| Increment | Exit criterion | Evidence | Result | Commit |
+|---|---|---|---|---|
+| I0 Cleanup | workspace set up | .gitignore, specs/001 SUPERSEDED.md, feature.json points at specs/002 (decisions.md I0 record) | pass | 9698f61 |
+| I1 T001-T012 | build check passes with host Go 1.27.3; go test passes | decisions.md I1 record; `go test ./harness/...` ok | pass | 057b761 |
+| I2 T025-T032, T034 | run writes results.jsonl and summary.md; every record validates; counts per finding ID | I2 run 65,494 records, 0 schema-invalid (jsonschema 4.26.0); latest run `out/i5-run5` 65,774 records, pass 65,600, fail 3, not_run 171, 0 schema-invalid | pass | 9c4b37c |
+| I3 T013-T014, T016-T024, T033, T035-T037 | binary builds on windows/amd64 and FR-019 isolation can be enforced, else every I3 case not_run with the reason | binary built; isolation cannot be enforced without administrator rights or a container (D-I-03); 39 end-to-end records not_run with that reason; SC-022 not met (35 cases) | first check failed; fallback exit met | dce103b |
+| I4 T038-T042 | inventory.md written; commit mismatch check verified | 448 specs stored (359 match the lock, 89 differ, 0 failed); inventory 182 presets, 178 compared, 4 not_run; SC-016 111 = 111; PR #100 clone: `Commit mismatch: yes` | pass | 08c1710 |
+| I5 T043, T044, converge | converge adds no task for increments marked done | T043 and T044 done; converge rounds 1-3 fixed (24, 7, 5 findings); round 4 on the matcher half found 7 findings on done tasks (T027, T028, T030, T031, T032), not fixed | not met (stopped, D-I-08) | a3bbeb6 (partial) |
+
+- Decisions in the implementation run: 9 (D-I-00 to D-I-08), each through mcp__parallax__decide, plus
+  grounded_verify assessments recorded in decisions.md.
+- Tasks not done: T013, T014, T016, T018-T023, T033, T035-T037 (end-to-end; D-I-03, isolation cannot be enforced on
+  this host); T015 (container; replaced by the isolation check, D-I-01). No task was marked blocked after 3
+  attempts.
+- Failures in the latest run: 3 gitlab operations whose preset paths contain a literal backslash
+  (`Packages\(\)` and similar); `canonicalPath` (connector/web/http.go:297) refuses any request path with `\`, so no
+  request can match them.
+- not_run in the latest run: 126 operations whose shipped connection config serves none of their origins (D-I-02),
+  39 end-to-end cases (D-I-03), 4 P-01, 2 P-03 (circle_ci `{project-slug}` requires percent-encoding, spec.md:217).
+- Risk: the Perimeter checkout lives in `%TEMP%\perimeter-research\confidential-agent-monitor` and can be removed
+  by temp cleanup; go.work and the in-process checks depend on it.

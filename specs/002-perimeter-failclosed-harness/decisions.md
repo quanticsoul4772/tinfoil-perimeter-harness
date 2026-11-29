@@ -515,3 +515,20 @@ Decisions given in the goal text as made by parallax decide before the run start
   - T040 (cli.md): the inventory note for a copy that differs from the lock gives both sha256 values.
 - T017 (naming): tasks.md names `harness/oracle/refusal.json` for the six FR-008 paths; the rows are in `harness/oracle/e2e.json`, which holds every end-to-end row (refusal paths, allowed control, gate state, policy defaults, approval outcomes, match-only and the refused-method operations) because the I3 runner and SC-022 (T024) read one row set. This was not recorded in I3; it is recorded here.
 - violations.json regenerated: 893 rows. Run after the round (`out/i5-run5`): 65,774 records, pass 65,600, fail 3 (gitlab backslash paths), not_run 171; 0 schema-invalid.
+
+### Converge round 4 (matcher half)
+- The full evidence set timed out twice (120 s); the matcher half (harness/matchcheck, harness/oracle/loader.go, spec, tasks, decisions) was assessed alone: refuted, 7 findings, not fixed (D-I-08): (1) T028 F-G1-22: no row with a single top-level field whose name differs; (2) T028 F-G1-05: the `present` violation is tried only on a preset's first JSON operation with field matchers; (3) T028 SC-003: ViolationRows emits nothing for a preset whose connection cannot open, including its F-G1-09 row; (4) T032: RunSensitive does not check that the valid variant matched an operation; (5) T030 F-G1-20: the GET/browse side is not sent; (6) T031: classes other than F-G1-18 are not checked for error text (the research file quotes none) or stage; (7) T027: Q-G1-1 is applied to any conforming request refused as ambiguous, from the observed result.
+
+### D-I-07
+- Phase: implementation I5 (converge) | Tool: mcp__parallax__decide
+- Question: round findings went 24, 7, 5, then 7 on the matcher half alone; how to proceed?
+- Options: A repeat rounds until none; B fix round 4, assess the other half once, then append a final round's findings to tasks.md as a Convergence phase and record the exit as not met if any are on done increments; C stop now and append round 4 findings; D fix round 4 and the other half, then stop without a final round
+- Scores: A 28, B 85, C 38, D 52 (confidence 0.665) | Lead: 33
+- Result: B. Superseded by D-I-08 before the round 4 fixes started.
+
+### D-I-08
+- Phase: implementation I5 (converge round 4) | Tool: mcp__parallax__decide
+- Question: drive C: reached 100% full (953 GB used, 0 bytes free; D: has 31 GB). This run's Go build cache on C: is 1.6 GB. Bash tool output, written to a temp file on C:, fails (`sed: couldn't flush stdout: No space left on device`), and Go builds write their cache on C:. How to proceed?
+- Options: A stop per the goal's stop procedure; B redirect GOCACHE and temp output into .scratch and continue; C delete this run's Go build cache and continue (the goal forbids deletes)
+- Scores: A 90, B 22, C 3 (confidence 0.84) | Lead: 68
+- Result: A. Stop section and final report in status.md.
