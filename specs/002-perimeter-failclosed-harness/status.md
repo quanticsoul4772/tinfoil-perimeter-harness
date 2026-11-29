@@ -192,3 +192,11 @@ All seven phases pass.
   (120 s). With the full decision record, the evidence is beyond what one grounded_verify call completes; the
   per-half checks (each given decisions.md from line 470, 2 passes) and the combined check with lines 560-870 are
   the completed assessments, all supported with no findings.
+
+### Converge rounds 8-9 (full-record check) and current state
+- The full-record combined check completed once (round 8: 2 findings) and once more after those fixes (round 9:
+  2 findings); all 4 were fixed test first (commits 2ceefae, 2276b02; D-I-10 adds the in-run Perimeter build).
+- After 2276b02 the same check timed out twice (120 s), so no completed full-record check of the round 9 fixes
+  exists. The I5 exit is therefore not shown by a completed check on the current code.
+- Latest run `out/t11-run`: 65,838 records, pass 65,659, fail 3 (gitlab backslash paths), not_run 176; 0
+  schema-invalid; the run builds the Perimeter binary into its output directory.
