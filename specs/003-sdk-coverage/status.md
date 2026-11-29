@@ -183,3 +183,19 @@ minimum).
 | 4 tasks.md | grep: T001-T033 checked, 33 lines; T034-T047 unchecked, 14 lines | pass |
 | 5 tests | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/... ./sdkharness/...`: 16 packages ok, exit 0; `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: 3 packages ok, exit 0 (`.scratch/g11-gotest.txt`) | pass |
 | 6 unchanged | `git diff 93d59eb HEAD` on spec.md, plan.md, quickstart.md: 0 lines; `git diff 23b4c9f HEAD -- harness`: 0 lines | pass |
+
+## GOAL 12 (2026-11-29): gitlab recount (D-IM-18 applied as D-RC-04)
+
+Evidence produced after GOAL 12 was set, on branch 003-sdk-coverage. Recount commit 39652db (extractor fix and fixture,
+regenerated gitlab table and builder, recount-3.md, D-RC-04, count changes).
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 extractor | TestExtractPatterns fixture BranchesService.ProtectBranch (withMethod after withPath) failed before the fix ("Method:GET", `.scratch/g12-testfirst.txt`) and passes after (PUT, `.scratch/g12-after.txt`) | pass |
+| 2 fresh run | `sdkcalls -harness sdkharness/sdk` (`.scratch/g12-sdkcalls-run.txt`): gitlab 1,155 endpoints, 903 one-operation pairs, 120 unmatched, against recount-2.md 1,155, 894, 129 and D-IM-18's measured 903, 120; the other 25 tables equal recount-2.md (`.scratch/g12-compare.txt`); `git diff --stat -- sdkharness/sdk/`: only sdkharness/sdk/gitlab/calltable.json changed (10 insertions, 100 deletions) | pass |
+| 3 recount-3.md | specs/003-sdk-coverage/recount-3.md with per-table and per-SDK counts and old-to-new tables, committed in 39652db with the extractor change; `git diff a59aa19 HEAD` on recount.md and recount-2.md: 0 lines | pass |
+| 4 fixed counts | FR-018 gitlab 903; SC-009 393 (gitlab 120); plan.md and quickstart.md 393; `git diff a59aa19 HEAD` on spec.md, plan.md, quickstart.md, tasks.md: count changes and citations of D-RC-04 and recount-3.md only, tasks.md unchanged (no checkbox change) | pass |
+| 5 decision | decisions.md D-RC-04: parallax decide, options A 96 / B 3 / C 5, lead 91, result A, old and new numbers listed; scripts note: the GOAL 11 edits to scripts/gen-args.py (0f558d7, fe272c7) were made before CLAUDE.md covered scripts/ | pass |
+| 6 gitlab builder | `sdkharness/sdk/gitlab/args_test.go` on the regenerated table: 122 rows, 122 with arguments, 0 not run; no per-row method override (argcheck SentMethod removed; the 9 integration Delete* rows are recorded as DELETE, the 9 Set* rows now match one operation each) (`.scratch/g12-gitlab-args.txt`) | pass |
+| 7 tests and harness | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/... ./sdkharness/...`: 16 packages ok, exit 0; `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: 3 packages ok, exit 0; `git diff 23b4c9f HEAD -- harness`: 0 lines (`.scratch/g12-gotest.txt`) | pass |
+| 8 analyze | speckit-analyze after the count changes, full report printed: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (T033 sampling wording, superseded by D-IM-17); coverage 23 of 23 FR; 0 placeholders, 0 ambiguity, 0 duplication; no constitution issue; no unmapped task; grounded_verify against recount-3.md and the constitution supported, 0 findings | pass |
