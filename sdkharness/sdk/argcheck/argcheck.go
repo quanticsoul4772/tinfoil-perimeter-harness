@@ -157,8 +157,12 @@ func MemberField(name string, value any) Field {
 		v = v.Elem()
 	}
 	text := "-" // a struct member: looked for by name only
-	if _, ok := value.(io.Reader); ok {
-		text = "harness" // a streamed payload member: the request body is the reader's content
+	if sr, ok := value.(*strings.Reader); ok {
+		b := make([]byte, sr.Size()) // a streamed payload member: the request body is the reader's content
+		n, _ := sr.ReadAt(b, 0)
+		text = string(b[:n])
+	} else if _, ok := value.(io.Reader); ok {
+		text = "harness"
 	} else if v.IsValid() {
 		switch v.Kind() {
 		case reflect.Slice, reflect.Array:
@@ -199,7 +203,28 @@ func carriesMember(req *http.Request, body []byte, keys map[string]bool, f Field
 	for k, vs := range req.Header {
 		all += " " + k + ": " + strings.Join(vs, ",")
 	}
-	return f.Member != "" && (strings.Contains(all, f.Member) || bytes.Contains(body, []byte(f.Member)))
+	return ContainsValue(all, f.Member) || ContainsValue(string(body), f.Member)
+}
+
+// ContainsValue reports whether v occurs in s with no letter or digit directly before or after it (decisions.md
+// D-IM-20): a value is found as a path segment, query value, header value or JSON or XML text, not inside another
+// word or placeholder ("en" is not found in "Document").
+func ContainsValue(s, v string) bool {
+	if v == "" {
+		return false
+	}
+	alnum := func(c byte) bool { return c >= '0' && c <= '9' || c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' }
+	for i := 0; ; {
+		j := strings.Index(s[i:], v)
+		if j < 0 {
+			return false
+		}
+		start, end := i+j, i+j+len(v)
+		if (start == 0 || !alnum(s[start-1])) && (end == len(s) || !alnum(s[end])) {
+			return true
+		}
+		i = start + 1
+	}
 }
 
 // BodyKeys returns the top-level keys of a JSON body (null values left out) or the field names of a multipart body.

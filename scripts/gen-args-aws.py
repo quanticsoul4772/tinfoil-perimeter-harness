@@ -3,7 +3,8 @@
 
 Each call-table row (module, Client.<Operation>, preset) gets one static entry calling the operation with an Input whose
 members documented "This member is required." (the members the SDK's own validation requires before it sends) are
-filled, recursively, with fixed placeholder values: strings "harness", a bucket "example-bucket" (the bucket of the
+filled, recursively, with fixed placeholder values: strings "harness-<Member>-v" (distinct per member, decisions.md
+D-IM-20), a bucket "example-bucket" (the bucket of the
 aws_s3 preset's shipped host), numbers 1, booleans true, the first constant of an enum type, the first member of a
 union, a reader for a body. Rows for the s3 preset use a path-style client on https://example.com, the s3 preset's
 shipped origin; the others use the service's default endpoint.
@@ -78,6 +79,11 @@ def value(svc, typ, name='', depth=0, in_types=False):
         raise ValueError(f'nesting too deep at {typ}')
     if name == 'Bucket' and typ == '*string':
         return 'aws.String("example-bucket")'
+    text = f'harness-{name or "Value"}-v'  # distinct per member, none contained in another (decisions.md D-IM-20)
+    if typ == '*string':
+        return f'aws.String("{text}")'
+    if typ == 'string':
+        return f'"{text}"'
     if typ in PTR:
         return PTR[typ]
     if typ in SCALAR:
@@ -87,14 +93,14 @@ def value(svc, typ, name='', depth=0, in_types=False):
     if typ == '[]byte':
         return '[]byte("harness")'
     if typ == 'io.Reader':
-        return 'strings.NewReader("harness")'
+        return f'strings.NewReader("{text}")'
     if typ == 'document.Interface':
         svc.uses_document = True
         return f'{svc.name}document.NewLazyDocument(map[string]any{{"harness": "harness"}})'
     if typ.startswith('[]'):
         return f'{gotype(svc, typ, in_types)}{{{value(svc, typ[2:], name, depth + 1, in_types)}}}'
     if typ.startswith('map[string]'):
-        return f'{gotype(svc, typ, in_types)}{{"harness": {value(svc, typ[11:], name, depth + 1, in_types)}}}'
+        return f'{gotype(svc, typ, in_types)}{{"{text}": {value(svc, typ[11:], name, depth + 1, in_types)}}}'
     ptr = typ.startswith('*')
     t = typ.lstrip('*')
     if t.startswith('types.'):
@@ -113,7 +119,7 @@ def value(svc, typ, name='', depth=0, in_types=False):
             return f'&{svc.name}types.{member}{{}}'
         return f'&{svc.name}types.{member}{{Value: {value(svc, vt, "Value", depth + 1, True)}}}'
     if t in svc.named:
-        return f'{svc.name}types.{svc.enums[t]}' if t in svc.enums else f'{q}("harness")'
+        return f'{svc.name}types.{svc.enums[t]}' if t in svc.enums else f'{q}("{text}")'
     if t in svc.structs:
         mems = members(svc.structs[t])
         req = [(n, ty) for n, ty, r in mems if r]

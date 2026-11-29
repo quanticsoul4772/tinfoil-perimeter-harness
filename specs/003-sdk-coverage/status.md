@@ -214,3 +214,14 @@ check of the analyze run (item 8), with the constitution read in full (4,222 byt
 Development Workflow, Governance): `mcp__parallax__grounded_verify` of spec.md against the constitution: supported,
 confidence 1, 0 findings; of plan.md and tasks.md against the constitution: supported, confidence 1, 0 findings. 0
 CRITICAL, 0 HIGH stands. Result: pass.
+
+## D-IM-20: AWS required-member placeholders
+
+| Item | Evidence | Result |
+|---|---|---|
+| finding | grounded_verify of argcheck.go lines 152-203 (value-text fallback with a shared "harness" placeholder): supported, confidence 1, 0 findings | confirmed |
+| decisions | D-IM-20 decision 1: distinct placeholder per string member, A 86 / B 35 / C 14, lead 51; decision 2: delimited value match (argcheck.ContainsValue), A 82 / B 12 / C 55, lead 27 | recorded |
+| test first | TestStringPlaceholdersDistinct failed before (988 pairs, then 3 enum pairs); TestMemberFieldReaderText and TestContainsValue failed before; all pass after | pass |
+| AWS run | calls_gen.go regenerated: 1,309 calls, 0 skipped, 1,931 required members; TestArguments 1,309 rows with arguments, 0 not run (`.scratch/d-im-20-aws.txt`) | pass |
+| suites and harness | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/... ./sdkharness/...`: 17 packages ok, exit 0; `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: 3 packages ok, exit 0; `git diff 23b4c9f -- harness`: 0 lines (`.scratch/d-im-20-gotest.txt`) | pass |
+| remaining | 1,581 of 1,931 members carry distinct text; 223 structures by name; 80 enum constants, 22 numbers, 15 booleans, 7 timestamps, 3 blobs still matched by name or shared value text (delimited) | recorded |

@@ -832,3 +832,40 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   checked by the SDK args tests rather than tests of their own.
 - D-RC-04 record (GOAL 12 item 5): the GOAL 11 edits to scripts/gen-args.py (commits 0f558d7 and fe272c7) were made
   before CLAUDE.md covered scripts/.
+
+## AWS required-member placeholders
+
+### D-IM-20
+- Phase: after GOAL 12 (side-agent note on T033) | Tool: mcp__parallax__grounded_verify, then mcp__parallax__decide
+  (twice)
+- Finding: every AWS string member carried the placeholder "harness", and argcheck's carriesMember accepts a member
+  whose name is not in the request when its value text appears anywhere in the URL, host, headers or body, so a
+  missing required string member was accepted whenever another member carried "harness". grounded_verify of that
+  claim against sdkharness/sdk/argcheck/argcheck.go lines 152-203: supported, confidence 1, 0 findings.
+- Decision 1, question: how the AWS required-member check responds. Options: A a distinct placeholder per string
+  member (harness-<Member>-v), regenerate calls_gen.go, a test that fails on the current generated code, and numbers,
+  booleans, enum constants and timestamps recorded as still matched by shared value text; B no change, record that the
+  check shows each call was sent, not that each string member is carried; C remove the value-text fallback (name only)
+  and record the REST members that then fail. Scores: A 86, B 35, C 14 (confidence 0.755) | Lead: 51 | Result: A.
+- Decision 2, question: after A, three calls still had an enum constant inside another member's placeholder
+  (comprehend CreateDocumentClassifier and StartEventsDetectionJob: LanguageCode "en" in
+  "harness-DocumentClassifierName-v" and "harness-TargetEventTypes-v"; iam GetSSHPublicKey: Encoding "SSH" in
+  "harness-SSHPublicKeyId-v"). Options: A a delimited value match (no letter or digit directly before or after),
+  exported as argcheck.ContainsValue and used by carriesMember and the placeholder test, with an argcheck test; B leave
+  enum constants out of the placeholder test and record the three; C per-call placeholders that avoid the call's enum
+  constants, substring match kept. Scores: A 82, B 12, C 55 (confidence 0.635) | Lead: 27 | Result: A.
+- Code change (test first): `sdkharness/sdk/aws/placeholder_test.go` TestStringPlaceholdersDistinct failed before
+  ("988 member pairs share placeholder text, first: ... acm api_op_CreateAcmeDomainValidation.go:1
+  aws_certificate_manager: AcmeEndpointArn "harness" is contained in DomainName "harness""), then, after the generator
+  change, failed on the 3 enum pairs above; `sdkharness/sdk/argcheck/argcheck_test.go` TestMemberFieldReaderText failed
+  before (Member = "harness", want "harness-Body-v") and TestContainsValue failed before (undefined: ContainsValue).
+  All pass after. scripts/gen-args-aws.py writes strings, string lists, map keys, named string types and readers as
+  "harness-<Member>-v"; argcheck.MemberField takes a strings.Reader member's text from its content (ReadAt, the reader
+  is left whole); carriesMember's value match uses ContainsValue. Regenerated calls_gen.go: 1,309 calls, 0 skipped,
+  1,931 required members (unchanged). TestArguments: 1,309 rows, 1,309 with arguments, 0 not run
+  (`.scratch/d-im-20-aws.txt`).
+- Remaining shared value text (counted from the Arg lists of calls_gen.go, `.scratch/d-im-20-count.py`): of 1,931
+  required members, 1,581 carry distinct text (1,508 strings, 73 string lists or maps); 223 structures and unions are
+  found by name only; 80 enum constants (74 single, 6 lists), 22 numbers, 15 booleans, 7 timestamps and 3 blobs (a
+  []byte member's text is its first byte, "104") are still found by name or by value text other members can share,
+  now only as a delimited match.
