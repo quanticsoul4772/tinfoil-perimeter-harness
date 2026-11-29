@@ -53,3 +53,21 @@ skills; that earlier wording was replaced (decisions.md D-ST-07).
 | 9 coverage | tasks.md Requirement Coverage 23/23 FR; SC-001 to SC-017 counts or pass/fail | pass |
 | 10 analyze | run 5 of 5: 0 CRITICAL, 0 HIGH (decisions.md Analyze) | pass |
 | 11 status and commit | one phase table above, all pass; Part 2 committed on 003-sdk-coverage | pass |
+
+## GOAL 5 RE-CHECK (2026-11-29)
+
+Evidence produced after the GOAL 5 RE-CHECK goal was set, on branch 003-sdk-coverage (HEAD 35dd342 before this
+section). START is 23b4c9f.
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 README | `mcp__parallax__grounded_verify` on README.md with harness/cmd/failclosed/main.go (lines 1-140), .gitignore, spec 002 decisions.md (lines 425-452) and scripts/make-go-work.sh: supported, confidence 1, 3 passes, 0 findings | pass |
+| 2 RESULTS and harness | `python -I scripts/check-results.py`: ALL EQUAL; `git diff 23b4c9f HEAD -- harness`: 0 lines | pass |
+| 3 spec 002 status.md | `cmp` of the first 202 lines with `git show 23b4c9f:...status.md`: identical; line 203 blank, line 204 "## Current state", no other heading after line 202 | pass |
+| 4 go test | `go test -count=1 ./harness/...`: exit 0; ok cmd/failclosed, e2e, inventory, matchcheck (121.230s), oracle, policycheck, report; buildcheck and oracle/extract have no test files | pass |
+| 5 Part 1 commit | `git merge-base --is-ancestor a91c451 HEAD`: true | pass |
+| 6 files and skills | present: spec.md, plan.md, research.md, data-model.md, contracts/, quickstart.md, checklists/, tasks.md, decisions.md, status.md; invoked after this goal was set: speckit-specify (resolve-template.ps1), speckit-clarify (check-prerequisites.ps1 -PathsOnly), speckit-plan (setup-plan.ps1: "Plan already exists ... skipping template copy"), speckit-checklist (check-prerequisites.ps1 -Template checklist-template), speckit-tasks (setup-tasks.ps1), speckit-analyze (check-prerequisites.ps1 -RequireSpec -RequireTasks -IncludeTasks); `git status --short` after each: only `?? CLAUDE.md` (no content change) | pass |
+| 7 clarifications | decisions.md D-SP-02 to D-SP-06 each "Tool: mcp__parallax__decide"; `grep -c "NEEDS CLARIFICATION" spec.md`: 0; spec.md Assumptions lines 278-280: G8, G9, GitHub posting | pass |
+| 8 constitution | `.specify/memory/constitution.md` Version 1.1.0; "IV. Scoped Coverage" includes "MCP session gating, token placement, scope selection and pinning"; decisions.md D-CO-01 | pass |
+| 9 coverage | 23 FRs in spec.md, 23 FR rows with tasks in tasks.md; 17 SCs, each a count ("n of n") or pass/fail; grounded_verify on spec.md, plan.md, tasks.md and the constitution: supported, 0 findings | pass |
+| 10 analyze | analyze run after this goal was set: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (stale note in checklists/requirements.md); placeholders 0 in spec, plan, tasks; grounded_verify supported, 0 findings | pass |
