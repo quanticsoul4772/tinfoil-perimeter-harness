@@ -71,3 +71,27 @@ section). START is 23b4c9f.
 | 8 constitution | `.specify/memory/constitution.md` Version 1.1.0; "IV. Scoped Coverage" includes "MCP session gating, token placement, scope selection and pinning"; decisions.md D-CO-01 | pass |
 | 9 coverage | 23 FRs in spec.md, 23 FR rows with tasks in tasks.md; 17 SCs, each a count ("n of n") or pass/fail; grounded_verify on spec.md, plan.md, tasks.md and the constitution: supported, 0 findings | pass |
 | 10 analyze | analyze run after this goal was set: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (stale note in checklists/requirements.md); placeholders 0 in spec, plan, tasks; grounded_verify supported, 0 findings | pass |
+
+## GOAL 6 (2026-11-29): spec 003 phases 1-2 (tasks T001-T018)
+
+Evidence produced after GOAL 6 was set, on branch 003-sdk-coverage. Implementation commit 02fe7b0. Every test was
+written and seen failing before its implementation (`.scratch/g6-testfirst.txt`: all seven sdkcore packages failed to
+build on undefined names). Choices made during implementation: decisions.md D-IM-01 to D-IM-06.
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 D-ST-08 restore kept | `git merge-base --is-ancestor 19b29bf HEAD`: yes; `git diff 25fdf4e HEAD -- specs/003-sdk-coverage/spec.md plan.md quickstart.md`: 0 lines | pass |
+| 2 T001-T018 done | `grep -cE '^- \[x\] T0(0[1-9]\|1[0-8]) ' tasks.md`: 18; T019-T047: 0 checked, 29 unchecked; `mcp__parallax__grounded_verify` of tasks.md lines 29-101 against the script, the three go.mod files, sdktinfoil/buildlist_test.go and every sdkcore source and test file: supported, confidence 1, 0 findings (its note on relative checkout arguments fixed: the script now resolves the argument to an absolute path) | pass |
+| 3 build | `GOWORK=.scratch/go.work.003 go build ./sdkcore/...`: exit 0, no output | pass |
+| 4 tests | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/...`: exit 0; ok calltable, capture, cmd/sdkcalls, connconfig, drift, expect, record; also `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: ok (openai-go v3.42.0 in the Tinfoil workspace); `go vet ./sdkcore/...`: exit 0 | pass |
+| 5 harness unchanged | `git diff 23b4c9f HEAD -- harness`: 0 lines | pass |
+| 6 committed | 02fe7b0 (implementation) and the commit adding this section; `git status --short`: only `?? CLAUDE.md` | pass |
+
+### Observations for later tasks
+
+- `sdkcalls` smoke run over the module cache (`.scratch/g6-sdkcalls-smoke.txt`, tables in `.scratch/g6-calltables`,
+  not committed): every v1 SDK produced a call table. The Google API table scans every package of
+  google.golang.org/api and lists 19,350 unmatched rows; T024 needs to restrict unmatched Google endpoints to the
+  packages on a preset's host, as the research did (F-S6-08).
+- The catalog names the virtual-hosted forms of the core s3 object operations object.get, object.put, object.delete
+  and object.list, not `<Name>.virtual_hosted` as research F-S6-07 inferred (D-IM-06).
