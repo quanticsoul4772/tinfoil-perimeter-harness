@@ -71,9 +71,14 @@ Build: `$GO build ./harness/...` exit status 0, no output.
 ## Check: RESULTS.md against the run
 
 Command: `python -I scripts/check-results.py` (reads the sections above this one, `out/g5-run/summary.md` and
-`out/g5-run/results.jsonl`). Output:
+`out/g5-run/results.jsonl`; compares the header values, totals, fail records and not_run groups). Output:
 
 ```text
+exit status vs summary.md Exit status: RESULTS.md 1 | run 1 | equal True
+Perimeter commit vs summary.md Perimeter commit: RESULTS.md f3cbf08f2959782e496a37b97cda0b94497e4def | run f3cbf08f2959782e496a37b97cda0b94497e4def | equal True
+Perimeter commit vs summary.md Expectations commit: RESULTS.md f3cbf08f2959782e496a37b97cda0b94497e4def | run f3cbf08f2959782e496a37b97cda0b94497e4def | equal True
+commit mismatch vs summary.md Commit mismatch: RESULTS.md no | run no | equal True
+CPU count vs summary.md CPU count: RESULTS.md 22 | run 22 | equal True
 pass vs summary.md Totals: RESULTS.md 65659 | run 65659 | equal True
 fail vs summary.md Totals: RESULTS.md 3 | run 3 | equal True
 reported vs summary.md Totals: RESULTS.md 0 | run 0 | equal True
