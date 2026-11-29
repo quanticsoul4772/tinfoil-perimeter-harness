@@ -8,4 +8,8 @@ require (
 	perimeter-failclosed/sdkcore v0.0.0-00010101000000-000000000000
 )
 
+// golang.org/x/net v0.60.0 is the version cmd/perimeter at f3cbf08 builds with, so the capture path runs it
+// (decisions.md D-IM-12).
+require golang.org/x/net v0.60.0 // indirect
+
 replace perimeter-failclosed/sdkcore => ../sdkcore

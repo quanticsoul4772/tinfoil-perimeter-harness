@@ -61,3 +61,18 @@ func TestBuildListUnderWorkspace(t *testing.T) {
 		t.Fatalf("go-sdk in the build list = %q, want v1.8.0", v)
 	}
 }
+
+// A module the Perimeter's build requires that the run does not build is listed with an empty run version and is not
+// marked drift, even on the path: the run uses no version of it (decisions.md D-IM-12).
+func TestAbsentModuleListedNotDrift(t *testing.T) {
+	perimeter := ParseList("github.com/tinfoilsh/go-sev-guest v0.0.1\ngolang.org/x/net v0.60.0\n")
+	run := ParseList("golang.org/x/net v0.58.0\n")
+	got := Compare(perimeter, run, OnPath)
+	want := []Diff{
+		{Module: "github.com/tinfoilsh/go-sev-guest", Perimeter: "v0.0.1", Run: "", Drift: false},
+		{Module: "golang.org/x/net", Perimeter: "v0.60.0", Run: "v0.58.0", Drift: true},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("Compare = %+v, want %+v", got, want)
+	}
+}

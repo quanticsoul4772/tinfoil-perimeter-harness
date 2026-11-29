@@ -48,12 +48,13 @@ func ParseList(out string) map[string]string {
 	return m
 }
 
-// Compare lists every module of the Perimeter's build list whose version in the run differs, sorted by module.
+// Compare lists every module of the Perimeter's build list whose version in the run differs, sorted by module. A
+// module the run does not build is listed with an empty run version and is not drift (decisions.md D-IM-12).
 func Compare(perimeter, run map[string]string, onPath func(string) bool) []Diff {
 	var out []Diff
 	for mod, v := range perimeter {
 		if rv := run[mod]; rv != v {
-			out = append(out, Diff{Module: mod, Perimeter: v, Run: rv, Drift: onPath(mod)})
+			out = append(out, Diff{Module: mod, Perimeter: v, Run: rv, Drift: rv != "" && onPath(mod)})
 		}
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Module < out[j].Module })

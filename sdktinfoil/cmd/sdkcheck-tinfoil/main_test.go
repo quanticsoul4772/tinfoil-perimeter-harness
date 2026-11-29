@@ -162,6 +162,12 @@ func TestRun(t *testing.T) {
 		t.Errorf("%d records, want %d (85 calls x 2 credential variants x 2 configs, and 5 not covered)", len(recs), n)
 	}
 
+	// The build list compared is cmd/perimeter's, the module that builds the perimeter program (decisions.md D-IM-12):
+	// tinfoil-go is in it and not in the Tinfoil SDK group's build, so it is listed without a run version and not
+	// marked drift.
+	if !strings.Contains(sum, "| github.com/tinfoilsh/tinfoil-go | v0.17.0-rc.3.0.20261022181158-836693177e53 |  | no |") {
+		t.Errorf("summary does not list cmd/perimeter's tinfoil-go as absent from the run and not drift:\n%s", sum)
+	}
 	for _, line := range []string{"- Perimeter commit: ", "- Commit mismatch: ", "## Build-list differences",
 		"## By connection config", "| SC-002 | 8 of 8 operations with an SDK call judged, 5 of 5 without one reported not covered | pass |",
 		"| SC-013 |"} {

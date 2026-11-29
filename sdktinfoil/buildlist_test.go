@@ -30,3 +30,22 @@ func TestOpenAIGoVersionInTinfoilWorkspace(t *testing.T) {
 		t.Fatalf("go list -m github.com/openai/openai-go/v3 = %q, want %q", got, want)
 	}
 }
+
+// The Tinfoil SDK group builds the golang.org/x/net version cmd/perimeter at f3cbf08 builds with (v0.60.0), so the
+// capture path runs the Perimeter's own version (decisions.md D-IM-12).
+func TestXNetMatchesPerimeterBuild(t *testing.T) {
+	work, err := filepath.Abs(filepath.Join("..", ".scratch", "go.work.003-tinfoil"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	gobin := filepath.Join(runtime.GOROOT(), "bin", "go")
+	cmd := exec.Command(gobin, "list", "-m", "golang.org/x/net")
+	cmd.Env = append(os.Environ(), "GOWORK="+work)
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("go list -m: %v\n%s", err, out)
+	}
+	if got, want := strings.TrimSpace(string(out)), "golang.org/x/net v0.60.0"; got != want {
+		t.Fatalf("go list -m golang.org/x/net = %q, want %q", got, want)
+	}
+}

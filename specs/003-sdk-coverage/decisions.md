@@ -646,3 +646,22 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   args.go builds each call's params afresh per call (upload readers are read once) and fills every required field;
   no call is not run. Quickstart scenario 1 rerun (`out/g10`, `.scratch/g10-run.txt`): 28 pass, 2 fail (the same
   BetaResponseInputTokenService.Count `?beta=true` finding), 310 not_judged, 5 not_covered, 345 records valid, exit 1.
+
+### D-IM-12
+- Phase: after GOAL 9 (FR-022 drift check, side-agent note) | Tool: mcp__parallax__decide
+- Question: which Perimeter build list is "the Perimeter's own build" for FR-022, and how is a module absent from the
+  run treated? sdkcheck-tinfoil compared the checkout root module's list (19 modules): 2 differences, 0 drift.
+- Evidence (`.scratch/g10-drift-compare.txt`): cmd/perimeter, the module that builds the perimeter program, lists 477
+  modules; against the Tinfoil SDK run, 420 differences, 4 on path: golang.org/x/net Perimeter v0.60.0, run v0.58.0;
+  github.com/tinfoilsh/encrypted-http-body-protocol, go-sev-guest and tinfoil-go absent from the run (attestation code
+  the group does not build, D-AN-01).
+- Options: A cmd/perimeter's list, an on-path module absent from the run is drift (4 drift, exit 1); B cmd/perimeter's
+  list, drift only for on-path modules the run builds at another version, absent modules listed (x/net drift, exit
+  1); C as B, and sdktinfoil/go.mod requires golang.org/x/net v0.60.0 so the run builds the Perimeter's x/net; D keep
+  the checkout root's list
+- Scores: A 30, B 72, C 85, D 5 (confidence 0.57) | Lead: 13
+- Result: C. Test first: `TestAbsentModuleListedNotDrift` (sdkcore/drift), `TestXNetMatchesPerimeterBuild`
+  (sdktinfoil) and the TestRun build-list assertion (tinfoil-go listed absent, not drift) failed before
+  (`.scratch/g10-drift-testfirst.txt`) and pass after (`.scratch/g10-drift-after.txt`). Quickstart scenario 1 rerun
+  (`out/g10b`, `.scratch/g10b-run.txt`): 419 build-list differences listed, 0 drift (x/net equal; the 3 tinfoilsh
+  attestation modules listed without a run version); 28 pass, 2 fail (the beta input-tokens finding); exit 1.

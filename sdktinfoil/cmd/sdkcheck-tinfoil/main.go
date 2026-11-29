@@ -111,7 +111,8 @@ func perimeterCommit(dir string) (string, error) {
 	return strings.TrimSpace(string(out)), nil
 }
 
-// buildList compares the Perimeter's own build list with the run's (spec FR-022; decisions.md D-PL-06).
+// buildList compares the Perimeter's own build list, that of cmd/perimeter, the module that builds the perimeter
+// program, with the run's (spec FR-022; decisions.md D-PL-06, D-IM-12).
 func buildList(perimeter string) ([]drift.Diff, error) {
 	gobin := filepath.Join(runtime.GOROOT(), "bin", "go")
 	work := os.Getenv("GOWORK")
@@ -122,7 +123,7 @@ func buildList(perimeter string) ([]drift.Diff, error) {
 		}
 		work = w
 	}
-	theirs, err := drift.BuildList(gobin, perimeter, "off")
+	theirs, err := drift.BuildList(gobin, filepath.Join(perimeter, "cmd", "perimeter"), "off")
 	if err != nil {
 		return nil, fmt.Errorf("Perimeter build list: %w", err)
 	}
