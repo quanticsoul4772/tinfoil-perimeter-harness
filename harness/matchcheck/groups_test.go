@@ -636,3 +636,47 @@ func TestViolateNullField(t *testing.T) {
 		}())
 	}
 }
+
+// F-G1-22 field rule: when a preset's first GraphQL operation has no named field, a later operation with
+// a named field still gets the field-mismatch row.
+func TestGraphQLFieldRowFromLaterOperation(t *testing.T) {
+	_, ch := loaded(t)
+	if err := ch.AddFixtures(); err != nil {
+		t.Fatal(err)
+	}
+	fix, err := oracle.ExtractShipped(fixtureSub(t))
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows, err := ViolationRows(only(fix, "test_graphql_fields"), ch)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, r := range rows {
+		found = found || (r.FindingID == "F-G1-22" && r.OperationID == "named-field" && strings.Contains(string(r.Request), "harness_field"))
+	}
+	if !found {
+		t.Error("no field-mismatch row for the later named-field operation")
+		for _, r := range rows {
+			if r.Preset == "test_graphql_fields" {
+				t.Logf("row %s %s %s", r.ID, r.NotRun, r.Request)
+			}
+		}
+	}
+}
+
+// F-G1-05 present: the violating body is the conforming body with the first present pointer removed, so
+// the other required values stay.
+func TestViolatePresentKeepsConformingBody(t *testing.T) {
+	d := fullDef{opDef: opDef{Body: "json", Present: []string{"/p1", "/p2"}}}
+	req, ok := violatePresent(&Req{Method: "POST", URL: "https://x.test/v1", Body: []byte(`{"sel":"v","p1":"x","p2":"y"}`)}, d)
+	if !ok {
+		t.Fatal("no violation")
+	}
+	var got map[string]any
+	json.Unmarshal(req.Body, &got)
+	if _, has := got["p1"]; has || got["sel"] != "v" || got["p2"] != "y" {
+		t.Errorf("body %s, want sel and p2 kept and p1 removed", req.Body)
+	}
+}

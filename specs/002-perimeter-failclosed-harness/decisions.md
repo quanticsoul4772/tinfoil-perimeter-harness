@@ -567,3 +567,10 @@ Decisions given in the goal text as made by parallax decide before the run start
   - T050: the F-G1-02/F-G1-05/F-G1-22 loops already try later operations until one yields a row; T046 records the rest. A test checks that every preset with capture patterns has an F-G1-02 row.
 - T046's not_run rows first showed 45 presets with capture patterns and 10 with field matchers that had never been tested. Two builder gaps caused them, both fixed test first: exclusion patterns (`[^m].*|m(?:|[^e].*|e.+)` rejects only `me`) now yield their excluded literal as a violating value; fields required absent (`null`) are violated by sending them. All 55 rows then built and passed.
 - violations.json: 957 rows. Run `out/t6-run`: 65,839 records, pass 65,663, fail 3 (gitlab backslash paths), not_run 173; 0 schema-invalid. Inventory `out/t5-inventory`: 182 presets, 178 compared, 4 not_run; FR-015 106 = 106.
+
+### Converge round 6 (matcher half)
+- `mcp__parallax__grounded_verify`, matcher half, after commit e420792: refuted, 3 findings.
+  - T028 F-G1-05 (fixed, test first): the missing-present body is the conforming body with the first present pointer removed; before, it was rebuilt from the field matchers alone, dropping required selector values.
+  - T028/T050 F-G1-22 (fixed, test first): the field-mismatch rows are tracked apart from the kind and decode rows, so a later operation with a named field gets them when the first GraphQL operation has field `*`; the not_run rows cover a preset with no such row. Test fixture `matchcheck/fixtures/test_graphql_fields.json` (first operation field `*`, second `items`). No shipped preset has this order today (checked: 1,703 named, 7 `fields` lists, 7 `*`).
+  - T026 (not changed): the value `1` the builder sends for a query or header matcher is used only for presence matchers (`true`: 113 query, 14 header matchers; no other non-string value exists). A presence matcher needs some value for a conforming request; spec.md:217 parks only the matcher rules beyond the values a conforming request supplies (P-02).
+- Run `out/t7-run`: 65,839 records, pass 65,663, fail 3, not_run 173; 0 schema-invalid.

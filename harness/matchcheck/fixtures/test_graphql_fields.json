@@ -1,0 +1,4 @@
+{"title":"Harness GraphQL fields (F-G1-22)","catalog":{"group":"api","connection":{"http":{"hosts":["api.harness.test"]}}},
+"http":{"operations":{
+"any-field":{"action":"q.any","effects":["read"],"method":"POST","origin":"https://api.harness.test","path":"/graphql-any","body":"graphql","graphql":{"operation":"query","field":"*"},"scope":{}},
+"named-field":{"action":"q.items","effects":["read"],"method":"POST","origin":"https://api.harness.test","path":"/graphql-items","body":"graphql","graphql":{"operation":"query","field":"items"},"scope":{}}}}}

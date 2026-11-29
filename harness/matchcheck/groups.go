@@ -322,12 +322,15 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 			if d.GraphQL != nil && uses["F-G1-22"] == "" {
 				uses["F-G1-22"] = op.ID
 			}
+			if d.GraphQL != nil && d.GraphQL.Field != "" && d.GraphQL.Field != "*" && uses["F-G1-22-field"] == "" {
+				uses["F-G1-22-field"] = op.ID
+			}
 		}
-		for _, key := range []string{"F-G1-02", "F-G1-05", "F-G1-05-present", "F-G1-22"} {
+		for _, key := range []string{"F-G1-02", "F-G1-05", "F-G1-05-present", "F-G1-22", "F-G1-22-field"} {
 			if uses[key] == "" || did[key] {
 				continue
 			}
-			finding := strings.TrimSuffix(key, "-present")
+			finding := strings.TrimSuffix(strings.TrimSuffix(key, "-present"), "-field")
 			rows = append(rows, oracle.Expectation{ID: fmt.Sprintf("%s/%s/%s/%d/not-run", finding, p.Name, uses[key], len(rows)),
 				FindingID: finding, Preset: p.Name, OperationID: uses[key], Case: "violating", ExpectedVerdict: "not_matched",
 				Group: "default", OpenQuestion: violationQuestions[finding], NotRun: reason})
@@ -540,8 +543,12 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 				bad := *b.req
 				bad.Body = []byte(`{"query":"{"}`)
 				add(p.Name, b.op.ID, "F-G1-22", "refused", &bad)
-				// A second top-level field against an operation with a single named field.
-				if d.GraphQL.Field != "" && d.GraphQL.Field != "*" {
+				did["F-G1-22"] = true
+			}
+			// F-G1-22 field rule, on the first operation with a single named field (it may be a later one):
+			// a second top-level field, or a single field with another name, does not match.
+			if !did["F-G1-22-field"] && d.GraphQL != nil && d.GraphQL.Field != "" && d.GraphQL.Field != "*" {
+				{
 					same := cmpOr(d.GraphQL.Operation, "query")
 					two := *b.req
 					two.Body, _ = json.Marshal(map[string]string{"query": fmt.Sprintf("%s { %s harness_other }", same, d.GraphQL.Field)})
@@ -551,7 +558,7 @@ func ViolationRows(cat oracle.Catalog, ch *Checker) ([]oracle.Expectation, error
 					one.Body, _ = json.Marshal(map[string]string{"query": fmt.Sprintf("%s { harness_field }", same)})
 					add(p.Name, b.op.ID, "F-G1-22", "not_matched", &one)
 				}
-				did["F-G1-22"] = true
+				did["F-G1-22-field"] = true
 			}
 		}
 		notRunFeatures(p, did, "harness: no violating request could be built from the preset's buildable operations")
@@ -651,21 +658,36 @@ func violateFields(r *Req, d fullDef) (*Req, bool) {
 
 // violatePresent returns the request with the operation's first present pointer missing (F-G1-05).
 func violatePresent(r *Req, d fullDef) (*Req, bool) {
-	if len(d.Present) > 0 {
-		out := *r
-		fresh := map[string]any{}
-		for at, v := range d.Fields {
-			if v != nil {
-				setPointer(fresh, at, v)
-			}
-		}
-		for _, at := range d.Present[1:] {
-			setPointer(fresh, at, "harness")
-		}
-		out.Body, _ = json.Marshal(fresh)
-		return &out, true
+	if len(d.Present) == 0 {
+		return nil, false
 	}
-	return nil, false
+	var obj map[string]any
+	if json.Unmarshal(r.Body, &obj) != nil {
+		obj = map[string]any{}
+	}
+	// The conforming body keeps its other required values (BuildConforming sets every present pointer);
+	// only the first present pointer is removed.
+	deletePointer(obj, d.Present[0])
+	out := *r
+	out.Body, _ = json.Marshal(obj)
+	return &out, true
+}
+
+// deletePointer removes the member a JSON pointer names from nested objects, if present.
+func deletePointer(obj map[string]any, pointer string) {
+	parts := strings.Split(strings.TrimPrefix(pointer, "/"), "/")
+	for i, part := range parts {
+		part = strings.ReplaceAll(strings.ReplaceAll(part, "~1", "/"), "~0", "~")
+		if i == len(parts)-1 {
+			delete(obj, part)
+			return
+		}
+		next, ok := obj[part].(map[string]any)
+		if !ok {
+			return
+		}
+		obj = next
+	}
 }
 
 func hasObjectBodySelector(scope map[string]json.RawMessage) bool {
