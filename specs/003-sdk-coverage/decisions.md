@@ -262,3 +262,15 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   in tasks.md Requirement Coverage), plus `mcp__parallax__grounded_verify` on spec.md, plan.md and tasks.md with the
   constitution: supported, confidence 1, 3 passes, 0 findings.
 - Findings: 0 CRITICAL, 0 HIGH, 0 MEDIUM, 1 LOW (L1, left as is).
+
+### D-ST-01
+- Phase: status (goal item 11 objection) | Tool: mcp__parallax__decide
+- Question: status.md holds an earlier phase table (after analyze run 3, all pass) and a final table (after run 5,
+  all pass, superseding the earlier one); the goal hook objects that the earlier table remains, and CLAUDE.md says
+  append only to status.md.
+- Options: A keep status.md as is; B rewrite it to hold only the final table, breaking the append-only rule; C append
+  a third identical table
+- Scores: A 72, B 22, C 28 (confidence 0.72) | Lead: 44
+- Result: A. Spec-kit artifacts (goal item 6) were written by the agent while each command ran, as the commands'
+  SKILL.md instructions direct (specify line 144, plan lines 68-69, checklist line 146, tasks line 79, constitution
+  line 129); no alternative production path exists.
