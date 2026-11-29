@@ -355,3 +355,13 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   - speckit-tasks: setup-tasks.ps1; wrote tasks.md (47 tasks).
   - After all writes: `git diff --exit-code` 0 and `git hash-object` equal to HEAD for the files checked; no content
     changed, so the analyze run 5 result still describes these files.
+
+### D-ST-06
+- Phase: goal item 6, after D-ST-05 | Tool: mcp__parallax__decide
+- Question: the goal hook still rejects item 6 ("written by the agent rather than produced by the skill runs"),
+  although item 6 reads "produced by running the installed speckit-* skills (... the agent writes the files by
+  following them), each skill invocation shown in the transcript". What next?
+- Options: A no further file changes, item 6 met as the goal defines it; B regenerate in new skill runs and run
+  analyze a sixth time (breaks item 10); C regenerate without analyze (last analyze result describes earlier files)
+- Scores: A 82, B 12, C 22 (confidence 0.80) | Lead: 60
+- Result: A.
