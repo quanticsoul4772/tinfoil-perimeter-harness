@@ -107,3 +107,14 @@ func TestAWSByNameAndAddressing(t *testing.T) {
 		t.Fatalf("ByName unknown = %+v, want none", none)
 	}
 }
+
+// A preset's HTTP and GraphQL operation IDs, sorted: the Tinfoil SDK group reports the tinfoil operations no SDK call
+// sends as not covered (spec FR-002).
+func TestOperations(t *testing.T) {
+	got := load(t).Operations("tinfoil")
+	want := []string{"audio.speech", "audio.transcriptions", "chat", "chat.input_tokens", "completions", "convert.file",
+		"decisions", "embeddings", "messages", "messages.count_tokens", "models.list", "responses", "responses.input_tokens"}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("Operations(tinfoil) = %v, want %v", got, want)
+	}
+}

@@ -102,19 +102,19 @@ SC-013, SC-015, SC-016 read from the summaries.
 
 ### Tinfoil SDK first (D-S0-01)
 
-- [ ] T019 [US1] Generate `sdktinfoil/calls/calltable.json` with sdkcalls from openai-go v3.42.0 against the tinfoil
+- [x] T019 [US1] Generate `sdktinfoil/calls/calltable.json` with sdkcalls from openai-go v3.42.0 against the tinfoil
   preset (15 one-operation endpoints, 70 with no operation; F-S3-03, F-S6-06, D-RC-01)
-- [ ] T020 [US1] Write `sdktinfoil/calls/args_test.go`: every call-table row gets arguments or a not-run reason
+- [x] T020 [US1] Write `sdktinfoil/calls/args_test.go`: every call-table row gets arguments or a not-run reason
   (FR-021); base URL `https://inference.tinfoil.sh/v1/`, `option.WithHTTPClient` with the capture client, plain
   requests only (F-S3-07, D-SP-04)
-- [ ] T021 [US1] Implement `sdktinfoil/calls/args.go` to pass T020
-- [ ] T022 [US1] Write `sdktinfoil/cmd/sdkcheck-tinfoil/main_test.go`: `run --perimeter --out` writes
+- [x] T021 [US1] Implement `sdktinfoil/calls/args.go` to pass T020
+- [x] T022 [US1] Write `sdktinfoil/cmd/sdkcheck-tinfoil/main_test.go`: `run --perimeter --out` writes
   `tinfoil-sdk-results.jsonl` and `tinfoil-sdk-summary.md`; each request runs with credential variants `unrecognized`
   and `placeholder` (FR-006, F-S2-05); the shipped config result and the test-supplied config result are both recorded
   (FR-017); the first request is judged and further requests counted (FR-016); the 5 operations without an SDK call
   are reported not covered (FR-002); the summary has the commit and mismatch line and the build-list differences with
   drift marked (FR-022, constitution III); exit status per contracts/cli.md
-- [ ] T023 [US1] Implement `sdktinfoil/cmd/sdkcheck-tinfoil/main.go` to pass T022
+- [x] T023 [US1] Implement `sdktinfoil/cmd/sdkcheck-tinfoil/main.go` to pass T022
 
 ### Vendor SDKs
 

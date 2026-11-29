@@ -297,3 +297,13 @@ func satisfied(o op, r Request) (int, bool) {
 	}
 	return count, true
 }
+
+// Operations returns the preset's HTTP and GraphQL operation IDs, sorted.
+func (c *Catalog) Operations(preset string) []string {
+	var ids []string
+	for _, o := range c.presets[preset] {
+		ids = append(ids, o.ID)
+	}
+	sort.Strings(ids)
+	return ids
+}

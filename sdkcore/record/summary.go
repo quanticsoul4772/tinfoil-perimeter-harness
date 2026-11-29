@@ -15,6 +15,14 @@ type Summary struct {
 	Duration           string
 	Unserved           []string     // dials no connection served (spec SC-008)
 	BuildList          []drift.Diff // build-list differences (spec FR-022)
+	Checks             []Check      // the command's success-criterion checks (data-model.md Summary)
+}
+
+// Check is one success-criterion check of a run.
+type Check struct {
+	Name string // the criterion, for example SC-002
+	Text string // what was counted
+	Pass bool
 }
 
 var outcomes = []string{"pass", "fail", "not_judged", "not_run", "not_covered"}
@@ -47,6 +55,7 @@ func table(title, key string, groups map[string]counts) string {
 func (s Summary) render(prefix string, records []Record) string {
 	byGroup := map[string]counts{}
 	bySubject := map[string]counts{}
+	byConfig := map[string]counts{}
 	notRun := map[string]int{}
 	for _, r := range records {
 		if byGroup[r.Group] == nil {
@@ -64,6 +73,12 @@ func (s Summary) render(prefix string, records []Record) string {
 			bySubject[subject] = counts{}
 		}
 		bySubject[subject][r.Outcome]++
+		if r.ConnectionConfig != "" {
+			if byConfig[r.ConnectionConfig] == nil {
+				byConfig[r.ConnectionConfig] = counts{}
+			}
+			byConfig[r.ConnectionConfig][r.Outcome]++
+		}
 		if r.sdkCall() && r.Outcome == "not_run" {
 			notRun[r.SDKModule]++
 		}
@@ -94,6 +109,19 @@ func (s Summary) render(prefix string, records []Record) string {
 	fmt.Fprintf(&b, "- Unserved dials: %s\n", orNone(strings.Join(s.Unserved, ", ")))
 	b.WriteString(table("By group", "Group", byGroup))
 	b.WriteString(table("By SDK or preset", "SDK or preset", bySubject))
+	if len(byConfig) > 0 {
+		b.WriteString(table("By connection config", "Connection config", byConfig))
+	}
+	if len(s.Checks) > 0 {
+		b.WriteString("\n## Checks\n\n| Check | Counted | Result |\n|---|---|---|\n")
+		for _, c := range s.Checks {
+			result := "fail"
+			if c.Pass {
+				result = "pass"
+			}
+			fmt.Fprintf(&b, "| %s | %s | %s |\n", c.Name, c.Text, result)
+		}
+	}
 	b.WriteString("\n## Build-list differences\n\n")
 	if len(s.BuildList) == 0 {
 		b.WriteString("none\n")

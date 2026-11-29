@@ -175,3 +175,36 @@ func TestMismatchLine(t *testing.T) {
 		t.Fatalf("summary lacks the mismatch line:\n%s", sum)
 	}
 }
+
+// The summary counts SDK call results per connection config, so results under a test-supplied config are shown as
+// such (spec SC-013), and lists the command's checks with their result (spec SC-002; data-model.md Summary).
+func TestConnectionConfigTableAndChecks(t *testing.T) {
+	w, dir := newWriter(t, PrefixTinfoilSDK)
+	r := sdkRecord()
+	r.Group = "tinfoil-sdk"
+	shipped := r
+	shipped.Outcome, shipped.Reason = "not_judged", "the shipped config serves none of the SDK's hosts (FR-017)"
+	supplied := r
+	supplied.ConnectionConfig = "test-supplied"
+	for _, rec := range []Record{shipped, supplied} {
+		if err := w.Write(rec); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := w.Close(Summary{ExpectationsCommit: commit, PerimeterCommit: commit,
+		Checks: []Check{{Name: "SC-002", Text: "8 of 8 operations with an SDK call judged", Pass: true}}}); err != nil {
+		t.Fatal(err)
+	}
+	sum, _ := os.ReadFile(filepath.Join(dir, "tinfoil-sdk-summary.md"))
+	for _, want := range []string{
+		"## By connection config",
+		"| shipped | 0 | 0 | 1 | 0 | 0 |",
+		"| test-supplied | 1 | 0 | 0 | 0 | 0 |",
+		"## Checks",
+		"| SC-002 | 8 of 8 operations with an SDK call judged | pass |",
+	} {
+		if !strings.Contains(string(sum), want) {
+			t.Errorf("summary lacks %q:\n%s", want, sum)
+		}
+	}
+}

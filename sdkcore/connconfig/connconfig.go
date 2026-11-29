@@ -100,3 +100,20 @@ func ForHosts(preset string, hosts []string) ([]Config, error) {
 	}
 	return []Config{shipped, supplied}, nil
 }
+
+// Supplied returns a test-supplied config for preset given in full; it fails when the Perimeter rejects it.
+func Supplied(preset string, raw json.RawMessage) (Config, error) {
+	shipped, err := ShippedConfig(preset)
+	if err != nil {
+		return Config{}, err
+	}
+	c := Config{Preset: preset, Kind: TestSupplied, Raw: raw, raw: shipped.raw}
+	a, err := capture.NewAuthority()
+	if err != nil {
+		return Config{}, err
+	}
+	if _, err := c.Open(a); err != nil {
+		return Config{}, fmt.Errorf("%s test-supplied config: %w", preset, err)
+	}
+	return c, nil
+}

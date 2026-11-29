@@ -44,3 +44,24 @@ func TestShippedConfigServingHostIsUsedAlone(t *testing.T) {
 		t.Fatalf("shipped openai config serves api.openai.com = %v, %v; want true", ok, err)
 	}
 }
+
+// A test-supplied config given in full: the Tinfoil SDK group uses connector/tinfoil's own credential slot
+// (decisions.md D-IM-09), so the credential placeholder variant is bound the way the Perimeter's tinfoil connection
+// binds it (spec FR-006, FR-017).
+func TestSuppliedConfig(t *testing.T) {
+	raw := []byte(`{"slots":[{"value":"TINFOIL_API_KEY","origin":"https://inference.tinfoil.sh","path":"/v1",` +
+		`"header":"Authorization","prefix":"Bearer "}]}`)
+	c, err := Supplied("tinfoil", raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.Kind != TestSupplied || c.Preset != "tinfoil" || string(c.Raw) != string(raw) {
+		t.Fatalf("config = %+v, want test-supplied tinfoil with the given raw config", c)
+	}
+	if ok, err := c.Serves("inference.tinfoil.sh"); err != nil || !ok {
+		t.Fatalf("serves inference.tinfoil.sh = %v, %v; want true", ok, err)
+	}
+	if _, err := Supplied("tinfoil", []byte(`{"slots":[{"value":"","origin":"https://x"}]}`)); err == nil {
+		t.Fatal("a config the Perimeter rejects was accepted")
+	}
+}

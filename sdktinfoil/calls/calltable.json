@@ -1,0 +1,941 @@
+{
+  "sdk": "tinfoil",
+  "endpoints": 85,
+  "one_operation": 15,
+  "rows": [
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/audio/speech",
+      "source": "audiospeech.go:44",
+      "sdk_method": "AudioSpeechService.New",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "audio.speech",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/audio/transcriptions",
+      "source": "audiotranscription.go:52",
+      "sdk_method": "AudioTranscriptionService.New",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "audio.transcriptions",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/audio/transcriptions",
+      "source": "audiotranscription.go:71",
+      "sdk_method": "AudioTranscriptionService.NewStreaming",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "audio.transcriptions",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/responses",
+      "source": "betaresponse.go:65",
+      "sdk_method": "BetaResponseService.New",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "responses",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/responses",
+      "source": "betaresponse.go:92",
+      "sdk_method": "BetaResponseService.NewStreaming",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "responses",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/responses/input_tokens",
+      "source": "betaresponseinputtoken.go:48",
+      "sdk_method": "BetaResponseInputTokenService.Count",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "responses.input_tokens",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/chat/completions",
+      "source": "chatcompletion.go:74",
+      "sdk_method": "ChatCompletionService.New",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "chat",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/chat/completions",
+      "source": "chatcompletion.go:107",
+      "sdk_method": "ChatCompletionService.NewStreaming",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "chat",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/completions",
+      "source": "completion.go:48",
+      "sdk_method": "CompletionService.New",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "completions",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/completions",
+      "source": "completion.go:65",
+      "sdk_method": "CompletionService.NewStreaming",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "completions",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/embeddings",
+      "source": "embedding.go:44",
+      "sdk_method": "EmbeddingService.New",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "embeddings",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/models",
+      "source": "model.go:61",
+      "sdk_method": "ModelService.List",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "models.list",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/responses/input_tokens",
+      "source": "responses/inputtoken.go:45",
+      "sdk_method": "InputTokenService.Count",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "responses.input_tokens",
+      "effects": [
+        "read"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/responses",
+      "source": "responses/response.go:63",
+      "sdk_method": "ResponseService.New",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "responses",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/responses",
+      "source": "responses/response.go:87",
+      "sdk_method": "ResponseService.NewStreaming",
+      "preset": "tinfoil",
+      "match": "one",
+      "send": "full",
+      "operation_id": "responses",
+      "effects": [
+        "generate",
+        "pay",
+        "send"
+      ]
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/organization/admin_api_keys",
+      "source": "adminorganizationadminapikey.go:45",
+      "sdk_method": "AdminOrganizationAdminAPIKeyService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/admin_api_keys",
+      "source": "adminorganizationadminapikey.go:69",
+      "sdk_method": "AdminOrganizationAdminAPIKeyService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/audit_logs",
+      "source": "adminorganizationauditlog.go:47",
+      "sdk_method": "AdminOrganizationAuditLogService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/organization/certificates",
+      "source": "adminorganizationcertificate.go:48",
+      "sdk_method": "AdminOrganizationCertificateService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/certificates",
+      "source": "adminorganizationcertificate.go:87",
+      "sdk_method": "AdminOrganizationCertificateService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/organization/certificates/activate",
+      "source": "adminorganizationcertificate.go:128",
+      "sdk_method": "AdminOrganizationCertificateService.Activate",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/organization/certificates/deactivate",
+      "source": "adminorganizationcertificate.go:156",
+      "sdk_method": "AdminOrganizationCertificateService.Deactivate",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/data_retention",
+      "source": "adminorganizationdataretention.go:41",
+      "sdk_method": "AdminOrganizationDataRetentionService.Get",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/organization/data_retention",
+      "source": "adminorganizationdataretention.go:50",
+      "sdk_method": "AdminOrganizationDataRetentionService.Update",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/organization/groups",
+      "source": "adminorganizationgroup.go:49",
+      "sdk_method": "AdminOrganizationGroupService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/groups",
+      "source": "adminorganizationgroup.go:86",
+      "sdk_method": "AdminOrganizationGroupService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/organization/invites",
+      "source": "adminorganizationinvite.go:46",
+      "sdk_method": "AdminOrganizationInviteService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/invites",
+      "source": "adminorganizationinvite.go:70",
+      "sdk_method": "AdminOrganizationInviteService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/organization/projects",
+      "source": "adminorganizationproject.go:68",
+      "sdk_method": "AdminOrganizationProjectService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/projects",
+      "source": "adminorganizationproject.go:105",
+      "sdk_method": "AdminOrganizationProjectService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/organization/roles",
+      "source": "adminorganizationrole.go:45",
+      "sdk_method": "AdminOrganizationRoleService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/roles",
+      "source": "adminorganizationrole.go:82",
+      "sdk_method": "AdminOrganizationRoleService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/organization/spend_alerts",
+      "source": "adminorganizationspendalert.go:45",
+      "sdk_method": "AdminOrganizationSpendAlertService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/spend_alerts",
+      "source": "adminorganizationspendalert.go:82",
+      "sdk_method": "AdminOrganizationSpendAlertService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/usage/audio_speeches",
+      "source": "adminorganizationusage.go:44",
+      "sdk_method": "AdminOrganizationUsageService.AudioSpeeches",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/usage/audio_transcriptions",
+      "source": "adminorganizationusage.go:53",
+      "sdk_method": "AdminOrganizationUsageService.AudioTranscriptions",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/usage/code_interpreter_sessions",
+      "source": "adminorganizationusage.go:62",
+      "sdk_method": "AdminOrganizationUsageService.CodeInterpreterSessions",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/usage/completions",
+      "source": "adminorganizationusage.go:71",
+      "sdk_method": "AdminOrganizationUsageService.Completions",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/costs",
+      "source": "adminorganizationusage.go:80",
+      "sdk_method": "AdminOrganizationUsageService.Costs",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/usage/embeddings",
+      "source": "adminorganizationusage.go:89",
+      "sdk_method": "AdminOrganizationUsageService.Embeddings",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/usage/file_search_calls",
+      "source": "adminorganizationusage.go:98",
+      "sdk_method": "AdminOrganizationUsageService.FileSearchCalls",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/usage/images",
+      "source": "adminorganizationusage.go:107",
+      "sdk_method": "AdminOrganizationUsageService.Images",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/usage/moderations",
+      "source": "adminorganizationusage.go:116",
+      "sdk_method": "AdminOrganizationUsageService.Moderations",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/usage/vector_stores",
+      "source": "adminorganizationusage.go:125",
+      "sdk_method": "AdminOrganizationUsageService.VectorStores",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/usage/web_search_calls",
+      "source": "adminorganizationusage.go:134",
+      "sdk_method": "AdminOrganizationUsageService.WebSearchCalls",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/organization/users",
+      "source": "adminorganizationuser.go:75",
+      "sdk_method": "AdminOrganizationUserService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/audio/translations",
+      "source": "audiotranslation.go:46",
+      "sdk_method": "AudioTranslationService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/batches",
+      "source": "batch.go:48",
+      "sdk_method": "BatchService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/batches",
+      "source": "batch.go:72",
+      "sdk_method": "BatchService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/assistants",
+      "source": "betaassistant.go:52",
+      "sdk_method": "BetaAssistantService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/assistants",
+      "source": "betaassistant.go:97",
+      "sdk_method": "BetaAssistantService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/chatkit/sessions",
+      "source": "betachatkitsession.go:41",
+      "sdk_method": "BetaChatKitSessionService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/chatkit/threads",
+      "source": "betachatkitthread.go:62",
+      "sdk_method": "BetaChatKitThreadService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/responses/compact",
+      "source": "betaresponse.go:181",
+      "sdk_method": "BetaResponseService.Compact",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/threads",
+      "source": "betathread.go:62",
+      "sdk_method": "BetaThreadService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/threads/runs",
+      "source": "betathread.go:122",
+      "sdk_method": "BetaThreadService.NewAndRun",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/threads/runs",
+      "source": "betathread.go:139",
+      "sdk_method": "BetaThreadService.NewAndRunStreaming",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/chat/completions",
+      "source": "chatcompletion.go:148",
+      "sdk_method": "ChatCompletionService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/containers",
+      "source": "container.go:47",
+      "sdk_method": "ContainerService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/containers",
+      "source": "container.go:71",
+      "sdk_method": "ContainerService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/conversations",
+      "source": "conversations/conversation.go:50",
+      "sdk_method": "ConversationService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/files",
+      "source": "file.go:78",
+      "sdk_method": "FileService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/files",
+      "source": "file.go:102",
+      "sdk_method": "FileService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/fine_tuning/alpha/graders/run",
+      "source": "finetuningalphagrader.go:43",
+      "sdk_method": "FineTuningAlphaGraderService.Run",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/fine_tuning/alpha/graders/validate",
+      "source": "finetuningalphagrader.go:52",
+      "sdk_method": "FineTuningAlphaGraderService.Validate",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/fine_tuning/jobs",
+      "source": "finetuningjob.go:58",
+      "sdk_method": "FineTuningJobService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/fine_tuning/jobs",
+      "source": "finetuningjob.go:84",
+      "sdk_method": "FineTuningJobService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/images/variations",
+      "source": "image.go:49",
+      "sdk_method": "ImageService.NewVariation",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/images/edits",
+      "source": "image.go:60",
+      "sdk_method": "ImageService.Edit",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/images/edits",
+      "source": "image.go:78",
+      "sdk_method": "ImageService.EditStreaming",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/images/generations",
+      "source": "image.go:88",
+      "sdk_method": "ImageService.Generate",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/images/generations",
+      "source": "image.go:103",
+      "sdk_method": "ImageService.GenerateStreaming",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/moderations",
+      "source": "moderation.go:45",
+      "sdk_method": "ModerationService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/realtime/client_secrets",
+      "source": "realtime/clientsecret.go:57",
+      "sdk_method": "ClientSecretService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/responses/compact",
+      "source": "responses/response.go:161",
+      "sdk_method": "ResponseService.Compact",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/skills",
+      "source": "skill.go:53",
+      "sdk_method": "SkillService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/skills",
+      "source": "skill.go:90",
+      "sdk_method": "SkillService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/uploads",
+      "source": "upload.go:67",
+      "sdk_method": "UploadService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/vector_stores",
+      "source": "vectorstore.go:52",
+      "sdk_method": "VectorStoreService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/vector_stores",
+      "source": "vectorstore.go:91",
+      "sdk_method": "VectorStoreService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/videos",
+      "source": "video.go:49",
+      "sdk_method": "VideoService.New",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "GET /v1/videos",
+      "source": "video.go:85",
+      "sdk_method": "VideoService.List",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/videos/characters",
+      "source": "video.go:120",
+      "sdk_method": "VideoService.NewCharacter",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/videos/edits",
+      "source": "video.go:146",
+      "sdk_method": "VideoService.Edit",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    },
+    {
+      "sdk_module": "github.com/openai/openai-go/v3",
+      "sdk_version": "v3.42.0",
+      "endpoint": "POST /v1/videos/extensions",
+      "source": "video.go:155",
+      "sdk_method": "VideoService.Extend",
+      "preset": "tinfoil",
+      "match": "none",
+      "send": "unmatched"
+    }
+  ]
+}

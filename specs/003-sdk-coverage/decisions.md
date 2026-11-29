@@ -559,3 +559,50 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
 - Scores: A 22, B 42, C 80, D 56 (confidence 0.62) | Lead: 24
 - Result: C. Until a recount goal applies it, the committed figures stand (SC-009 2,069; recount.md); T024 is not
   started before then.
+
+## Tinfoil SDK group (GOAL 8, T019-T023)
+
+### D-IM-09
+- Phase: GOAL 8 T022-T023 | Tool: mcp__parallax__decide
+- Question: the tinfoil preset's shipped HTTP connection config serves no host (the preset ships only a 'tinfoil'
+  connection), so FR-017 needs a test-supplied config serving inference.tinfoil.sh; FR-006 needs each request with an
+  unrecognized credential and with the connection's credential placeholder. Which test-supplied config and
+  placeholder?
+- Options: A a test-supplied config with connector/tinfoil's own slot (Setup.Slot: origin https://inference.tinfoil.sh,
+  path /v1, header Authorization, prefix "Bearer ", value TINFOIL_API_KEY), added to sdkcore connconfig test-first;
+  placeholder variant Placeholder(TINFOIL_API_KEY) = tfm_tinfoil_harness00 sent as the API key (cmd/perimeter
+  Placeholder form tfm_<connection>_<suffix>); B the hosts-only config of connconfig.ForHosts, placeholder variant
+  sending a tfm_ value no slot binds; C the hosts-only config, placeholder variant sending the unrecognized key
+- Scores: A 90, B 22, C 10 (confidence 0.84) | Lead: 68
+- Result: A (connconfig.Supplied; sdktinfoil/cmd/sdkcheck-tinfoil suppliedConfig).
+
+### D-IM-10
+- Phase: GOAL 8 T022-T023 | Tool: mcp__parallax__decide
+- Question: FR-017 requires the result under the shipped tinfoil config to be recorded as observed; an SDK request
+  under it dials inference.tinfoil.sh:443, which no connection serves, and contracts/cli.md makes an unserved dial
+  exit 1. How is the shipped-config result produced?
+- Options: A no dial: per row and credential variant, record the result from the Perimeter's claim rule
+  (capture.Conn.Serves, Setup.Claim), outcome not_judged with the FR-017 reason, further_requests 0; B make the call
+  under the shipped config, the unserved dial exits 1; C make the call and exempt shipped-config dials from the exit
+  rule
+- Scores: A 90, B 12, C 25 (confidence 0.83) | Lead: 65
+- Result: A.
+
+### Code changes (test first, reasons)
+- sdkcore/connconfig `Supplied(preset, raw)`: D-IM-09 needs a test-supplied config given in full, which ForHosts
+  (hosts only) cannot express. Test `TestSuppliedConfig` failed before (undefined: Supplied,
+  `.scratch/g8-connconfig-testfirst.txt`) and passes after.
+- sdkcore/record `Summary.Checks` and the "By connection config" table: the summary must state SC-002 and show results
+  under the test-supplied config as such (SC-013; data-model.md Summary). Test `TestConnectionConfigTableAndChecks`
+  failed before (unknown field Checks, `.scratch/g8-record-testfirst.txt`) and passes after.
+- sdkcore/expect `Operations(preset)`: FR-002 reports the tinfoil operations no SDK call sends; their list comes from
+  the stored catalog. Test `TestOperations` failed before (`.scratch/g8-expect-testfirst.txt`) and passes after.
+- sdktinfoil/cmd/sdkcheck-tinfoil/main_test.go: the test's `result` type redeclared `further_requests` over the
+  embedded record, so the value decoded into the outer field and the re-marshalled record lacked it; the duplicate
+  field was removed (decoding only, no assertion changed).
+
+### Finding (GOAL 8 run)
+- openai-go v3.42.0 `BetaResponseInputTokenService.Count` (betaresponseinputtoken.go:48) sends
+  `POST /v1/responses/input_tokens?beta=true`; the stored catalog's tinfoil `responses.input_tokens` operation declares
+  no `beta` param (`chat` and `responses` declare `["beta"]`), and the Perimeter matched no operation: 2 fail records
+  (both credential variants) in `out/g8/tinfoil-sdk-results.jsonl`, so the run exits 1 under contracts/cli.md.
