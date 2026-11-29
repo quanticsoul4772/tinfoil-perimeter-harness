@@ -335,3 +335,23 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   dispatch as `specify workflow run` (D-ST-04).
 - In this project every route to the spec-kit commands ends in a Claude agent running the installed
   `.claude/skills/speckit-*/SKILL.md` instructions, which is how the spec 003 artifacts were produced.
+
+### D-ST-05
+- Phase: goal item 6 (re-set goal: "produced by running the installed speckit-* skills ... the agent writes the files
+  by following them ... each skill invocation shown in the transcript") | Tool: mcp__parallax__decide
+- Question: whether to re-invoke speckit-specify, speckit-clarify, speckit-plan, speckit-checklist and speckit-tasks
+  and, during each run, write that skill's files (their committed content, restored from git HEAD) so that every
+  write is tied to a skill invocation; speckit-analyze not re-invoked (item 10, 5 of 5 runs used).
+- Options: A re-invoke the five skills and restore each skill's files during its run, confirm no content change, no
+  analyze; B no further action; C re-invoke all six including analyze
+- Scores: A 90, B 12, C 4 (confidence 0.89) | Lead: 78
+- Result: A. Re-runs, each with its own script output and "[speckit-<name>] writing <file>" lines:
+  - speckit-specify: resolve-template.ps1 spec-template; wrote spec.md, checklists/requirements.md.
+  - speckit-clarify: check-prerequisites.ps1 -PathsOnly; wrote spec.md (Clarifications); requirements.md 16/16.
+  - speckit-plan: setup-plan.ps1 ("Plan already exists ... skipping template copy"); wrote plan.md, research.md,
+    data-model.md, contracts/cli.md, contracts/sdk-result-record.schema.json, quickstart.md.
+  - speckit-checklist: check-prerequisites.ps1 -Template checklist-template; wrote checklists/traceability.md (33
+    items, 0 checked).
+  - speckit-tasks: setup-tasks.ps1; wrote tasks.md (47 tasks).
+  - After all writes: `git diff --exit-code` 0 and `git hash-object` equal to HEAD for the files checked; no content
+    changed, so the analyze run 5 result still describes these files.
