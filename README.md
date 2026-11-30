@@ -170,7 +170,7 @@ The commands write into `$OUT` (`out/` is not committed):
   [specs/003-sdk-coverage/contracts/sdk-result-record.schema.json](specs/003-sdk-coverage/contracts/sdk-result-record.schema.json).
   Each summary gives counts per group, per SDK or preset and per connection settings, the checks of the
   specification with their counts, every fail record, and the build-list differences with the Perimeter's.
-- `bin/perimeter.exe` (`failclosed`, on Windows): the Perimeter binary built from the checkout.
+- `$OUT/bin/perimeter.exe` (`failclosed`, on Windows): the Perimeter binary built from the checkout.
 
 The `sdkcheck` commands do not change `failclosed`'s files when they share the folder.
 
@@ -181,7 +181,7 @@ The `sdkcheck` commands do not change `failclosed`'s files when they share the f
 | `harness/` | `failclosed`: in-process matcher and policy checks, end-to-end cases, report writer, and the stored f3cbf08 catalog (`harness/oracle/`) |
 | `sdkcore/` | shared code for the SDK checks: call tables, the in-process capture server, expected operations from the catalog, connection settings, build-list comparison, record writer; `sdkcore/cmd/sdkcalls` generates the call tables from the pinned SDK source |
 | `sdktinfoil/` | `sdkcheck-tinfoil` and the Tinfoil SDK call table |
-| `sdkharness/` | `sdkcheck`: the vendor SDK calls (`sdk/`), the attestation stub and checks (`attest/`), the MCP checks (`mcpcheck/`) |
+| `sdkharness/` | `sdkcheck`: the vendor SDK calls (`sdkharness/sdk/`), the attestation stub and checks (`sdkharness/attest/`), the MCP checks (`sdkharness/mcpcheck/`) |
 | `scripts/` | the workspace-file scripts and the generators of the SDK argument builders |
 | `specs/` | specifications, plans, tasks, decisions and status |
 | `docs/research/` | the research the expectations cite |

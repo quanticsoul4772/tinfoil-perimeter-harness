@@ -508,3 +508,20 @@ supported, confidence 1; "What is not tested" (88-103) supported, confidence 1; 
 confidence 1. After the correction: the local-path and ID greps find nothing (`.scratch/g19-grep-2.txt`), 21 links,
 0 broken (`.scratch/g19-links-2.txt`), and the Commands section is unchanged since ec9c308, so item 5's run of it
 stands (`.scratch/g19-commands-unchanged.txt`).
+
+GOAL 19 items 2 and 4, further evidence:
+- Section order and file references: `python .scratch/g19_readme_check.py README.md` (`.scratch/g19-readme-check.txt`):
+  the introduction names the commit and what the repository tests; the headings are, in order, Results at f3cbf08,
+  Findings, What is not tested, Requirements, Commands, Output files, Repository layout, Specifications, decisions and
+  research, License, as item 2 orders them; every path-like token is a repository path that exists, an output-folder
+  path ($OUT, out/), a request or slot path, or a media type; no absolute or parent-directory path; the one external
+  URL is the Perimeter repository to clone. README.md lines naming `bin/perimeter.exe` and `sdk/`, `attest/`,
+  `mcpcheck/` changed to `$OUT/bin/perimeter.exe` and `sdkharness/sdk/`, `sdkharness/attest/`, `sdkharness/mcpcheck/`;
+  the Commands section is unchanged since ec9c308.
+- Evaluative wording: parallax grounded_verify of the whole README.md for evaluative or promotional wording:
+  supported, confidence 1.
+- failclosed per-group counts from out/g18/summary.md itself: `python .scratch/g19_summary_groups.py out/g18/summary.md`
+  (`.scratch/g19-summary-groups.txt`) sums the per-finding rows: matcher (the F-G1 rows) 65,794 records, pass 65,654,
+  fail 3, not_run 137; policy-direct (the F-G3 passes) 5; end-to-end (F-G2 not_run 34 and F-G3 not_run 5) 39; all
+  rows 65,838; equal to README.md's Results table and to `.scratch/g19-failclosed-groups.txt` from the records.
+- After these edits: local-path and ID greps find nothing, 21 links, 0 broken (`.scratch/g19-grep-3.txt`).
