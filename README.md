@@ -96,7 +96,7 @@ The tests of the two SDK commands read the Perimeter checkout from `PERIMETER_CH
 | `sdkharness/attest/`, `sdkharness/mcpcheck/` | The attestation and MCP groups |
 | `sdkharness/cmd/sdkcheck/` | The `sdkcheck` command |
 | `scripts/` | `run-all.sh` and the workspace setup scripts |
-| `docs/research/` | The findings each expectation is tied to |
+| `docs/` | Research, spec inputs and a run record (index in `docs/README.md`) |
 | `specs/` | Specifications, plans, record schemas and decisions |
 
 ## Documentation

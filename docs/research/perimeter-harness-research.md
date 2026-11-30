@@ -1,4 +1,4 @@
-# Perimeter fail-closed harness: research (Stage 1)
+# Tinfoil Perimeter Harness: research (Stage 1)
 
 Source: https://github.com/tinfoilsh/confidential-agent-monitor at `f3cbf08f2959782e496a37b97cda0b94497e4def`.
 Local read-only clone: `<perimeter-checkout>`.

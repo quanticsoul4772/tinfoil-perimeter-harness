@@ -103,7 +103,7 @@ func (w *Writer) summary(finished time.Time) string {
 	if CommitMismatch(w.run.PerimeterCommit) {
 		mismatch = "yes"
 	}
-	fmt.Fprintf(&b, "# Perimeter fail-closed harness: summary\n\n")
+	fmt.Fprintf(&b, "# Tinfoil Perimeter Harness: summary\n\n")
 	fmt.Fprintf(&b, "- Expectations commit: %s\n", w.run.ExpectationsCommit)
 	fmt.Fprintf(&b, "- Perimeter commit: %s\n", w.run.PerimeterCommit)
 	fmt.Fprintf(&b, "- Commit mismatch: %s\n", mismatch)

@@ -1,4 +1,4 @@
-# SDK coverage research for spec 003 (Perimeter fail-closed harness)
+# SDK coverage research for spec 003 (Tinfoil Perimeter Harness)
 
 Date: 2026-11-28. Sources: Perimeter checkout `<perimeter-checkout>` at
 `f3cbf08f2959782e496a37b97cda0b94497e4def` (read-only); spec 002 harness in this repository
