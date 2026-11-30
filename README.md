@@ -80,9 +80,10 @@ Also recorded:
 - 1,221 AWS requests sent with an unrecognized access key are refused at the credential slot with "this SigV4 origin
   accepts only the signature its slot places", before any operation is matched; they are recorded not judged, counted
   per preset ([findings-2.md](specs/003-sdk-coverage/findings-2.md#unrecognized-variant-refusals-one-group-not-judged)).
-- `sdkcheck` builds with golang.org/x/crypto v0.59.0 and golang.org/x/net v0.63.0, required by google.golang.org/api
-  v0.317.0 and openai-go v3.108.0, where the Perimeter's own build uses v0.57.0 and v0.60.0; the summary marks both as
-  drift on the Perimeter's path ([findings.md](specs/003-sdk-coverage/findings.md)).
+- `sdkcheck` builds with golang.org/x/crypto v0.59.0 and golang.org/x/net v0.63.0, the versions
+  google.golang.org/api v0.317.0 requires (openai-go v3.108.0 requires v0.58.0 and v0.62.0, also above the
+  Perimeter's), where the Perimeter's own build uses v0.57.0 and v0.60.0; the summary marks both as drift on the
+  Perimeter's path ([findings.md](specs/003-sdk-coverage/findings.md)).
 
 ## What is not tested
 

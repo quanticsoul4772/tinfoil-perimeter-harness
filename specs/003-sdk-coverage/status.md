@@ -496,3 +496,15 @@ add or remove it; docs/research/perimeter-harness-research.md, a byte-identical 
 it 4 times. These files are read-only under the workspace rules, and history is unchanged; publishing is not decided
 (Assumption G9), so a search of the whole repository and its history for these paths is a step before any
 publication.
+
+GOAL 19 item 4 rechecked after commit ec9c308: the Findings section, split into narrower grounded_verify calls (README
+lines 51-52 against RESULTS.md 11-32; 53-62 against findings.md 9-22, 50-56, 79-92; 63-70 against findings.md 50-66,
+79-97 and out/g18/tinfoil-sdk-summary.md 42-48; 71-76 against findings-2.md 41-70; 80-82 against findings-2.md 10-40),
+each supported at confidence 1; the drift line (83-85 against findings.md 100-108) was refuted: it said openai-go
+v3.108.0 requires x/crypto v0.59.0 and x/net v0.63.0, while findings.md gives v0.58.0 and v0.62.0 for openai-go and
+v0.59.0 and v0.63.0 for google.golang.org/api. README.md corrected; the drift line (83-86) then supported, confidence
+1; the whole Findings section (47-87) against findings.md, findings-2.md, RESULTS.md and out/g18/tinfoil-sdk-summary.md
+supported, confidence 1; "What is not tested" (88-103) supported, confidence 1; Results (19-46) unchanged, supported,
+confidence 1. After the correction: the local-path and ID greps find nothing (`.scratch/g19-grep-2.txt`), 21 links,
+0 broken (`.scratch/g19-links-2.txt`), and the Commands section is unchanged since ec9c308, so item 5's run of it
+stands (`.scratch/g19-commands-unchanged.txt`).
