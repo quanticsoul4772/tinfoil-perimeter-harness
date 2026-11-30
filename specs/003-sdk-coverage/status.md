@@ -359,3 +359,16 @@ GOAL 16 evidence added after the commit 260bad3:
   220-230, 403-418; aws/args.go 44-49), differing only in the transport: supported, confidence 1; argcheck.Recorder
   records the request unchanged (argcheck.go 24-55): supported, confidence 1. Method, host and path of both requests
   also appear in the run's own log (`.scratch/g16-scenario2-log.txt`:1766, 1878).
+- Item 4, request details from the run's records (D-IM-33): each credential-slot refusal record's reason now names its
+  first request as the run sent it. `TestSlotRefusal` failed before for 1,223 records (`.scratch/g16-req-testfirst.txt`)
+  and passes after (`.scratch/g16-req-after.txt`). Scenario 2 rerun into out/g16 after this change: sdkcheck-tinfoil
+  345 records exit 1, sdkcheck 6,431 records exit 1 (`.scratch/g16-scenario2.txt`); every sdk-summary.md check passes
+  with the same counts as above (D-IM-32 1,221, per-preset sum 1,221; 180 fail records). The two placeholder-variant
+  records in out/g16/sdk-results.jsonl (`.scratch/g16-count.txt`): s3 Client.ListBuckets "first request: GET
+  example.com/, Content-Type none, X-Amz-Content-Sha256 e3b0c442...b855"; aws_bedrock
+  Client.InvokeModelWithBidirectionalStream "first request: POST
+  bedrock-runtime.us-east-1.amazonaws.com/model/harness-ModelId-v/invoke-with-bidirectional-stream, Content-Type none,
+  X-Amz-Content-Sha256 STREAMING-AWS4-HMAC-SHA256-EVENTS". parallax grounded_verify of findings-2.md against
+  `.scratch/g16-count.txt`: supported, confidence 1. Items 5-7 after the rerun: exit checks equal (exit 1 and 1;
+  `.scratch/g16-exit-check.txt`), 6,431 and 345 records valid (`.scratch/g16-validate.txt`), 19 and 3 packages ok,
+  diffs 0 lines, tasks.md blob unchanged (`.scratch/g16-item7.txt`).

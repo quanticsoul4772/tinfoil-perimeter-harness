@@ -1061,3 +1061,19 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   slotRefusalCheck. `TestSlotRefusal` failed before (`.scratch/g16-testfirst.txt`: s3 ListBuckets and aws_bedrock
   InvokeModelWithBidirectionalStream placeholder records not_judged, want fail) and passes after; `TestSlotRefusalCheck`
   failed before ("no D-IM-32 check") and passes after (`.scratch/g16-after.txt`).
+
+### D-IM-33 (credential-slot refusal records name their first request)
+- Phase: GOAL 16 item 4 | Tool: mcp__parallax__decide (lead under 10 points on the first run, so run three times with
+  the options reordered)
+- Question: how the request details of the credential-slot refusals (method, host, path, content type, SigV4 payload
+  header) are produced from the run itself; the run's capture keeps no request headers and the run log prints method,
+  host and path only.
+- Options: A record the first request's method, host, path, Content-Type and X-Amz-Content-Sha256 in the reason of
+  every credential-slot refusal record (both variants), test first, rerun scenario 2; B the same for placeholder-variant
+  records only; C keep the probe evidence; D add request headers to sdkcore/capture.Captured for every request and
+  print them in the run log
+- Scores: run 1 A 86, B 78, C 8, D 40 (lead 8); run 2 (reordered) A 90, B 62, D 30, C 8 (lead 28); run 3 (reordered)
+  A 90, B 68, D 35, C 8 (lead 22) | Majority: A (3 of 3) | Result: A.
+- Code (test first): run.go requestText, appended to the reason of both credential-slot outcomes. `TestSlotRefusal`
+  requires each credential-slot refusal record's reason to name its first request; it failed before for 1,223 records
+  (`.scratch/g16-req-testfirst.txt`) and passes after (`.scratch/g16-req-after.txt`).

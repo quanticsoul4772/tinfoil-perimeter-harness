@@ -475,12 +475,12 @@ func (rn *runner) send(g group, r calltable.Row, v variant, e *endpoint, call ca
 			// the connection's own placeholder should be accepted: the refusal is a fail record (decisions.md D-IM-32)
 			rec.Outcome = "fail"
 			rec.Reason = label(slotReason + " (placeholder credential variant); the connection's own placeholder was " +
-				"refused (D-IM-32)")
+				"refused (D-IM-32)" + requestText(st.first))
 		case reqs[0].OperationID == "" && slotRefusal(reqs[0].Err):
 			// matching was not reached: no operation verdict to compare (decisions.md D-IM-24, D-IM-32)
 			rec.Outcome = "not_judged"
 			rec.Reason = label(slotReason + " (" + v.name + " credential variant); the refusal is the observed result " +
-				"(D-IM-24, D-IM-32)")
+				"(D-IM-24, D-IM-32)" + requestText(st.first))
 		case reqs[0].OperationID == exp.OperationID:
 			rec.Outcome, rec.Reason = "pass", label("")
 		default:
@@ -508,6 +508,22 @@ var slotRefusals = regexp.MustCompile(`^(the SigV4 credential scope is malformed
 // slotReason begins the reason of a record whose first request was refused at the credential slot (decisions.md
 // D-IM-32).
 const slotReason = "the Perimeter refused the request at its credential slot before matching an operation"
+
+// requestText names a refused call's first request as the run sent it: method, host and path, Content-Type and
+// X-Amz-Content-Sha256 (decisions.md D-IM-33).
+func requestText(q *http.Request) string {
+	if q == nil {
+		return ""
+	}
+	header := func(name string) string {
+		if v := q.Header.Get(name); v != "" {
+			return v
+		}
+		return "none"
+	}
+	return fmt.Sprintf("; first request: %s %s%s, Content-Type %s, X-Amz-Content-Sha256 %s", q.Method, q.URL.Host,
+		q.URL.EscapedPath(), header("Content-Type"), header("X-Amz-Content-Sha256"))
+}
 
 // slotRefusal reports whether a request error is a credential-slot refusal (decisions.md D-IM-24).
 func slotRefusal(err string) bool { return err != "" && slotRefusals.MatchString(err) }

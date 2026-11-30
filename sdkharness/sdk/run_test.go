@@ -2,6 +2,7 @@ package sdk
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 	"sync"
 	"testing"
@@ -340,6 +341,11 @@ func TestSlotRefusal(t *testing.T) {
 			continue // an unmatched row is recorded not_judged under FR-005 either way
 		}
 		n[r.CredentialVariant]++
+		// the record names the refused request as the run sent it (decisions.md D-IM-33)
+		if !firstRequest.MatchString(r.Reason) {
+			t.Errorf("%s %s %s %s: reason %q does not name the first request (method host/path, Content-Type, "+
+				"X-Amz-Content-Sha256; D-IM-33)", r.SDKMethod, r.Preset, r.CredentialVariant, r.ConnectionConfig, r.Reason)
+		}
 		switch r.CredentialVariant {
 		case "placeholder":
 			if r.Outcome != "fail" || r.ExpectedOperation == "" {
@@ -357,6 +363,10 @@ func TestSlotRefusal(t *testing.T) {
 		t.Errorf("credential-slot refusals by variant %v, want both variants", n)
 	}
 }
+
+// firstRequest is how a credential-slot refusal record names its first request (decisions.md D-IM-33).
+var firstRequest = regexp.MustCompile(`; first request: (GET|HEAD|POST|PUT|PATCH|DELETE) [a-z0-9.-]+(:\d+)?/\S*, ` +
+	`Content-Type (none|\S+), X-Amz-Content-Sha256 (none|\S+)( |$)`)
 
 // The summary has a check that counts the unrecognized-variant requests refused at the credential slot before
 // matching, per preset; the counts sum to the not_judged records with the credential-slot reason (decisions.md
