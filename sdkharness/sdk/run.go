@@ -471,11 +471,16 @@ func (rn *runner) send(g group, r calltable.Row, v variant, e *endpoint, call ca
 	case expect.One:
 		rec.Citation, rec.ExpectedOperation, rec.ExpectedEffects = citation, exp.OperationID, exp.Effects
 		switch {
+		case reqs[0].OperationID == "" && slotRefusal(reqs[0].Err) && v.name == "placeholder":
+			// the connection's own placeholder should be accepted: the refusal is a fail record (decisions.md D-IM-32)
+			rec.Outcome = "fail"
+			rec.Reason = label(slotReason + " (placeholder credential variant); the connection's own placeholder was " +
+				"refused (D-IM-32)")
 		case reqs[0].OperationID == "" && slotRefusal(reqs[0].Err):
-			// matching was not reached: no operation verdict to compare (decisions.md D-IM-24)
+			// matching was not reached: no operation verdict to compare (decisions.md D-IM-24, D-IM-32)
 			rec.Outcome = "not_judged"
-			rec.Reason = label("the Perimeter refused the request at its credential slot before matching an operation (" +
-				v.name + " credential variant); the refusal is the observed result (D-IM-24)")
+			rec.Reason = label(slotReason + " (" + v.name + " credential variant); the refusal is the observed result " +
+				"(D-IM-24, D-IM-32)")
 		case reqs[0].OperationID == exp.OperationID:
 			rec.Outcome, rec.Reason = "pass", label("")
 		default:
@@ -499,6 +504,10 @@ var slotRefusals = regexp.MustCompile(`^(the SigV4 credential scope is malformed
 	`.+ contains an unrecognized credential placeholder.*|.+: credential \S+ is not allowed for .+|` +
 	`.+: this identity has no credential with this placeholder for .+|WebSocket negotiation headers cannot carry credentials|` +
 	`credential \S+ is unavailable|credential \S+ contains a Basic username separator|credential \S+ cannot be placed in its slot)$`)
+
+// slotReason begins the reason of a record whose first request was refused at the credential slot (decisions.md
+// D-IM-32).
+const slotReason = "the Perimeter refused the request at its credential slot before matching an operation"
 
 // slotRefusal reports whether a request error is a credential-slot refusal (decisions.md D-IM-24).
 func slotRefusal(err string) bool { return err != "" && slotRefusals.MatchString(err) }

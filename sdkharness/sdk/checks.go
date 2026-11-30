@@ -299,5 +299,30 @@ func (res Result) Checks(tinfoil []record.Record, tinTable calltable.Table) []re
 		record.Check{Name: "SC-016", Text: fmt.Sprintf("%d of %d not-run calls carry a reason (per SDK: %s)", notRunReason, notRun, list(nrParts)),
 			Pass: notRunReason == notRun},
 	)
-	return checks
+	return append(checks, res.slotRefusalCheck())
+}
+
+// slotRefusalCheck counts, per preset, the unrecognized-variant requests the Perimeter refused at its credential slot
+// before matching, recorded not_judged; it passes when each names its expected operation and observed refusal
+// (decisions.md D-IM-32).
+func (res Result) slotRefusalCheck() record.Check {
+	per := map[string]int{}
+	total, complete := 0, 0
+	for _, r := range res.Records {
+		if r.CredentialVariant != "unrecognized" || r.Outcome != "not_judged" || !strings.HasPrefix(r.Reason, slotReason) {
+			continue
+		}
+		total++
+		per[r.Preset]++
+		if r.ExpectedOperation != "" && slotRefusal(r.Observed) {
+			complete++
+		}
+	}
+	var parts []string
+	for _, p := range names(per) {
+		parts = append(parts, fmt.Sprintf("%s %d", p, per[p]))
+	}
+	return record.Check{Name: "D-IM-32",
+		Text: fmt.Sprintf("%d unrecognized-variant requests refused at the credential slot before matching, not judged (per preset: %s)",
+			total, list(parts)), Pass: complete == total}
 }

@@ -1044,3 +1044,20 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   with its required members; TranslationClientSecretService.New (the other params type of this form) now carries its
   required session.model; anthropic and cloudflare output unchanged (`.scratch/g14-anthropic.go`,
   `.scratch/g14-cloudflare.go`).
+
+## Credential-slot refusals (GOAL 16)
+
+### D-IM-32 (credential-slot refusals by credential variant; supersedes D-IM-24 for the placeholder variant)
+- Phase: GOAL 16 items 1-2 | Tool: mcp__parallax__decide (decided before GOAL 16 was set; scores as stated in the
+  GOAL 16 text: 88 against 27 and 14)
+- Question: what outcome a call gets when the Perimeter refuses its first request at the credential slot before any
+  operation is matched (D-IM-24 recorded not_judged under both credential variants).
+- Result: under the placeholder variant the refusal is a fail record, since the connection's own placeholder
+  (tfm_<preset>_harness00) should be accepted; under the unrecognized variant it stays not_judged with no operation
+  verdict, the credential-slot reason, the expected operation and the refusal as observed, and the summary counts those
+  refusals per preset in its own check (check D-IM-32).
+- Code (test first): sdkharness/sdk/run.go send (placeholder: fail; unrecognized: not_judged, reason beginning
+  "the Perimeter refused the request at its credential slot before matching an operation") and checks.go
+  slotRefusalCheck. `TestSlotRefusal` failed before (`.scratch/g16-testfirst.txt`: s3 ListBuckets and aws_bedrock
+  InvokeModelWithBidirectionalStream placeholder records not_judged, want fail) and passes after; `TestSlotRefusalCheck`
+  failed before ("no D-IM-32 check") and passes after (`.scratch/g16-after.txt`).

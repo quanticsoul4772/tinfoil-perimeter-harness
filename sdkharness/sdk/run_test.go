@@ -93,7 +93,7 @@ func TestRowsSentAndJudged(t *testing.T) {
 						if !judged(sent) && sent.Reason == "" {
 							t.Errorf("%s %s %s: virtual-hosted request neither judged nor given a reason", g.Name, row.Source, variant)
 						}
-					} else if sent.Outcome == "not_judged" && strings.Contains(sent.Reason, "D-IM-24") {
+					} else if sent.Outcome == "not_judged" && strings.Contains(sent.Reason, "credential slot") {
 						// refused at the credential slot before matching: see TestSlotRefusal
 						if sent.ExpectedOperation != row.OperationID {
 							t.Errorf("%s %s %s: expected operation %q, want %s", g.Name, row.Source, variant, sent.ExpectedOperation, row.OperationID)
@@ -315,8 +315,10 @@ func TestAWSAddressingVariant(t *testing.T) {
 }
 
 // A first request the Perimeter refuses at its credential slot (connector/slots Bind), before any operation is
-// matched, is recorded not_judged with the refusal as observed (decisions.md D-IM-24); refusals after an operation
-// matched, and requests no operation matched, are judged.
+// matched, is recorded with the refusal as observed and the expected operation: under the placeholder variant it is a
+// fail record, since the connection's own placeholder should be accepted; under the unrecognized variant it stays
+// not_judged with the credential-slot reason (decisions.md D-IM-32, superseding D-IM-24 for the placeholder variant).
+// Refusals after an operation matched, and requests no operation matched, are judged.
 func TestSlotRefusal(t *testing.T) {
 	for text, want := range map[string]bool{
 		"this SigV4 origin accepts only the signature its slot places":                           true,
@@ -332,18 +334,71 @@ func TestSlotRefusal(t *testing.T) {
 		}
 	}
 	res := groupResult(t)
-	n := 0
+	n := map[string]int{}
 	for _, r := range res.Records {
 		if !slotRefusal(r.Observed) || (r.ExpectedOperation == "" && strings.Contains(r.Reason, "FR-005")) {
 			continue // an unmatched row is recorded not_judged under FR-005 either way
 		}
-		n++
-		if r.Outcome != "not_judged" || !strings.Contains(r.Reason, "credential slot") || r.ExpectedOperation == "" {
-			t.Errorf("%s %s %s %s: %s %q expected %q; want not_judged with the credential-slot reason and the expected operation",
-				r.SDKMethod, r.Preset, r.CredentialVariant, r.ConnectionConfig, r.Outcome, r.Reason, r.ExpectedOperation)
+		n[r.CredentialVariant]++
+		switch r.CredentialVariant {
+		case "placeholder":
+			if r.Outcome != "fail" || r.ExpectedOperation == "" {
+				t.Errorf("%s %s placeholder %s: %s expected %q; want fail with the expected operation (D-IM-32)",
+					r.SDKMethod, r.Preset, r.ConnectionConfig, r.Outcome, r.ExpectedOperation)
+			}
+		default:
+			if r.Outcome != "not_judged" || !strings.Contains(r.Reason, "credential slot") || r.ExpectedOperation == "" {
+				t.Errorf("%s %s %s %s: %s %q expected %q; want not_judged with the credential-slot reason and the expected operation",
+					r.SDKMethod, r.Preset, r.CredentialVariant, r.ConnectionConfig, r.Outcome, r.Reason, r.ExpectedOperation)
+			}
 		}
 	}
-	if n == 0 {
-		t.Error("no record observed a credential-slot refusal")
+	if n["placeholder"] == 0 || n["unrecognized"] == 0 {
+		t.Errorf("credential-slot refusals by variant %v, want both variants", n)
+	}
+}
+
+// The summary has a check that counts the unrecognized-variant requests refused at the credential slot before
+// matching, per preset; the counts sum to the not_judged records with the credential-slot reason (decisions.md
+// D-IM-32).
+func TestSlotRefusalCheck(t *testing.T) {
+	res := groupResult(t)
+	want := map[string]int{}
+	total := 0
+	for _, r := range res.Records {
+		if r.CredentialVariant == "unrecognized" && r.Outcome == "not_judged" && strings.Contains(r.Reason, "credential slot") {
+			want[r.Preset]++
+			total++
+		}
+	}
+	if total == 0 {
+		t.Fatal("no unrecognized-variant credential-slot refusal")
+	}
+	var c record.Check
+	for _, x := range res.Checks(nil, calltable.Table{}) {
+		if x.Name == "D-IM-32" {
+			c = x
+		}
+	}
+	if c.Name == "" {
+		t.Fatal("no D-IM-32 check")
+	}
+	prefix := fmt.Sprintf("%d unrecognized-variant requests refused at the credential slot before matching, not judged (per preset: ", total)
+	if !strings.HasPrefix(c.Text, prefix) || !c.Pass {
+		t.Fatalf("D-IM-32 = %+v, want a pass starting %q", c, prefix)
+	}
+	got := map[string]int{}
+	sum := 0
+	for _, part := range strings.Split(strings.TrimSuffix(strings.TrimPrefix(c.Text, prefix), ")"), ", ") {
+		var preset string
+		var k int
+		if _, err := fmt.Sscanf(part, "%s %d", &preset, &k); err != nil {
+			t.Fatalf("per-preset part %q: %v", part, err)
+		}
+		got[preset] = k
+		sum += k
+	}
+	if sum != total || fmt.Sprint(got) != fmt.Sprint(want) {
+		t.Errorf("per-preset counts %v (sum %d), want %v (sum %d)", got, sum, want, total)
 	}
 }
