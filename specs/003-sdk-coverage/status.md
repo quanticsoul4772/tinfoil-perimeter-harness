@@ -272,3 +272,12 @@ GOAL 13 per item:
 - Item 6: pass. 36 checked, 11 unchecked.
 - Item 7: pass. 19 and 3 packages ok, exit 0; both diffs 0 lines.
 - Item 8: pass. Committed; git status --short shows only ?? CLAUDE.md.
+
+GOAL 13 item 1, fresh before-fix runs of the two run_test.go additions (`.scratch/g13-item1-run-fixes-evidence.txt`):
+TestAWSAddressingVariant against run.go with the virtual-hosted expectation switched off fails (expected operation
+"GetObject", want "object.get"); TestSlotRefusal against run.go with the credential-slot outcome switched off fails
+(fail, want not_judged with the credential-slot reason); both pass at HEAD. Exit status of the sdk run, rerun:
+`sdkcheck run --perimeter <f3cbf08 checkout> --out out/g13 --groups sdk` exit 1, with every check passing, 200 fail
+records and x/crypto and x/net marked drift; contracts/cli.md gives 1 for a fail record or on-path drift, and the
+GOAL 13 decisions set on-path drift to exit 1 (the pinned google.golang.org/api v0.317.0 requires x/net v0.63.0 and
+x/crypto v0.59.0, above cmd/perimeter's v0.60.0 and v0.57.0). Result: pass.
