@@ -251,3 +251,24 @@ against the code before each fix (`.scratch/g13-addressing-testfirst.txt`, `.scr
 200 in sdk-results.jsonl, 200 rows in the summary's Fail records table, 0 fail records missing from it. Exit status:
 sdkcheck 1 and sdkcheck-tinfoil 1, the status contracts/cli.md gives when any record is fail (sdk 200, tinfoil-sdk 2)
 or an on-path module drifts (sdk: x/crypto, x/net). Result: pass.
+
+GOAL 13 per item:
+- Item 1: pass. run_test.go and main_test.go fail without their implementation (`.scratch/g13-item1-evidence.txt`) and
+  pass with it; the fix tests fail against the code before each fix: TestVirtualHostedPath against expect.go at
+  ccc1ef6 ("c.VirtualHostedPath undefined"), TestForHostLowercase against connconfig.go without the lowercase line
+  ("slot origin https://harness-RequestRoute-v.example.com must be https://host[:port] in lowercase"),
+  (`.scratch/g13-item1-fixes-evidence.txt`), TestAWSAddressingVariant, TestSlotRefusal and
+  TestBidirectionalStreamEndsSend (`.scratch/g13-addressing-testfirst.txt`, `g13-slot-testfirst.txt`,
+  `g13-stream-testfirst.txt`); all pass at HEAD.
+- Item 2: pass. Both commands ran against the f3cbf08 checkout into out/g13 and wrote tinfoil-sdk-results.jsonl,
+  tinfoil-sdk-summary.md, sdk-results.jsonl and sdk-summary.md; exit 1 each, the status contracts/cli.md gives for
+  their records (fail records; sdk also drift, which the GOAL 13 decisions set as exit 1).
+- Item 3: pass. All checks in sdk-summary.md pass (SC-001 10 of 10, SC-003 306 of 306, FR-018 38 of 38, SC-009 393 of
+  393, SC-010 37 of 37 with google_ads not covered, FR-004 9 of 9, SC-012, SC-015, SC-016, SC-008 0, SC-013).
+- Item 4: pass. sdk-summary.md: 69 build-list differences, 2 on-path ones (x/crypto, x/net; drift.OnPath) marked
+  drift; 200 fail records, 200 table rows, 0 missing; 19 Vertex-client GenAI rows listed, 38 records labelled; exit 1.
+  tinfoil-sdk-summary.md: 419 differences listed, 0 drift.
+- Item 5: pass. 6,431 and 345 records valid, 0 invalid.
+- Item 6: pass. 36 checked, 11 unchecked.
+- Item 7: pass. 19 and 3 packages ok, exit 0; both diffs 0 lines.
+- Item 8: pass. Committed; git status --short shows only ?? CLAUDE.md.
