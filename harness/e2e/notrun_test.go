@@ -11,7 +11,7 @@ import (
 
 func e2eRows(t *testing.T) []oracle.Expectation {
 	t.Helper()
-	rf, err := os.Open("../../../perimeter-harness-research.md")
+	rf, err := os.Open("../../docs/research/perimeter-harness-research.md")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -79,7 +79,7 @@ func cmdRun(args []string, stdout, stderr io.Writer) int {
 	out := fs.String("out", "", "output directory (default out/<timestamp>)")
 	schemaPath := fs.String("schema", "specs/002-perimeter-failclosed-harness/contracts/result-record.schema.json", "result record schema")
 	catalogPath := fs.String("catalog", "harness/oracle/catalog-f3cbf08.json", "stored f3cbf08 catalog")
-	research := fs.String("research", "../perimeter-harness-research.md", "research file defining the finding IDs")
+	research := fs.String("research", "docs/research/perimeter-harness-research.md", "research file defining the finding IDs")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
