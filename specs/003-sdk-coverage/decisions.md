@@ -967,3 +967,15 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   SkillService.New, VideoService.New, Edit and Extend; customer.io SuppressCtx and UnsuppressCtx; Google API
   AccountsGetNotificationSetting, ProjectsDatabasesBackupSchedulesCreate and List; genai FileSearchStores.Create),
   causes not analysed in this goal.
+
+### D-IM-27 (exit status of the GOAL 13 sdk run)
+- Phase: GOAL 13 items 2 and 4 | Tool: mcp__parallax__decide
+- Question: which exit status the sdk run's result stands at, given every summary check passes, 200 fail records, and
+  x/net and x/crypto drift on the Perimeter's path.
+- Options: A exit 1 stands (item 4 asks for the status contracts/cli.md gives for the summary; the contract gives 1 for
+  a fail record or on-path drift; the GOAL 13 decisions set on-path x/net and x/crypto drift to exit 1; item 4 asks
+  the summary to list every fail record); B exit 0 by no longer marking the drift and recording the fail records with
+  another outcome; C exit 0 by pinning older vendor SDKs (FR-020 decision and recount, which GOAL 13 excludes; the 200
+  fail records would still give 1)
+- Scores: A 96, B 3, C 5 (confidence 0.955) | Lead: 91 | Result: A. Replaces the question put to the user in the GOAL 13
+  reply, which CLAUDE.md routes through parallax.

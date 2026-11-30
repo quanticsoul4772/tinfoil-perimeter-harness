@@ -281,3 +281,7 @@ TestAWSAddressingVariant against run.go with the virtual-hosted expectation swit
 records and x/crypto and x/net marked drift; contracts/cli.md gives 1 for a fail record or on-path drift, and the
 GOAL 13 decisions set on-path drift to exit 1 (the pinned google.golang.org/api v0.317.0 requires x/net v0.63.0 and
 x/crypto v0.59.0, above cmd/perimeter's v0.60.0 and v0.57.0). Result: pass.
+
+GOAL 13 items 2 and 4, exit status: decided through parallax (decisions.md D-IM-27, A 96 against 3 and 5, lead 91):
+exit 1 stands for sdkcheck (200 fail records, x/crypto and x/net drift) and for sdkcheck-tinfoil (2 fail records), the
+status contracts/cli.md gives for those summaries. Result: pass.
