@@ -1,5 +1,7 @@
 # Tinfoil Perimeter Harness
 
+[![License](https://img.shields.io/github/license/quanticsoul4772/tinfoil-perimeter-harness)](LICENSE) [![Release](https://img.shields.io/github/v/release/quanticsoul4772/tinfoil-perimeter-harness)](https://github.com/quanticsoul4772/tinfoil-perimeter-harness/releases) [![Go 1.27.3](https://img.shields.io/badge/go-1.27.3-00ADD8)](https://go.dev/) [![Perimeter f3cbf08](https://img.shields.io/badge/perimeter-f3cbf08-lightgrey)](https://github.com/tinfoilsh/confidential-agent-monitor/tree/f3cbf08f2959782e496a37b97cda0b94497e4def)
+
 The Tinfoil Perimeter ([tinfoilsh/confidential-agent-monitor](https://github.com/tinfoilsh/confidential-agent-monitor)) lets you control how services and their credentials get used by your workloads, without handing over any secrets. This harness tests whether the Perimeter fails closed: whether it refuses every request its connector presets do not allow, and passes the requests they do allow.
 
 ## Background
