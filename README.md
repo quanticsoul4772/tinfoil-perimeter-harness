@@ -1,168 +1,202 @@
 # Perimeter fail-closed harness
 
-This repository holds a test harness for Tinfoil's Perimeter at commit
-`f3cbf08f2959782e496a37b97cda0b94497e4def`. It checks whether the Perimeter blocks HTTP and GraphQL requests that
-should be blocked and lets through requests that should pass. Each check names a finding ID from
-`../perimeter-harness-research.md`, which records why its expected outcome is expected. The specification, plan and
-tasks are in `specs/002-perimeter-failclosed-harness/`.
+This repository tests Tinfoil's Perimeter (github.com/tinfoilsh/confidential-agent-monitor) at commit
+`f3cbf08f2959782e496a37b97cda0b94497e4def`. It runs the Perimeter's own code in process and records, for each check,
+what the Perimeter was expected to do and what it did. It has three commands:
 
-The harness is the Go module in `harness/`. Its command is `failclosed` (`harness/cmd/failclosed`), and it has three
-subcommands:
+- `failclosed` (Go module `harness/`) checks the request matching of every HTTP and GraphQL preset operation, and the
+  policy defaults for requests that no grant covers.
+- `sdkcheck-tinfoil` (Go module `sdktinfoil/`) sends every call of the Tinfoil SDK (openai-go v3.42.0, the client
+  tinfoil-go embeds) through the tinfoil preset and checks which operation the Perimeter matches.
+- `sdkcheck` (Go module `sdkharness/`) runs three groups: `sdk` sends the calls of nine vendor SDKs (anthropic, openai,
+  cloudflare, cohere, gitlab, customer.io, Google API, Google GenAI, AWS) through their presets; `attestation`
+  produces the Tinfoil attestation refusals that a stub server can cause; `mcp` checks the MCP session's tool-call
+  gating, token placement, scope selection and tool pinning.
 
-- `run` judges every preset operation and writes one result record per check.
-- `inventory` compares the presets with the vendors' published specs.
-- `fetch-vendor-specs` stores copies of those vendor specs.
+Every expected result comes from the Perimeter's source or catalog at f3cbf08; the research behind each expectation is
+in [docs/research](docs/research). No check sends a request outside the process.
 
-It runs three check groups:
+## Results at f3cbf08
 
-- `matcher` runs in process against the Perimeter's matching code.
-- `policy-direct` runs in process against its policy code.
-- `e2e` would send requests through a built Perimeter binary.
+Counts from one run of all three commands into one output folder.
+
+| Command and group | Records | pass | fail | not_judged | not_run | not_covered |
+|---|---|---|---|---|---|---|
+| `failclosed` matcher | 65,794 | 65,654 | 3 | - | 137 | - |
+| `failclosed` policy-direct | 5 | 5 | 0 | - | 0 | - |
+| `failclosed` end-to-end | 39 | 0 | 0 | - | 39 | - |
+| `sdkcheck-tinfoil` | 345 | 28 | 2 | 310 | 0 | 5 |
+| `sdkcheck` sdk | 6,431 | 2,205 | 180 | 4,045 | 0 | 1 |
+| `sdkcheck` attestation | 10 | 6 | 0 | 0 | 4 | 0 |
+| `sdkcheck` mcp | 27 | 26 | 0 | 0 | 0 | 1 |
+
+- `pass` and `fail` compare the Perimeter's verdict with the expected one.
+- `not_judged` records have no single expected operation to compare with: the SDK endpoint matches several preset
+  operations or none (the Perimeter's verdict is recorded), the preset's shipped connection settings do not serve
+  the SDK's host (not sent with those settings; the call is sent with test-supplied settings and recorded
+  separately), or the request with an unrecognized key was refused at the credential slot before any operation was
+  matched (the refusal is recorded).
+- `not_run` records carry the reason the check could not run (see "What is not tested" below for the end-to-end and
+  attestation ones; the 137 matcher ones are listed by reason in [RESULTS.md](RESULTS.md#not_run-records-by-reason)).
+- `not_covered`: tinfoil operations no SDK call reaches (5), google_ads, which has no package in the Google API SDK
+  (1), and tinfoil_websearch, whose catalog has no MCP connection (1).
+
+All three commands exit with status 1 at f3cbf08 because fail records exist; `sdkcheck` also reports two build-list
+differences on the Perimeter's path (below).
+
+## Findings
+
+Each line is one Perimeter behaviour that produced fail records, with the record count and the evidence.
+
+- gitlab: three preset operations whose paths contain a literal backslash are refused with "the path is not
+  canonical" (3 records; [RESULTS.md](RESULTS.md#fail-records)).
+- AWS Comprehend, Textract and Transcribe: the pinned SDKs send RPCv2 CBOR requests
+  (`POST /service/<service>/operation/<operation>`) while the presets describe the awsJson protocol (`POST /` with an
+  `X-Amz-Target` header), so no operation matches (154 records;
+  [findings.md](specs/003-sdk-coverage/findings.md#fail-record-groups-in-outg14)).
+- AWS SES v2: `GetEmailAddressInsights` and `GetMessageInsights` have preset paths ending in `/`, the SDK sends the
+  path without it, and the preset does not accept both spellings (2 records;
+  [findings.md](specs/003-sdk-coverage/findings.md#fail-record-groups-in-outg14)).
+- openai: seven methods (audio voices, image edits with and without streaming, skills, video create, edit and extend)
+  send `multipart/form-data`, which matches no operation, since the operations accept a JSON body or no body (14
+  records; [findings.md](specs/003-sdk-coverage/findings.md#fail-record-groups-in-outg14)).
+- cloudflare: the account profile update operation requires `business_email` and `business_name`, which the SDK
+  treats as optional (2 records; [findings.md](specs/003-sdk-coverage/findings.md#fail-record-groups-in-outg14)).
+- customer.io: suppress and unsuppress always send the JSON body `{}`, and the operations accept no body (4 records;
+  [findings.md](specs/003-sdk-coverage/findings.md#fail-record-groups-in-outg14)).
+- Google GenAI: creating a file search store without options sends no body, and the operation requires a JSON body
+  (2 records; [findings.md](specs/003-sdk-coverage/findings.md#fail-record-groups-in-outg14)).
+- Tinfoil SDK: the token-count call sends `POST /v1/responses/input_tokens?beta=true`, and the operation declares no
+  query parameters (2 records; [findings.md](specs/003-sdk-coverage/findings.md#fail-record-groups-in-outg14)).
+- s3: `ListBuckets` with the connection's own placeholder key is refused, because the shipped connection's credential
+  slot covers only the path `/example-bucket` and `ListBuckets` is `GET /` (1 record;
+  [findings-2.md](specs/003-sdk-coverage/findings-2.md#placeholder-variant-refusals-fail-records)).
+- Bedrock: `InvokeModelWithBidirectionalStream` signs its body as a stream (`STREAMING-AWS4-HMAC-SHA256-EVENTS`), and
+  the SigV4 credential slot refuses streaming signatures (1 record;
+  [findings-2.md](specs/003-sdk-coverage/findings-2.md#placeholder-variant-refusals-fail-records)).
+
+Also recorded:
+
+- 1,221 AWS requests sent with an unrecognized access key are refused at the credential slot with "this SigV4 origin
+  accepts only the signature its slot places", before any operation is matched; they are recorded not judged, counted
+  per preset ([findings-2.md](specs/003-sdk-coverage/findings-2.md#unrecognized-variant-refusals-one-group-not-judged)).
+- `sdkcheck` builds with golang.org/x/crypto v0.59.0 and golang.org/x/net v0.63.0, required by google.golang.org/api
+  v0.317.0 and openai-go v3.108.0, where the Perimeter's own build uses v0.57.0 and v0.60.0; the summary marks both as
+  drift on the Perimeter's path ([findings.md](specs/003-sdk-coverage/findings.md)).
+
+## What is not tested
+
+- The 39 end-to-end cases, which send requests through a built Perimeter binary. They need a network with no route
+  outside the test network, which the Windows host these results come from could not provide without administrator
+  rights or a container; they are recorded not run.
+- The 4 attestation refusals that guard the enclave's identity: an invalid TLS key in a verified document, an expired
+  document, an enclave key that differs from the attested one, and a request to another origin. Each needs an
+  attestation document that passes verification, and each fetch carries a fresh random nonce the document must be
+  bound to, so a stub cannot produce one; they are recorded not run. The 6 refusals that pass cover broken fetches (no
+  key, untrusted certificate, error status, cut-off or oversized body, and bytes that fail parsing before any
+  signature is checked), not a forged or tampered document.
+- MCP gating through the Perimeter's own policy engine. The MCP checks use a gate written in the harness: they show
+  the facts the Perimeter's MCP session gives the gate and the blocked result a refused call returns, not which calls
+  the Perimeter's policies refuse.
+- Tinfoil requests with encrypted bodies: the Tinfoil SDK calls are plain requests.
 
 ## Requirements
 
-- Go 1.27.3. `go.work` names `go 1.27.3`.
-- A Perimeter checkout at commit f3cbf08. On this host it is at
-  `C:/Users/rbsmi/AppData/Local/Temp/perimeter-research/confidential-agent-monitor`.
-- `../perimeter-harness-research.md` (the finding IDs) next to this folder.
+- Go 1.27.3.
+- A checkout of the Perimeter at commit f3cbf08:
+
+  ```sh
+  git clone https://github.com/tinfoilsh/confidential-agent-monitor "$PERIMETER_CHECKOUT"
+  git -C "$PERIMETER_CHECKOUT" checkout f3cbf08f2959782e496a37b97cda0b94497e4def
+  ```
+
+- A POSIX shell (on Windows, Git Bash).
 
 ## Commands
 
-Run from this folder in Git Bash. The commands below are the ones used for the run in `RESULTS.md`.
+Run from the repository root. Set the three variables first; the commands below use them as written.
 
 ```sh
-# 1. Write the uncommitted go.work that joins the harness with the Perimeter checkout's modules
-scripts/make-go-work.sh C:/Users/rbsmi/AppData/Local/Temp/perimeter-research/confidential-agent-monitor
+export PERIMETER_CHECKOUT=/path/to/confidential-agent-monitor   # the checkout at f3cbf08
+export GO=go                                                     # a Go 1.27.3 go command
+export OUT=out/run1                                              # output folder for this run
 
-# 2. Keep Go's caches and temporary files inside .scratch/
-S=$(pwd)/.scratch
-export GOMODCACHE=$S/gomod GOCACHE=$S/gocache GOTMPDIR=$S/gotmp TMP=$S/tmp TEMP=$S/tmp TMPDIR=$S/tmp \
-  APPDATA=$S/appdata GOTOOLCHAIN=local GOWORK=$(pwd)/go.work
-GO=/c/Users/rbsmi/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.27.3.windows-amd64/bin/go.exe   # Go 1.27.3
+# Workspace files (not committed): go.work for failclosed; .scratch/go.work.003 and .scratch/go.work.003-tinfoil
+# for sdkcheck and sdkcheck-tinfoil. The two spec 003 files are separate because the Perimeter's connector/tinfoil
+# module requires a newer openai-go than the Tinfoil SDK client this repository pins.
+scripts/make-go-work.sh "$PERIMETER_CHECKOUT"
+scripts/make-go-work-003.sh "$PERIMETER_CHECKOUT"
 
-# 3. Build
-$GO build ./harness/...
+# Build
+GOWORK="$PWD/go.work" "$GO" build -o .scratch/bin/ ./harness/cmd/failclosed
+GOWORK="$PWD/.scratch/go.work.003-tinfoil" "$GO" build -o .scratch/bin/ ./sdktinfoil/cmd/sdkcheck-tinfoil
+GOWORK="$PWD/.scratch/go.work.003" "$GO" build -o .scratch/bin/ ./sdkharness/cmd/sdkcheck
 
-# 4. Test
-$GO test ./harness/...
+# Test
+GOWORK="$PWD/go.work" "$GO" test -count=1 ./harness/...
+GOWORK="$PWD/.scratch/go.work.003-tinfoil" "$GO" test -count=1 ./sdktinfoil/...
+GOWORK="$PWD/.scratch/go.work.003" "$GO" test -count=1 ./sdkcore/... ./sdkharness/...
 
-# 5. Run (default groups; add --slow for the slow group)
-$GO run ./harness/cmd/failclosed run \
-  --perimeter C:/Users/rbsmi/AppData/Local/Temp/perimeter-research/confidential-agent-monitor --out out/<name>
-
-# Optional: compare presets with vendor specs (needs fetch-vendor-specs once)
-$GO run ./harness/cmd/failclosed inventory \
-  --perimeter C:/Users/rbsmi/AppData/Local/Temp/perimeter-research/confidential-agent-monitor --out out/<name>
+# Run: failclosed first, then sdkcheck-tinfoil, then sdkcheck (it reads sdkcheck-tinfoil's results from the same
+# folder for the checks counted across both)
+.scratch/bin/failclosed run --perimeter "$PERIMETER_CHECKOUT" --out "$OUT"
+.scratch/bin/sdkcheck-tinfoil run --perimeter "$PERIMETER_CHECKOUT" --out "$OUT"
+.scratch/bin/sdkcheck run --perimeter "$PERIMETER_CHECKOUT" --out "$OUT"
 ```
 
-`run` exits with status 1 when any record has outcome `fail`, and with 2 on a usage or setup error.
+`sdkcheck` runs all three groups unless `--groups` names a subset (`--groups sdk,attestation,mcp`). The commands find
+the catalog, schemas and workspace files from the working directory, and compare their build list with the
+Perimeter's using the Go toolchain they were built with. `failclosed` also builds a Perimeter binary into
+`$OUT/bin/`. To keep Go's caches inside the repository, also export `GOMODCACHE`, `GOCACHE`, `GOTMPDIR`, `TMP` and
+`TEMP` pointing into `.scratch/`.
 
-## Where results are written
+Exit status, for each command: 1 when any record is `fail` (and, for `sdkcheck` and `sdkcheck-tinfoil`, when a record
+does not match the record schema, the checkout is not at f3cbf08, a build-list difference is on the Perimeter's path,
+or a request went to an address the run does not serve; for `failclosed`, when a check did not run for a reason other
+than the allowed ones); 2 when the run cannot start or the command line is wrong; 0 otherwise.
 
-`run --out out/<name>` writes into `out/<name>/`. Without `--out`, the folder is `out/<timestamp>`.
+## Output files
+
+The commands write into `$OUT` (`out/` is not committed):
+
+- `results.jsonl` (`failclosed`): one JSON record per check, with preset, operation, expected and observed result,
+  outcome, reason and the Perimeter commit; schema in
+  [specs/002-perimeter-failclosed-harness/contracts/result-record.schema.json](specs/002-perimeter-failclosed-harness/contracts/result-record.schema.json).
+- `summary.md` (`failclosed`): the commits compared, catalog differences, totals, and counts per research finding.
+- `tinfoil-sdk-results.jsonl` and `tinfoil-sdk-summary.md` (`sdkcheck-tinfoil`), `sdk-results.jsonl` and
+  `sdk-summary.md` (`sdkcheck`): one JSON record per SDK call, attestation refusal or MCP case, with the SDK method
+  and version, preset, credential variant, connection settings, expected and observed result; schema in
+  [specs/003-sdk-coverage/contracts/sdk-result-record.schema.json](specs/003-sdk-coverage/contracts/sdk-result-record.schema.json).
+  Each summary gives counts per group, per SDK or preset and per connection settings, the checks of the
+  specification with their counts, every fail record, and the build-list differences with the Perimeter's.
+- `bin/perimeter.exe` (`failclosed`, on Windows): the Perimeter binary built from the checkout.
+
+The `sdkcheck` commands do not change `failclosed`'s files when they share the folder.
+
+## Repository layout
 
 | Path | Content |
 |---|---|
-| `out/<name>/results.jsonl` | one record per check: preset, operation_id, finding_id, expected, observed, outcome (pass, fail, reported, not_run), reason, group, perimeter_commit; schema in `specs/002-perimeter-failclosed-harness/contracts/result-record.schema.json` |
-| `out/<name>/summary.md` | commits compared, catalog differences, SC-002 counts, totals, and a table of counts per finding ID |
-| `out/<name>/bin/perimeter.exe` | the Perimeter binary the run builds from the checkout |
-| `out/<name>/inventory.md` | written by `inventory` instead of `run` |
+| `harness/` | `failclosed`: in-process matcher and policy checks, end-to-end cases, report writer, and the stored f3cbf08 catalog (`harness/oracle/`) |
+| `sdkcore/` | shared code for the SDK checks: call tables, the in-process capture server, expected operations from the catalog, connection settings, build-list comparison, record writer; `sdkcore/cmd/sdkcalls` generates the call tables from the pinned SDK source |
+| `sdktinfoil/` | `sdkcheck-tinfoil` and the Tinfoil SDK call table |
+| `sdkharness/` | `sdkcheck`: the vendor SDK calls (`sdk/`), the attestation stub and checks (`attest/`), the MCP checks (`mcpcheck/`) |
+| `scripts/` | the workspace-file scripts and the generators of the SDK argument builders |
+| `specs/` | specifications, plans, tasks, decisions and status |
+| `docs/research/` | the research the expectations cite |
+| `RESULTS.md` | the counts of a `failclosed` run at f3cbf08, with its fail records and not-run reasons |
 
-`out/` and `.scratch/` are not committed (`.gitignore`). The latest run's counts are in `RESULTS.md`.
+## Specifications, decisions and research
 
-## Not covered on this host
+- `failclosed`: [specs/002-perimeter-failclosed-harness/](specs/002-perimeter-failclosed-harness/) (spec.md,
+  plan.md, tasks.md, decisions.md, status.md).
+- `sdkcheck` and `sdkcheck-tinfoil`: [specs/003-sdk-coverage/](specs/003-sdk-coverage/) (spec.md, plan.md, tasks.md,
+  decisions.md, status.md; the classified fail records in findings.md and findings-2.md; the call-table counts in
+  recount-3.md).
+- Research: [docs/research/perimeter-harness-research.md](docs/research/perimeter-harness-research.md) for
+  `failclosed` and [docs/research/sdk-coverage-research.md](docs/research/sdk-coverage-research.md) for the SDK,
+  attestation and MCP checks.
 
-The 39 end-to-end cases are recorded `not_run`. 38 are rows of `harness/oracle/e2e.json` and 1 is the run-level
-egress check; one of the 39, the approval timeout, is in the slow group. They need the Perimeter binary to run in a
-network with no route outside the test network (spec FR-019). This Windows host cannot enforce that within the
-workspace rules (decision D-I-03 in `specs/002-perimeter-failclosed-harness/decisions.md`):
+## License
 
-- Per-program firewall rules need administrator rights and change system settings outside the workspace.
-- Outbound traffic is allowed by default.
-- WSL and Docker are excluded (D-I-01), and the host has no Windows Sandbox or Hyper-V.
-- An AppContainer writes outside the workspace and also blocks loopback.
-
-The tasks for these cases are unchecked in `tasks.md` (listed in `status.md`, section "Current state"). The other
-`not_run` records, grouped by reason, are in `RESULTS.md`.
-
-## Spec 003: SDK calls, attestation refusals and MCP checks
-
-Spec 003 (`specs/003-sdk-coverage/`) adds two commands that send real SDK calls and connection opens through the
-Perimeter's own code at f3cbf08, in process, with no connection leaving the process:
-
-- `sdkcheck-tinfoil` (`sdktinfoil/cmd/sdkcheck-tinfoil`, module `sdktinfoil`) sends every call of the Tinfoil SDK's
-  call table (openai-go v3.42.0 against `https://inference.tinfoil.sh/v1/`) and judges the first request of each call
-  against the tinfoil preset's expected operation (SC-002).
-- `sdkcheck` (`sdkharness/cmd/sdkcheck`, module `sdkharness`) runs three groups, selected with `--groups`
-  (default all three):
-  - `sdk`: every call-table row of nine vendor SDKs (anthropic, openai, cloudflare, cohere, gitlab, customer.io,
-    Google API, Google GenAI, AWS), each with an unrecognized credential and the connection's placeholder, judged
-    against the expected operation from `harness/oracle/catalog-f3cbf08.json`.
-  - `attestation`: the 6 Tinfoil attestation refusals a stub can cause, produced by calling `connector/tinfoil`
-    `Attest` directly; the 4 that need a document passing verification are recorded not run.
-  - `mcp`: the MCP session's gating (the facts a tool call gives the gate, and the blocked result of a refused call),
-    token placement for the 16 presets with `mcp.token`, github_mcp scope selection, and pinning with a supplied pin.
-    The gate in these checks is the harness's, not the Perimeter's policy engine.
-
-The call tables are generated by `sdkcore/cmd/sdkcalls` from the pinned SDK source in the module cache; their counts
-are in `specs/003-sdk-coverage/recount-3.md`.
-
-### Commands
-
-Run from this folder in Git Bash, with the Go settings of step 2 above but without `GOWORK=$(pwd)/go.work`: each
-command has its own workspace file.
-
-```sh
-# 1. Write the two uncommitted workspace files .scratch/go.work.003 and .scratch/go.work.003-tinfoil
-scripts/make-go-work-003.sh C:/Users/rbsmi/AppData/Local/Temp/perimeter-research/confidential-agent-monitor
-
-# 2. Build
-GOWORK=$S/go.work.003 $GO build -o .scratch/bin/sdkcheck.exe ./sdkharness/cmd/sdkcheck
-GOWORK=$S/go.work.003-tinfoil $GO build -o .scratch/bin/sdkcheck-tinfoil.exe ./sdktinfoil/cmd/sdkcheck-tinfoil
-
-# 3. Test
-GOWORK=$S/go.work.003 $GO test -count=1 ./sdkcore/... ./sdkharness/...
-GOWORK=$S/go.work.003-tinfoil $GO test -count=1 ./sdktinfoil/...
-
-# 4. Run: sdkcheck-tinfoil first, since sdkcheck counts its results from the same --out in SC-001, SC-003, SC-009
-.scratch/bin/sdkcheck-tinfoil.exe run \
-  --perimeter C:/Users/rbsmi/AppData/Local/Temp/perimeter-research/confidential-agent-monitor --out out/<name>
-.scratch/bin/sdkcheck.exe run \
-  --perimeter C:/Users/rbsmi/AppData/Local/Temp/perimeter-research/confidential-agent-monitor --out out/<name>
-```
-
-The two workspace files are separate because `connector/tinfoil` and `cmd/perimeter` require a tinfoil-go version that
-requires openai-go v3.80.0, while the Tinfoil SDK group pins openai-go v3.42.0 (`scripts/make-go-work-003.sh`). Both
-commands compare their build list with `cmd/perimeter`'s, so the Go toolchain must be available when they run.
-
-### Where results are written
-
-| Path | Content |
-|---|---|
-| `out/<name>/tinfoil-sdk-results.jsonl`, `out/<name>/tinfoil-sdk-summary.md` | written by `sdkcheck-tinfoil` |
-| `out/<name>/sdk-results.jsonl`, `out/<name>/sdk-summary.md` | written by `sdkcheck`, for the groups it ran |
-
-Records follow `specs/003-sdk-coverage/contracts/sdk-result-record.schema.json`. Each summary gives the commits
-compared, counts per group, SDK or preset and connection config, the success-criteria checks, every fail record, and
-the build-list differences with on-path ones marked drift. Passing the `--out` of a `failclosed run` places these
-files next to spec 002's, whose `results.jsonl` and `summary.md` they do not change (SC-014).
-
-### Exit status
-
-Both commands follow `specs/003-sdk-coverage/contracts/cli.md`: 1 when any record is `fail`, any record fails schema
-validation, the checkout is not at f3cbf08, a build-list difference is on the Perimeter's path, or a dial reached an
-address the run does not serve; 2 on a usage or setup error; 0 otherwise.
-
-At f3cbf08 both exit 1 (run out/g18, `specs/003-sdk-coverage/status.md`, section "T047"):
-
-- `sdkcheck-tinfoil`: 2 fail records. openai-go v3.42.0 sends `POST /v1/responses/input_tokens?beta=true`, and the
-  tinfoil preset's operation declares no query parameters.
-- `sdkcheck`: 180 fail records in the sdk group and 2 on-path build-list differences. The fail records are 154 AWS
-  comprehend, textract and transcribe calls (the SDKs use the RPCv2 CBOR protocol; the presets describe awsJson), 2
-  sesv2 calls (preset paths end in `/`), 14 openai multipart calls, 2 cloudflare, 4 customer.io and 2 Google GenAI
-  calls whose request body the preset does not accept, and 2 calls refused at the credential slot under the
-  placeholder variant. The drift is golang.org/x/crypto v0.57.0 -> v0.59.0 and golang.org/x/net v0.60.0 -> v0.63.0,
-  required by google.golang.org/api v0.317.0 and openai-go v3.108.0.
-
-Each fail record group is classified, with its cause, in `specs/003-sdk-coverage/findings.md`; the credential-slot
-refusals are in `specs/003-sdk-coverage/findings-2.md`.
+MIT; see [LICENSE](LICENSE).
