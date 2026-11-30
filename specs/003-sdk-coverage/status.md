@@ -561,3 +561,13 @@ time of the call; the last README change, 3671990, touched lines 174 and 185 onl
 
 Item 2 order and item 5 commands: `.scratch/g19-order-and-commands.txt` (headings in the required order; the Commands
 section unchanged since ec9c308; its 11 command lines equal the lines run into out/g19).
+
+## GOAL 19 (final record, README.md as of commit 3671990)
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 research copies | sha256 of each original and its docs/research copy equal, before and after the commit, in the working tree and the committed blob: perimeter-harness-research.md d30f83a6...30ef1, sdk-coverage-research.md 492bd683...921c0 (`.scratch/g19-research-copy.txt`) | pass |
+| 2 README rewrite | headings in the required order, the introduction naming the commit and what is tested (`.scratch/g19-order-and-commands.txt`, `.scratch/g19-readme-check.txt`); per-group counts from out/g18; one line per finding with its count and a link to RESULTS.md, findings.md or findings-2.md; what is not tested; requirements with the git commands; commands with PERIMETER_CHECKOUT, GO and OUT; output files described; layout; specifications, decisions and research; license; no decision, task, success-criterion or finding IDs (`.scratch/g19-grep-3.txt`); every path a repository path, an output-folder path, a request path or a media type, no absolute or parent path, one external URL (the clone URL) (`.scratch/g19-readme-check.txt`); no evaluative wording (grounded_verify of the whole README: supported, confidence 1) | pass |
+| 3 local paths and links | `grep -n -E 'rbsmi|C:/Users|AppData|\.\./perimeter|\.\./sdk-coverage' README.md`: no match; `python .scratch/g19_links.py README.md`: 21 links, 0 broken (`.scratch/g19-grep-3.txt`) | pass |
+| 4 grounded_verify | one call with README.md (lines 1-103, every count and finding; lines 104-206 hold no count or finding) as the artifact and out/g18/summary.md 1-56, out/g18/sdk-summary.md 1-19, 80-99, 308-320, out/g18/tinfoil-sdk-summary.md 1-48, RESULTS.md 1-51, findings.md and findings-2.md as sources: supported, confidence 1, no evidence missing; the per-section and per-line calls before it are in the consolidated table above (one refuted the drift line, which was then corrected) | pass |
+| 5 README commands | the 11 command lines of the README's Commands block, unchanged since ec9c308 and equal to the lines run (`.scratch/g19-order-and-commands.txt`), run with PERIMETER_CHECKOUT, GO and OUT=out/g19 (`.scratch/g19-readme-run.txt`): workspace scripts, builds and tests exit 0; failclosed, sdkcheck-tinfoil and sdkcheck exit 1, each equal to its contract (`.scratch/g19-exit-check.txt`) | pass |
