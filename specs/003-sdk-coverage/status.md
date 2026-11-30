@@ -393,3 +393,11 @@ key, untrusted certificate, error status, cut-off or oversized body, bytes that 
 before any signature check). The 4 refusals that guard the enclave's identity (invalid TLS key in a verified document,
 expired document, enclave key differing from the attested one, request to another origin) need a document that passes
 verification and are not run (FR-009), so no result here shows the Perimeter refusing a forged or tampered document.
+
+GOAL 15 evidence added after commit fcf7cbf:
+- Item 1, each case discriminates: before attest.go and stub.go existed the test could only fail to build
+  (`.scratch/g15-t037-testfirst.txt`). A cross-check run from a test file kept outside the package
+  (`.scratch/g15-zz_cross_test.go.txt`, placed in sdkharness/attest for one run and moved back) opens each of the 6
+  stub-reachable refusals and judges it against all 6 expected fragments: 6 own pairs pass, 30 mismatched pairs fail,
+  go test exit 0 (`.scratch/g15-cross.txt`). So each case of attest_test.go passes only when the open produces its own
+  refusal's error, with no connection instance.
