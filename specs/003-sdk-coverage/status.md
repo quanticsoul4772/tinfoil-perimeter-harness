@@ -239,3 +239,15 @@ Code and records: commit 77ec2a0 (decisions.md D-IM-21 to D-IM-26 and "GOAL 13 f
 | 5 schema | `python .scratch/g13-validate.py out/g13/sdk-results.jsonl out/g13/tinfoil-sdk-results.jsonl` (jsonschema Draft 2020-12 against contracts/sdk-result-record.schema.json): sdk-results.jsonl 6,431 records, 6,431 valid; tinfoil-sdk-results.jsonl 345 records, 345 valid; exit 0 (`.scratch/g13-validate.txt`) | pass |
 | 6 tasks | tasks.md: T001-T036 checked, 36 lines; T037-T047 unchecked, 11 lines | pass |
 | 7 tests and diffs | `GOWORK=.scratch/go.work.003 go test -count=1 ./sdkcore/... ./sdkharness/...`: 19 packages ok, exit 0; `GOWORK=.scratch/go.work.003-tinfoil go test -count=1 ./sdktinfoil/...`: 3 packages ok, exit 0 (`.scratch/g13-gotest.txt`); `git diff 39652db HEAD` on spec.md, plan.md, quickstart.md: 0 lines; `git diff 23b4c9f HEAD -- harness`: 0 lines | pass |
+
+GOAL 13 items 1, 4 and 8, further evidence: the committed run_test.go and main_test.go, each compiled without its
+implementation in a scratch module (`go test probe/t034`, `go test probe/t036`), fail ("undefined: Result", "undefined:
+Run", "undefined: Options", "undefined: slotRefusal"; "undefined: cli", "undefined: outcome"), and with the
+implementation every test passes: TestRowsSentAndJudged, TestGoogleAdsNotCovered, TestFamilyPresetsJudged,
+TestEffectClassesJudged, TestVertexRowsLabelled, TestChecks, TestAWSAddressingVariant, TestSlotRefusal, TestUsageErrors,
+TestExitStatus, TestRunSDKGroup (`.scratch/g13-item1-evidence.txt`). Tests added for the fixes during the goal failed
+against the code before each fix (`.scratch/g13-addressing-testfirst.txt`, `.scratch/g13-slot-testfirst.txt`,
+`.scratch/g13-stream-testfirst.txt`; VirtualHostedPath undefined; ForHost uppercase origin rejected). Fail records:
+200 in sdk-results.jsonl, 200 rows in the summary's Fail records table, 0 fail records missing from it. Exit status:
+sdkcheck 1 and sdkcheck-tinfoil 1, the status contracts/cli.md gives when any record is fail (sdk 200, tinfoil-sdk 2)
+or an on-path module drifts (sdk: x/crypto, x/net). Result: pass.
