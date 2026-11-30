@@ -322,3 +322,13 @@ all in the commit that adds this section.
 | 5 exit statuses | sdkcheck-tinfoil exit 1, sdkcheck exit 1; `.scratch/g13-exit-check.py` on out/g16/tinfoil-sdk-summary.md: fail records 2 -> exit 1, equal; on out/g16/sdk-summary.md: fail records 180, on-path drift 2 -> exit 1, equal (`.scratch/g16-exit-check.txt`) | pass |
 | 6 schema | `python .scratch/g13-validate.py out/g16/sdk-results.jsonl out/g16/tinfoil-sdk-results.jsonl`: 6,431 of 6,431 valid, 345 of 345 valid, exit 0 (`.scratch/g16-validate.txt`) | pass |
 | 7 tests and diffs | `go test -count=1 ./sdkcore/... ./sdkharness/...` (go.work.003): 19 packages ok, exit 0; `./sdktinfoil/...` (go.work.003-tinfoil): 3 packages ok, exit 0; `git diff 39652db HEAD` on spec.md, plan.md, quickstart.md: 0 lines; `git diff 23b4c9f HEAD -- harness`: 0 lines; tasks.md blob 73e3e9c5622ea0f95087c9b7b7a486b7bb83c98f at goal start and now (`.scratch/g16-item7.txt`) | pass |
+
+GOAL 16 evidence added after the commit 260bad3:
+- Item 2: run_test.go at 260bad3 run against run.go and checks.go at d15300f (`.scratch/g16-testfirst-v.txt`): the
+  package compiles, TestChecks passes, TestSlotRefusal fails at run_test.go:346 for the 2 placeholder-variant records,
+  and TestSlotRefusalCheck runs and fails at its assertion run_test.go:384 ("no D-IM-32 check": Checks() returns no
+  check named D-IM-32); go test exit 1. The files were restored afterwards (git status --short: ?? CLAUDE.md).
+- Item 4: `git show HEAD:specs/003-sdk-coverage/findings-2.md` read back (`.scratch/g16-findings2-committed.md`;
+  working tree diff 0 lines); parallax grounded_verify of its citations against `.scratch/g16-perimeter/` copies of
+  connector/slots/slots.go 244-312, sigv4.go 64-72 and connector/catalog/presets/s3.json 30-46 and 169: supported,
+  confidence 1.
