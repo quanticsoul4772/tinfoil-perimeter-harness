@@ -137,13 +137,13 @@ SC-013, SC-015, SC-016 read from the summaries.
   (`ClientConfig.HTTPClient`, `HTTPOptions.BaseURL`; D-SP-02)
 - [x] T033 [P] [US1] AWS: write `sdkharness/sdk/aws/args_test.go`, then `sdkharness/sdk/aws/args.go`
   (`aws.Config.HTTPClient`, `BaseEndpoint`; path-style and virtual-hosted s3 requests; sampled per preset, FR-018)
-- [ ] T034 [US1] Write `sdkharness/sdk/run_test.go`: the sdk group sends every `full` and `unmatched` row and the
+- [x] T034 [US1] Write `sdkharness/sdk/run_test.go`: the sdk group sends every `full` and `unmatched` row and the
   `sample` rows (FR-001, FR-005, FR-018), with both credential variants (FR-006) and the config rule (FR-017); judges
   the first request (FR-016); google_ads reported not covered (FR-014); each family preset with a one-operation
   endpoint has at least one judged call (FR-015); each SDK with both effect classes has one judged call of each
   (FR-004)
-- [ ] T035 [US1] Implement `sdkharness/sdk/run.go` to pass T034
-- [ ] T036 [US1] Write `sdkharness/cmd/sdkcheck/main_test.go` for `run --perimeter --out --groups` (contracts/cli.md:
+- [x] T035 [US1] Implement `sdkharness/sdk/run.go` to pass T034
+- [x] T036 [US1] Write `sdkharness/cmd/sdkcheck/main_test.go` for `run --perimeter --out --groups` (contracts/cli.md:
   files `sdk-results.jsonl`, `sdk-summary.md`; exit 0, 1 or 2; a commit mismatch and drift give 1; FR-022), then
   implement `sdkharness/cmd/sdkcheck/main.go`
 

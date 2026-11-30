@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
+	"strings"
 
 	"github.com/tinfoilsh/confidential-agent-monitor/connector/catalog"
 
@@ -99,6 +100,43 @@ func ForHosts(preset string, hosts []string) ([]Config, error) {
 		}
 	}
 	return []Config{shipped, supplied}, nil
+}
+
+// ForHost returns a test-supplied config for a call whose host the shipped config does not claim: the shipped
+// config with each slot origin set to https://host, so the preset's credential slots are kept and its "{origin}"
+// operations are on that host (spec FR-006, FR-017; decisions.md D-IM-21). It fails when the Perimeter rejects the
+// config or the config does not claim host.
+func ForHost(preset, host string) (Config, error) {
+	host = strings.ToLower(host) // host names are case-insensitive; the Perimeter requires lowercase origins
+	shipped, err := ShippedConfig(preset)
+	if err != nil {
+		return Config{}, err
+	}
+	var m map[string]any
+	if err := json.Unmarshal(shipped.Raw, &m); err != nil {
+		return Config{}, fmt.Errorf("%s shipped config: %w", preset, err)
+	}
+	slots, _ := m["slots"].([]any)
+	if len(slots) == 0 {
+		return Config{}, fmt.Errorf("%s shipped config has no slots", preset)
+	}
+	for _, s := range slots {
+		if slot, ok := s.(map[string]any); ok {
+			slot["origin"] = "https://" + host
+		}
+	}
+	raw, err := json.Marshal(m)
+	if err != nil {
+		return Config{}, err
+	}
+	c, err := Supplied(preset, raw)
+	if err != nil {
+		return Config{}, err
+	}
+	if ok, err := c.Serves(host); err != nil || !ok {
+		return Config{}, fmt.Errorf("%s test-supplied config %s does not claim %s (%v)", preset, raw, host, err)
+	}
+	return c, nil
 }
 
 // Supplied returns a test-supplied config for preset given in full; it fails when the Perimeter rejects it.

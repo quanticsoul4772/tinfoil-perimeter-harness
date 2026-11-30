@@ -175,9 +175,11 @@ for row in table['rows']:
     else:
         client = f'{svc.name}.NewFromConfig(cfg)'
     if re.search(r'^func \(o \*' + op + r'Output\) GetStream\(\)', text, re.M) and re.search(r'^func \(\w+ \*' + op + r'EventStream\) Send\(', text, re.M):
-        # a bidirectional event stream: the request is sent while the stream is open; wait for its end
+        # a bidirectional event stream: the request is sent while the stream is open; its send side is closed, so a
+        # server that reads the request body to its end answers (decisions.md D-IM-21), and its end is waited for
         body = (f'res, err := {client}.{op}(ctx, {lit})\n\t\tif err != nil {{\n\t\t\treturn err\n\t\t}}\n'
-                f'\t\tstream := res.GetStream()\n\t\tdefer stream.Close()\n\t\tfor range stream.Events() {{\n\t\t}}\n\t\treturn stream.Err()')
+                f'\t\tstream := res.GetStream()\n\t\tdefer stream.Close()\n\t\t_ = stream.Writer.Close()\n'
+                f'\t\tfor range stream.Events() {{\n\t\t}}\n\t\treturn stream.Err()')
     else:
         body = f'_, err := {client}.{op}(ctx, {lit})\n\t\treturn err'
     entries.append(f'\t{json.dumps(key)}: {{[]Arg{{{args}}}, func(ctx context.Context, cfg aws.Config) error {{\n'

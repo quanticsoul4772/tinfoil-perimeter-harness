@@ -980,6 +980,7 @@ var calls = map[string]entry{
 		}
 		stream := res.GetStream()
 		defer stream.Close()
+		_ = stream.Writer.Close()
 		for range stream.Events() {
 		}
 		return stream.Err()

@@ -16,6 +16,13 @@ type Summary struct {
 	Unserved           []string     // dials no connection served (spec SC-008)
 	BuildList          []drift.Diff // build-list differences (spec FR-022)
 	Checks             []Check      // the command's success-criterion checks (data-model.md Summary)
+	Sections           []Section    // further lists a command adds, such as labelled rows (decisions.md D-IM-22)
+}
+
+// Section is a titled list the summary prints after the fail records.
+type Section struct {
+	Title string
+	Lines []string
 }
 
 // Check is one success-criterion check of a run.
@@ -122,6 +129,32 @@ func (s Summary) render(prefix string, records []Record) string {
 			fmt.Fprintf(&b, "| %s | %s | %s |\n", c.Name, c.Text, result)
 		}
 	}
+	b.WriteString("\n## Fail records\n\n")
+	failed := 0
+	for _, r := range records {
+		if r.Outcome != "fail" {
+			continue
+		}
+		if failed == 0 {
+			b.WriteString("| SDK | Method | Source | Preset | Credential variant | Connection config | Expected operation | Observed |\n" +
+				"|---|---|---|---|---|---|---|---|\n")
+		}
+		failed++
+		fmt.Fprintf(&b, "| %s %s | %s | %s | %s | %s | %s | %s | %s |\n", r.SDKModule, r.SDKVersion, r.SDKMethod, r.Source,
+			r.Preset, r.CredentialVariant, r.ConnectionConfig, r.ExpectedOperation, cell(r.Observed))
+	}
+	if failed == 0 {
+		b.WriteString("none\n")
+	}
+	for _, sec := range s.Sections {
+		fmt.Fprintf(&b, "\n## %s\n\n", sec.Title)
+		if len(sec.Lines) == 0 {
+			b.WriteString("none\n")
+		}
+		for _, l := range sec.Lines {
+			b.WriteString(l + "\n")
+		}
+	}
 	b.WriteString("\n## Build-list differences\n\n")
 	if len(s.BuildList) == 0 {
 		b.WriteString("none\n")
@@ -136,6 +169,11 @@ func (s Summary) render(prefix string, records []Record) string {
 		}
 	}
 	return b.String()
+}
+
+// cell keeps a value on one table row.
+func cell(s string) string {
+	return strings.NewReplacer("|", `\|`, "\n", " ", "\r", " ").Replace(s)
 }
 
 func orNone(s string) string {

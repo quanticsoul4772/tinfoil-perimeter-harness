@@ -65,3 +65,39 @@ func TestSuppliedConfig(t *testing.T) {
 		t.Fatal("a config the Perimeter rejects was accepted")
 	}
 }
+
+// ForHost: for a call whose host the shipped config does not claim, a test-supplied config for the same preset is the
+// shipped config with each slot origin set to that host, so the credential slot is kept and "{origin}" operations are
+// on that host (spec FR-006, FR-017; decisions.md D-IM-21).
+func TestForHost(t *testing.T) {
+	c, err := ForHost("aws_bedrock", "bedrock-runtime.us-east-1.amazonaws.com")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c.Kind != TestSupplied || c.Preset != "aws_bedrock" {
+		t.Fatalf("config = %+v, want test-supplied aws_bedrock", c)
+	}
+	want := `{"slots":[{"origin":"https://bedrock-runtime.us-east-1.amazonaws.com","path":"/","sigv4":{"region":"us-east-1",` +
+		`"secret":"secret_key","service":"bedrock","session":"session_token"},"value":"access_key"}]}`
+	if string(c.Raw) != want {
+		t.Fatalf("raw config\n%s\nwant\n%s", c.Raw, want)
+	}
+	if ok, err := c.Serves("bedrock-runtime.us-east-1.amazonaws.com"); err != nil || !ok {
+		t.Fatalf("serves bedrock-runtime.us-east-1.amazonaws.com = %v, %v; want true", ok, err)
+	}
+	if ok, err := c.Serves("example.com"); err != nil || ok {
+		t.Fatalf("serves example.com = %v, %v; want false (the shipped origin is replaced)", ok, err)
+	}
+}
+
+// ForHost takes a host in any case (an SDK puts a member value such as harness-RequestRoute-v into the host): host
+// names are case-insensitive and the Perimeter requires a lowercase slot origin.
+func TestForHostLowercase(t *testing.T) {
+	c, err := ForHost("s3", "harness-RequestRoute-v.example.com")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if ok, err := c.Serves("harness-requestroute-v.example.com"); err != nil || !ok {
+		t.Fatalf("serves harness-requestroute-v.example.com = %v, %v; want true", ok, err)
+	}
+}

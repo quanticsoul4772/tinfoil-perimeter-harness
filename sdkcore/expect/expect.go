@@ -197,6 +197,24 @@ func (c *Catalog) ByName(preset, name string, virtualHosted bool, method, path s
 		preset, id, method, path))
 }
 
+// VirtualHostedPath returns the path template of an AWS operation's virtual-hosted request: the path of the preset's
+// path-style operation with that name, without its leading /{Bucket} segment, since the request carries the bucket in
+// its host (research F-S6-07; decisions.md D-IM-06). It is empty when the preset has no operation with that name.
+func (c *Catalog) VirtualHostedPath(preset, name string) string {
+	for _, o := range c.presets[preset] {
+		if o.ID != name {
+			continue
+		}
+		p := strings.SplitN(o.Path, "?", 2)[0]
+		p = strings.TrimPrefix(p, "/{Bucket}")
+		if p == "" {
+			p = "/"
+		}
+		return p
+	}
+	return ""
+}
+
 func expectation(hits []op, reason string) Expectation {
 	switch len(hits) {
 	case 0:

@@ -869,3 +869,101 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   found by name only; 80 enum constants (74 single, 6 lists), 22 numbers, 15 booleans, 7 timestamps and 3 blobs (a
   []byte member's text is its first byte, "104") are still found by name or by value text other members can share,
   now only as a delimited match.
+
+## SDK run and sdkcheck (GOAL 13, T034-T036)
+
+### D-IM-21 (test-supplied config per call)
+- Phase: GOAL 13 T034-T035 | Tool: mcp__parallax__decide
+- Question: how the sdk group sends AWS calls whose request host the preset's shipped connection config does not claim
+  (FR-017). Probe facts (`.scratch/probe-hosts.txt`): every non-AWS preset's shipped config claims its SDK's hosts;
+  15 aws presets ship slot origin https://example.com and their operations use "{origin}", so the SDK's default
+  endpoints (bedrock-runtime.us-east-1.amazonaws.com etc.) are not claimed; aws_s3 claims
+  example-bucket.s3.us-east-1.amazonaws.com (109 rows) but not s3.us-east-1.amazonaws.com, an object-lambda host or
+  s3express-control (1 row each); s3 claims example.com (111) but not an object-lambda host (1).
+- Options: A per call: when the shipped config does not claim the host of the call's first request (found by a probe
+  call through an in-process recorder), record the shipped-config result without a dial (not_judged, FR-017 reason,
+  as D-IM-10) and send through a test-supplied config, the shipped config with each slot origin set to https://<host>
+  (connconfig.ForHost, test first); B per preset, FR-017 as written, the 4 other-host rows not_run; C per-preset
+  hosts-only config (connconfig.ForHosts), "{origin}" operations left on https://example.com; D AWS clients pointed at
+  the shipped origins
+- Scores: A 86, B 60, C 10, D 20 (confidence 0.63) | Lead: 26 | Result: A.
+- Code (test first): sdkcore/connconfig ForHost; `TestForHost` failed before (undefined: ForHost) and passes after;
+  `TestForHostLowercase` (an SDK puts harness-RequestRoute-v into the s3 object-lambda host; the Perimeter requires a
+  lowercase slot origin) failed before (the Perimeter's "must be https://host[:port] in lowercase" error) and passes
+  after.
+
+### D-IM-22 (fail records and Vertex label in the summary)
+- Phase: GOAL 13 T034-T036 | Tool: none (stated in the GOAL 13 text: the sdk summary lists every fail record with its
+  SDK, method, expected operation and observed result, and labels the GenAI rows that go through the Vertex client,
+  D-IM-15)
+- Code (test first): sdkcore/record Summary.Sections and a "Fail records" table rendered from the records;
+  `TestFailRecordsAndSections` failed before (undefined: Section) and passes after. The sdk run labels a GenAI record
+  whose call sent a request through the express-mode Vertex AI client (its own transport in the run) with the reason
+  text "sent through the express-mode Vertex AI client on the google_gemini host (D-IM-15)" and lists those rows in
+  the summary section "GenAI rows sent through the Vertex AI client (D-IM-15)": 19 rows, 38 records.
+
+### D-IM-23 (credential variants for Google API and AWS)
+- Phase: GOAL 13 T034-T035 | Tool: mcp__parallax__decide
+- Question: how FR-006's two credential variants (unrecognized key; placeholder tfm_<preset>_harness00, the
+  cmd/perimeter connections.Placeholder form) reach the requests of google.golang.org/api (built with
+  option.WithHTTPClient only, which adds no credential) and the AWS SDK (SigV4, static credentials).
+- Options: A Google API: the run's client transport sets Authorization: Bearer <key>, as a caller's oauth2 transport
+  does; AWS: static credentials with access key and secret both <key>; other SDKs through their own client options;
+  B Google API and AWS with the unrecognized variant only, placeholder recorded not_run; C Google API
+  option.WithAPIKey (a key query parameter the google slots do not read), AWS access key <key> with secret harness
+- Scores: A 90, B 12, C 5 (confidence 0.89) | Lead: 78 | Result: A.
+
+### D-IM-24 (credential-slot refusals)
+- Phase: GOAL 13 T034-T035 | Tool: mcp__parallax__decide
+- Question: what outcome a call gets when the Perimeter refuses its first request at the credential slot before any
+  operation is matched (first run before this decision: 1,221 AWS calls under the unrecognized variant, "this SigV4
+  origin accepts only the signature its slot places"; under the placeholder variant s3 ListBuckets outside the slot
+  path and Bedrock signed-chunk streaming).
+- Options: A fail (expected operation not observed); B not_judged with the reason "refused at the credential slot
+  before matching" and the refusal as observed; C pass
+- Scores: A 38, B 86, C 6 (confidence 0.74) | Lead: 48 | Result: B.
+- Code (test first): `TestSlotRefusal` failed before (undefined: slotRefusal) and passes after. The classifier
+  matches the request-time refusal texts of connector/slots at f3cbf08 (Bind and SigV4 signing); a refusal after an
+  operation matched (for example a body field type check) and "no operation matched" stay judged.
+
+### D-IM-25 (build-list drift of the sdk group)
+- Phase: GOAL 13 T036 | Tool: mcp__parallax__decide (decided before GOAL 13 was set; scores as stated in the GOAL 13
+  text: 86 against 22 and 6)
+- Result: build-list differences in golang.org/x/net, golang.org/x/crypto or any other on-path module are reported as
+  drift with exit 1 (contracts/cli.md). The pinned vendor SDKs require versions above cmd/perimeter's:
+  google.golang.org/api v0.317.0 requires golang.org/x/net v0.63.0 and golang.org/x/crypto v0.59.0, openai-go
+  v3.108.0 requires x/net v0.62.0 and x/crypto v0.58.0 (`go mod graph` under .scratch/go.work.003); cmd/perimeter at
+  f3cbf08 builds x/net v0.60.0 and x/crypto v0.57.0. The run's summary: 69 differences, 2 marked drift (x/crypto
+  v0.57.0 -> v0.59.0, x/net v0.60.0 -> v0.63.0).
+
+### D-IM-26 (groups not built yet)
+- Phase: GOAL 13 T036 | Tool: mcp__parallax__decide
+- Question: until T039 and T045 add the attestation and mcp groups, what sdkcheck run does when --groups names them or
+  is left at its default (all three).
+- Options: A usage/setup error, exit 2, naming the group as not built yet; --groups sdk runs; B run the built groups
+  and record each missing group as one not_run record; C ignore missing groups
+- Scores: A 82, B 22, C 4 (confidence 0.80) | Lead: 60 | Result: A.
+
+### GOAL 13 fixes and findings
+- Bidirectional event stream (test first): the Perimeter's handler reads a request body to its end before judging,
+  and the generated InvokeModelWithBidirectionalStream call kept its send side open while draining events, so the
+  first sdk run hung (`.scratch/g13-run-after2.txt`, test timeout at 10 min in calls_gen.go). scripts/gen-args-aws.py
+  now closes the stream's send side (stream.Writer.Close) before draining; `TestBidirectionalStreamEndsSend` failed
+  before (`.scratch/g13-stream-testfirst.txt`, no return within 15 s) and passes after.
+- AWS addressing variant (test first): the call table names the path-style operation (sdkcalls ByName with
+  virtualHosted false); the run takes a virtual-hosted request's expectation from ByName with virtualHosted true and
+  the path template expect.VirtualHostedPath gives (the path-style operation's path without /{Bucket}), resolved by
+  the other matchers when several match (research R-07, F-S6-07; D-IM-06). `TestAWSAddressingVariant` and
+  `TestVirtualHostedPath` failed before (expected GetObject, want object.get; undefined: VirtualHostedPath) and pass
+  after.
+- Remaining fail records of the run (200, `.scratch/g13-fail-categories.txt`), recorded as observed: 154 comprehend,
+  textract and transcribe calls (the pinned modules use the Smithy RPCv2 CBOR protocol, api_client.go rpcv2.NewCBOR;
+  the f3cbf08 presets describe awsJson, X-Amz-Target and path /; no operation matched); 16 sesv2 calls (the call
+  table's expectation is the SES v1 form-API operation with the same name, for example CreateConfigurationSet, while
+  the SDK sends the v2 REST request, CreateConfigurationSet.any.<hash>; correcting it changes call tables, which this
+  goal excludes, so it is recorded as a call-table limitation); 4 body field checks (cloudflare
+  AccountProfileService.Update: business_email, business_name; openai BetaAgentAutomationService.New: request); 26
+  calls with no operation matched (openai multipart AudioVoiceService.New, ImageService.Edit, ImageService.EditStreaming,
+  SkillService.New, VideoService.New, Edit and Extend; customer.io SuppressCtx and UnsuppressCtx; Google API
+  AccountsGetNotificationSetting, ProjectsDatabasesBackupSchedulesCreate and List; genai FileSearchStores.Create),
+  causes not analysed in this goal.

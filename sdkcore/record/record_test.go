@@ -208,3 +208,41 @@ func TestConnectionConfigTableAndChecks(t *testing.T) {
 		}
 	}
 }
+
+// The summary lists every fail record with its SDK, method, expected operation and observed result, and the
+// sections a command adds, such as the Vertex-client GenAI rows (contracts/cli.md; decisions.md D-IM-15, D-IM-22).
+func TestFailRecordsAndSections(t *testing.T) {
+	w, dir := newWriter(t, PrefixSDK)
+	fail := sdkRecord()
+	fail.Outcome, fail.Observed = "fail", "models.retrieve"
+	for _, r := range []Record{sdkRecord(), fail} {
+		if err := w.Write(r); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := w.Close(Summary{ExpectationsCommit: commit, PerimeterCommit: commit,
+		Sections: []Section{{Title: "Vertex-client GenAI rows", Lines: []string{"- Batches.Create (batches.go:1017)"}}}}); err != nil {
+		t.Fatal(err)
+	}
+	sum, _ := os.ReadFile(filepath.Join(dir, "sdk-summary.md"))
+	for _, want := range []string{
+		"## Fail records\n\n| SDK | Method | Source | Preset | Credential variant | Connection config | Expected operation | Observed |\n|---|---|---|---|---|---|---|---|\n" +
+			"| github.com/openai/openai-go/v3 v3.108.0 | Models.List | model.go:61 | openai | placeholder | shipped | models.list | models.retrieve |\n",
+		"## Vertex-client GenAI rows\n\n- Batches.Create (batches.go:1017)\n",
+	} {
+		if !strings.Contains(string(sum), want) {
+			t.Errorf("summary lacks %q:\n%s", want, sum)
+		}
+	}
+	w2, dir2 := newWriter(t, PrefixSDK)
+	if err := w2.Write(sdkRecord()); err != nil {
+		t.Fatal(err)
+	}
+	if err := w2.Close(Summary{ExpectationsCommit: commit, PerimeterCommit: commit}); err != nil {
+		t.Fatal(err)
+	}
+	sum2, _ := os.ReadFile(filepath.Join(dir2, "sdk-summary.md"))
+	if !strings.Contains(string(sum2), "## Fail records\n\nnone\n") {
+		t.Errorf("summary with no fail record lacks \"## Fail records\" none:\n%s", sum2)
+	}
+}

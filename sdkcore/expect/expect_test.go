@@ -118,3 +118,19 @@ func TestOperations(t *testing.T) {
 		t.Fatalf("Operations(tinfoil) = %v, want %v", got, want)
 	}
 }
+
+// VirtualHostedPath: a virtual-hosted AWS request carries the bucket in its host, so its path template is the
+// path-style operation's path without the leading /{Bucket} segment; ByName finds the virtual-hosted object
+// operations by it (research F-S6-07; decisions.md D-IM-06).
+func TestVirtualHostedPath(t *testing.T) {
+	c := load(t)
+	for name, want := range map[string]string{"GetObject": "/{Key*}", "ListObjectsV2": "/", "NoSuchOperation": ""} {
+		if got := c.VirtualHostedPath("aws_s3", name); got != want {
+			t.Errorf("VirtualHostedPath(aws_s3, %s) = %q, want %q", name, got, want)
+		}
+	}
+	e := c.ByName("aws_s3", "GetObject", true, "GET", c.VirtualHostedPath("aws_s3", "GetObject"))
+	if r := c.Resolve("aws_s3", e, Request{}); r.Match != One || r.OperationID != "object.get" {
+		t.Fatalf("GetObject virtual-hosted by its path template = %+v, want object.get", r)
+	}
+}
