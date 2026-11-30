@@ -571,3 +571,29 @@ section unchanged since ec9c308; its 11 command lines equal the lines run into o
 | 3 local paths and links | `grep -n -E 'rbsmi|C:/Users|AppData|\.\./perimeter|\.\./sdk-coverage' README.md`: no match; `python .scratch/g19_links.py README.md`: 21 links, 0 broken (`.scratch/g19-grep-3.txt`) | pass |
 | 4 grounded_verify | one call with README.md (lines 1-103, every count and finding; lines 104-206 hold no count or finding) as the artifact and out/g18/summary.md 1-56, out/g18/sdk-summary.md 1-19, 80-99, 308-320, out/g18/tinfoil-sdk-summary.md 1-48, RESULTS.md 1-51, findings.md and findings-2.md as sources: supported, confidence 1, no evidence missing; the per-section and per-line calls before it are in the consolidated table above (one refuted the drift line, which was then corrected) | pass |
 | 5 README commands | the 11 command lines of the README's Commands block, unchanged since ec9c308 and equal to the lines run (`.scratch/g19-order-and-commands.txt`), run with PERIMETER_CHECKOUT, GO and OUT=out/g19 (`.scratch/g19-readme-run.txt`): workspace scripts, builds and tests exit 0; failclosed, sdkcheck-tinfoil and sdkcheck exit 1, each equal to its contract (`.scratch/g19-exit-check.txt`) | pass |
+
+GOAL 19 item 4, one grounded_verify call per count and finding (README.md as of 3671990; every call supported,
+confidence 1, no contradicting finding):
+
+| README line(s) | Count or finding | Sources |
+|---|---|---|
+| 25 | failclosed matcher 65,794 / 65,654 / 3 / 137 | out/g18/summary.md 18-43 (the F-G1 rows) |
+| 26-27 | failclosed policy-direct 5 pass; end-to-end 39 not_run | out/g18/summary.md 17-19, 40-56 |
+| 28 | sdkcheck-tinfoil 345 / 28 / 2 / 310 / 0 / 5 | out/g18/tinfoil-sdk-summary.md 1-16 |
+| 29 | sdkcheck sdk 6,431 / 2,205 / 180 / 4,045 / 0 / 1 | out/g18/sdk-summary.md 11-17 |
+| 30 | sdkcheck attestation 10 / 6 / 0 / 0 / 4 / 0 | out/g18/sdk-summary.md 11-17 |
+| 31 | sdkcheck mcp 27 / 26 / 0 / 0 / 0 / 1 | out/g18/sdk-summary.md 11-17 |
+| 39-42 | 137 matcher not_run; not_covered 5, 1, 1 | RESULTS.md 11-51; out/g18/tinfoil-sdk-summary.md 30-40; out/g18/sdk-summary.md 80-99 |
+| 51-52 | gitlab 3 | RESULTS.md 11-32 |
+| 53-56 | AWS RPCv2 CBOR 154 | findings.md 79-88 |
+| 57-59 | SES v2 trailing "/" 2 | findings.md 9-22, 79-90 |
+| 60-62 | openai multipart 14 | findings.md 50-53, 79-92 |
+| 63-64 | cloudflare optional fields 2 | findings.md 53-56, 79-94 |
+| 65-66 | customer.io {} body 4 | findings.md 56-58, 79-95 |
+| 67-68 | Google GenAI no body 2 | findings.md 58-61, 79-96 |
+| 69-70 | Tinfoil SDK ?beta=true 2 | findings.md 79-97; out/g18/tinfoil-sdk-summary.md 42-48 |
+| 71-73 | s3 ListBuckets 1 | findings-2.md 41-70 |
+| 74-76 | Bedrock streaming signature 1 | findings-2.md 41-70 |
+| 80-82 | 1,221 unrecognized-key refusals | findings-2.md 10-40 (earlier call) |
+| 83-86 | x/crypto and x/net versions and requirers | findings.md 100-108 (after the correction) |
+| 90-98 | 39 end-to-end not run; 4 attestation refusals not run; 6 pass | RESULTS.md 33-51; out/g18/sdk-summary.md 92, 308-316 |
