@@ -195,11 +195,11 @@ SC-013, SC-015, SC-016 read from the summaries.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T046 Run `failclosed run` into one `--out`, record the sha256 of its `results.jsonl`, `summary.md` and of
+- [x] T046 Run `failclosed run` into one `--out`, record the sha256 of its `results.jsonl`, `summary.md` and of
   `specs/002-perimeter-failclosed-harness/contracts/result-record.schema.json`, then run `sdkcheck run` and
   `sdkcheck-tinfoil run` with the same `--out` and compare the hashes again (SC-014); validate every spec 003 record against the schema; write the command outputs to `.scratch/` and the counts to
   `specs/003-sdk-coverage/status.md` (append)
-- [ ] T047 Record per success criterion SC-001 to SC-017 the measured count or pass/fail with its evidence in
+- [x] T047 Record per success criterion SC-001 to SC-017 the measured count or pass/fail with its evidence in
   `specs/003-sdk-coverage/status.md` (append)
 
 ## Dependencies & Execution Order

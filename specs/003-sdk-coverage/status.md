@@ -423,3 +423,58 @@ Scope: the upstream MCP server and the agent are in-process go-sdk peers the har
 harness's (it refuses the one call FR-010 needs and calls whose facts carry a selection error), not the Perimeter's
 policy engine, so these results show what connector/mcp gives the gate and returns to the agent, not which calls the
 Perimeter's policies refuse.
+
+## T046: spec 002 and spec 003 in one --out (GOAL 18)
+
+Checkout %TEMP%\perimeter-research\confidential-agent-monitor at f3cbf08f2959782e496a37b97cda0b94497e4def; out/g18.
+- `GOWORK=go.work go run ./harness/cmd/failclosed run --perimeter <checkout> --out out/g18`: exit status 1; 65,838
+  records (pass 65,659, fail 3, reported 0, not_run 176), the same totals as RESULTS.md (`.scratch/g18-failclosed.txt`,
+  `.scratch/g18-failclosed-stdout.txt`, out/g18/summary.md).
+- sha256 before the spec 003 commands: results.jsonl 21dc6bcab731de8f48325cca14ec675420ed296b3eef911afb1b023f0c70bd66,
+  summary.md 681963a3d944510712d51ff6af9c1df166b4f5666e97f98d2b00964841964c6d,
+  specs/002-perimeter-failclosed-harness/contracts/result-record.schema.json
+  2abaa531f59be0708e2bd6cb0ad13444fd5ac70df26cc5adb9ef130ba79434ac.
+- `sdkcheck-tinfoil run --perimeter <checkout> --out out/g18`: 345 records, exit status 1; `sdkcheck run --perimeter
+  <checkout> --out out/g18` (no --groups: sdk, attestation, mcp): 6,468 records (sdk 6,431, attestation 10, mcp 27),
+  exit status 1 (`.scratch/g18-t046.txt`).
+- sha256 after: the same three values (`.scratch/g18-t046.txt`).
+- `python .scratch/g13-validate.py out/g18/sdk-results.jsonl out/g18/tinfoil-sdk-results.jsonl`: 6,468 of 6,468 and
+  345 of 345 valid against specs/003-sdk-coverage/contracts/sdk-result-record.schema.json (`.scratch/g18-validate.txt`).
+
+## T047: success criteria SC-001 to SC-017 measured in out/g18 (GOAL 18)
+
+| Criterion | Spec | Measured in out/g18 | Result | Evidence |
+|---|---|---|---|---|
+| SC-001 | 10 of 10 SDKs with a judged call across the run's results files | 10 of 10 (without one: none) | pass | out/g18/sdk-summary.md:80 |
+| SC-002 | Tinfoil SDK 8 of 8 operations judged, 5 of 5 reported not covered | 8 of 8, 5 of 5 | pass | out/g18/tinfoil-sdk-summary.md:35 |
+| SC-003 | 306 of 306 one-operation endpoints of the SDKs sent in full judged (15, 141, 96, 16, 10, 28); sampled SDKs meet FR-018 | 306 of 306 (Tinfoil SDK 15, anthropic 141, openai 96, cohere 16, customer.io 10, Google GenAI 28); cloudflare, gitlab, Google API, AWS meet the sample rule; FR-018 per preset 38 of 38 | pass | out/g18/sdk-summary.md:81-82 |
+| SC-004 | each SDK with both effect classes has a judged call of each | 9 of 9 SDKs (check FR-004, "(SC-004; without: none)") | pass | out/g18/sdk-summary.md:83 |
+| SC-005 | 6 of 6 stub-reachable attestation refusals pass, 4 of 4 others not run with the reason | 6 of 6 with each fragment recorded, 4 of 4 not run | pass | out/g18/sdk-summary.md:92 |
+| SC-006 | 16 of 16 token-placement presets checked | 16 of 16 | pass | out/g18/sdk-summary.md:95 |
+| SC-007 | 4 of 4 pinning cases pass | 4 of 4 | pass | out/g18/sdk-summary.md:96 |
+| SC-008 | no connection leaves the process | 0 unserved dials in each group (sdk, attestation, mcp, Tinfoil SDK); "Unserved dials: none" | pass | out/g18/sdk-summary.md:9, 86, 93, 98; out/g18/tinfoil-sdk-summary.md:9, 36 |
+| SC-009 | 393 endpoints with no preset operation sent and recorded | 393 of 393 (AWS 55, Google GenAI 29, Tinfoil SDK 70, anthropic 3, cloudflare 115, customer.io 1, gitlab 120) | pass | out/g18/sdk-summary.md:84 |
+| SC-010 | 37 of 37 family presets judged, google_ads not covered | 37 of 37, google_ads not covered | pass | out/g18/sdk-summary.md:85 |
+| SC-011 | github_mcp scope selection checked; tinfoil_websearch not covered | 2 of 2 cases pass; tinfoil_websearch not covered (its catalog has no MCP connection) | pass | out/g18/sdk-summary.md:97 |
+| SC-012 | every SDK call result records further requests | 6,430 of 6,430; Tinfoil SDK 340 of 340 | pass | out/g18/sdk-summary.md:87; out/g18/tinfoil-sdk-summary.md:37 |
+| SC-013 | test-supplied results say so and have their shipped-config result | 2,178 of 2,178; Tinfoil SDK 170 of 170 | pass | out/g18/sdk-summary.md:88; out/g18/tinfoil-sdk-summary.md:38 |
+| SC-014 | spec 002's results, summary and schema unchanged; every spec 003 record valid | 3 of 3 sha256 equal before and after; 6,468 and 345 records valid | pass | `.scratch/g18-t046.txt`, `.scratch/g18-validate.txt` |
+| SC-015 | every SDK call result names the pinned module version | 6,430 of 6,430 | pass | out/g18/sdk-summary.md:89 |
+| SC-016 | not-run calls under FR-021 carry a reason, count per SDK in the summary | 0 of 0 (per SDK: none); Tinfoil SDK 0 of 0 | pass | out/g18/sdk-summary.md:90; out/g18/tinfoil-sdk-summary.md:39 |
+| SC-017 | every build-list difference listed, on-path ones marked drift | 69 listed, 2 marked drift (golang.org/x/crypto v0.57.0 -> v0.59.0, golang.org/x/net v0.60.0 -> v0.63.0); Tinfoil SDK 419 listed, 0 drift | pass | out/g18/sdk-summary.md:99; out/g18/tinfoil-sdk-summary.md:40 |
+
+Also in out/g18/sdk-summary.md: D-IM-32 1,221 unrecognized-variant credential-slot refusals per preset (line 91), FR-010
+(line 94). Exit statuses: failclosed 1 (3 fail records and 171 not_run of a kind spec 002's contract does not allow;
+`.scratch/g18_failclosed_exit.py`), sdkcheck-tinfoil 1 (2 fail records), sdkcheck 1 (180 fail records and 2 on-path
+drift), each equal to its contract (`.scratch/g18-exit-check.txt`).
+
+## GOAL 18: polish (T046-T047) and README section
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 T046 | section "T046" above: failclosed run into out/g18 (exit 1; 65,838 records, the same totals as RESULTS.md); sha256 of out/g18/results.jsonl, out/g18/summary.md and the spec 002 schema before and after sdkcheck-tinfoil (345 records) and sdkcheck with no --groups (6,468 records: sdk 6,431, attestation 10, mcp 27): equal (`.scratch/g18-t046.txt`); 6,468 and 345 records valid against spec 003's schema (`.scratch/g18-validate.txt`) | pass |
+| 2 summaries | out/g18/sdk-summary.md checks, all pass: SC-001 10 of 10, SC-003 306 of 306, FR-018 38 of 38, FR-004 (SC-004) 9 of 9, SC-009 393 of 393, SC-010 37 of 37 and google_ads not covered, SC-008 0 (sdk, attestation, mcp), SC-012 6,430 of 6,430, SC-013 2,178 of 2,178, SC-015 6,430 of 6,430, SC-016 0 of 0, D-IM-32 1,221, SC-005 6 of 6 and 4 of 4, FR-010 3 of 3 and the blocked result, SC-006 16 of 16, SC-007 4 of 4, SC-011 2 of 2 and tinfoil_websearch not covered, SC-017 69 listed and 2 drift; counts equal the spec's (SC-001 to SC-017 table in section "T047"); out/g18/tinfoil-sdk-summary.md SC-002 8 of 8 and 5 of 5 pass | pass |
+| 3 exit statuses | failclosed 1, sdkcheck-tinfoil 1, sdkcheck 1 (`.scratch/g18-failclosed.txt`, `.scratch/g18-t046.txt`); `.scratch/g13-exit-check.py`: tinfoil-sdk-summary.md fail records 2 -> exit 1, equal; sdk-summary.md fail records 180 and on-path drift 2 -> exit 1, equal; `.scratch/g18_failclosed_exit.py` (spec 002 contracts/cli.md:33-37): fail 3 and 171 not_run of another kind -> exit 1, equal (`.scratch/g18-exit-check.txt`) | pass |
+| 4 T047 | section "T047" above: SC-001 to SC-017, 17 rows, each with the measured count or pass/fail from out/g18 and its evidence (summary file and line, or command output file) | pass |
+| 5 README | README.md section "Spec 003: SDK calls, attestation refusals and MCP checks" (lines 88-168): what each command checks, the build, test and run commands with .scratch/go.work.003 and .scratch/go.work.003-tinfoil, where results are written, the exit statuses and the causes of exit 1 at f3cbf08, pointers to findings.md and findings-2.md; `git diff 1b7b91f HEAD -- README.md`: added lines only; parallax grounded_verify of lines 88-149 against scripts/make-go-work-003.sh, contracts/cli.md and `.scratch/g18-t046.txt`: supported, confidence 1; of lines 150-168 against contracts/cli.md, findings.md, findings-2.md and the out/g18 summaries: supported, confidence 1; and against `.scratch/g18-fail-groups.txt` (the out/g18 fail-record groups counted from the records): supported, confidence 1; grep of the section for a list of evaluative words: no match | pass |
+| 6 tasks, tests, diffs | tasks.md `- [x] T001`-`T047` 47 lines, 0 unchecked (`.scratch/g18-tasks.txt`); `go test -count=1 ./sdkcore/... ./sdkharness/...` (go.work.003): 21 packages ok, exit 0; `./sdktinfoil/...` (go.work.003-tinfoil): 3 packages ok, exit 0; `git diff 39652db HEAD` on spec.md, plan.md, quickstart.md: 0 lines; `git diff 23b4c9f HEAD -- harness`: 0 lines (`.scratch/g18-item6.txt`) | pass |
