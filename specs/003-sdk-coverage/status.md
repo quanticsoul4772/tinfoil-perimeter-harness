@@ -536,3 +536,28 @@ GOAL 19 items 2 and 4, further evidence:
   confidence 1, the latter after the drift correction).
 - The Results section's sdkcheck-tinfoil and sdkcheck counts come from out/g18, as item 2 requires; the README
   command run into out/g19 gave the same counts (`.scratch/g19-exit-check.txt`).
+
+GOAL 19 item 4, consolidated record of the grounded_verify calls on the README (all on README.md as committed at the
+time of the call; the last README change, 3671990, touched lines 174 and 185 only, which no count or finding is on):
+
+| README section, lines | Sources | Verdict, confidence |
+|---|---|---|
+| Results, failclosed rows, 19-33 | out/g18/summary.md 1-56 | supported, 1 |
+| Results, sdkcheck-tinfoil row, 23-32 | out/g18/tinfoil-sdk-summary.md 1-40 | supported, 1 |
+| Results, sdkcheck rows and notes, 23-46 | out/g18/sdk-summary.md 1-19, 80-99 | supported, 1 |
+| Results, all rows, 19-46 | out/g18/summary.md, sdk-summary.md, tinfoil-sdk-summary.md, `.scratch/g19-failclosed-groups.txt` | supported, 1 |
+| Findings, gitlab, 51-52 | RESULTS.md 11-32 | supported, 1 |
+| Findings, AWS CBOR, SES v2, openai, 53-62 | findings.md 9-22, 50-56, 79-92 | supported, 1 |
+| Findings, cloudflare, customer.io, GenAI, Tinfoil SDK, 63-70 | findings.md 50-66, 79-97; out/g18/tinfoil-sdk-summary.md 42-48 | supported, 1 |
+| Findings, s3, Bedrock, 71-76 | findings-2.md 41-70 | supported, 1 |
+| Also recorded, 1,221 refusals, 80-82 | findings-2.md 10-40 | supported, 1 |
+| Also recorded, drift, 83-85 (before the fix) | findings.md 100-108 | refuted (openai-go's versions); README corrected |
+| Also recorded, drift, 83-86 (after the fix) | findings.md 100-108 | supported, 1 |
+| Findings, whole section, 47-87 | findings.md, findings-2.md 10-70, RESULTS.md 21-32, out/g18/tinfoil-sdk-summary.md 42-48 | supported, 1 |
+| What is not tested, 88-103 | RESULTS.md 33-51, out/g18/sdk-summary.md 92-94, 308-320, findings-2.md 1-9 | supported, 1 |
+| Requirements, 104-115 | `.scratch/g19-requirements.txt` | supported, 1 |
+| Output files, 159-176 | `.scratch/g19-output-files.txt`, `.scratch/g18-t046.txt` | supported, 1 |
+| whole README, evaluative wording | README.md | supported, 1 |
+
+Item 2 order and item 5 commands: `.scratch/g19-order-and-commands.txt` (headings in the required order; the Commands
+section unchanged since ec9c308; its 11 command lines equal the lines run into out/g19).
