@@ -115,6 +115,40 @@ func TestClassifyAWSByName(t *testing.T) {
 	}
 }
 
+// The aws_ses preset holds SES v1 form-API operations (POST /) and SES v2 REST operations; where both share a name,
+// the v1 operation keeps the plain name (CreateConfigurationSet) and the v2 one carries a suffix
+// (CreateConfigurationSet.any.a256f0d0d1c1). A sesv2 row is expected as the aws_ses operation its request matches by
+// method and path, from the module's schemas/schemas.go (decisions.md D-IM-28). ByPath ignores a trailing "/", so
+// GetMessageInsights (preset path /v2/email/insights/{MessageId}/) keeps its operation (decisions.md D-IM-29).
+func TestClassifySESv2ByRequest(t *testing.T) {
+	cat, err := expect.Load("../../../harness/oracle/catalog-f3cbf08.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var sdk SDK
+	for _, s := range sdks() {
+		if s.Name == "aws-sesv2" {
+			sdk = s
+		}
+	}
+	eps, err := Extract(sdk.Kind, "testdata/sesv2", sdk.Prefix)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[string]string{}
+	for _, r := range Classify(sdk, eps, cat).Rows {
+		got[r.Endpoint] = r.Match + " " + r.OperationID
+	}
+	want := map[string]string{
+		"CreateConfigurationSet": "one CreateConfigurationSet.any.a256f0d0d1c1",
+		"GetAccount":             "one GetAccount",
+		"GetMessageInsights":     "one GetMessageInsights",
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("sesv2 rows:\n got %v\nwant %v", got, want)
+	}
+}
+
 // A module matched against several presets gets one call table per preset, so each table has one row per endpoint:
 // s3@v1.116.2 was classified against aws_s3 and s3 in one table, which counted two pairs per endpoint and was
 // sampled down (decisions.md D-IM-07).

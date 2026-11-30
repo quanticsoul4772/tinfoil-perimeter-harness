@@ -979,3 +979,35 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   fail records would still give 1)
 - Scores: A 96, B 3, C 5 (confidence 0.955) | Lead: 91 | Result: A. Replaces the question put to the user in the GOAL 13
   reply, which CLAUDE.md routes through parallax.
+
+## Fail-record correctness (GOAL 14)
+
+### D-IM-28 (sesv2 rows matched by request)
+- Phase: GOAL 14 item 1 | Tool: mcp__parallax__decide
+- Question: how sdkcalls gives an AWS sesv2 operation its expected aws_ses operation. The aws_ses preset at f3cbf08
+  holds SES v1 form-API operations (POST /) and SES v2 REST operations; where both share a name the v1 operation keeps
+  the plain name (CreateConfigurationSet) and the v2 one carries a suffix (CreateConfigurationSet.any.a256f0d0d1c1), so
+  name matching gave 14 sesv2 rows a v1 operation the SDK does not send (GOAL 13 fail records). The pinned sesv2
+  module v1.80.2 declares each operation's HTTP method and URI in schemas/schemas.go (117 operations).
+- Options: A read method and URI from schemas/schemas.go for AWS SDKs and match the SDKs marked as REST-addressed
+  (sesv2 only) by method and path (expect.ByPath), every other AWS SDK keeps name matching; B every AWS SDK by name,
+  falling back to method and path when the named operation's differ; C every AWS SDK by method and path only; D name
+  matching, for sesv2 picking among IDs <name> and <name>.* the one whose method and path equal the request's
+- Scores: A 88, B 40, C 8, D 55 (confidence 0.67) | Lead: 33 | Result: A.
+- Code (test first): sdkcore/cmd/sdkcalls Extract reads the aws module's schemas/schemas.go, SDK.ByRequest (set for
+  aws-sesv2) selects ByPath in Classify. `TestClassifySESv2ByRequest` (fixture testdata/sesv2) failed before
+  (`.scratch/g14-sesv2-testfirst.txt`: CreateConfigurationSet expected as the v1 operation CreateConfigurationSet) and
+  passes after (`.scratch/g14-sesv2-after.txt`: CreateConfigurationSet.any.a256f0d0d1c1).
+- Effect on the call tables (`.scratch/g14-sdkcalls-run.txt`, `.scratch/g14-compare.txt`): 14 sesv2 rows of
+  sdkharness/sdk/aws/calltable.json changed operation ID (effects unchanged); endpoint, one-operation, unmatched and
+  row counts of all 26 tables equal recount-3.md, so no recount.
+
+### D-IM-29 (preset paths with a trailing "/")
+- Phase: GOAL 14 item 1 | Tool: mcp__parallax__decide
+- Question: what the call table expects for sesv2 GetEmailAddressInsights and GetMessageInsights, whose aws_ses paths
+  end in "/" (/v2/email/email-address-insights/, /v2/email/insights/{MessageId}/) while the SDK sends the path without
+  it; the Perimeter refused both requests in GOAL 13 with "no operation matched".
+- Options: A keep ByPath's trailing-slash rule: the rows expect GetEmailAddressInsights and GetMessageInsights, the run
+  records the refusal as fail, findings.md classifies them as Perimeter behaviour; B ByPath slash-exact for all SDKs
+  (rows unmatched, other tables may change); C slash-exact for sesv2 only (rows unmatched)
+- Scores: A 88, B 8, C 14 (confidence 0.87) | Lead: 74 | Result: A.

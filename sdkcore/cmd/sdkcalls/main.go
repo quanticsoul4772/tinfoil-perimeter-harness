@@ -26,7 +26,7 @@ import (
 
 // Endpoint is one SDK call found in source.
 type Endpoint struct {
-	Method string // HTTP method; empty for AWS
+	Method string // HTTP method; for AWS, from the module's schemas/schemas.go when it has one
 	Host   string // host from the SDK's base path, when the source names one (google)
 	Path   string // path template with the SDK's base prefix; parameters as {name} or {}
 	Name   string // AWS operation name
@@ -35,20 +35,22 @@ type Endpoint struct {
 }
 
 var (
-	reFunc        = regexp.MustCompile(`^func (?:\((?:\w+ )?\*?(\w+)(?:\[[^\]]*\])?\) )?(\w+)`)
-	reFormatVerb  = regexp.MustCompile(`%[sdvq]`)
-	reStainless   = regexp.MustCompile(`path := (?:fmt\.Sprintf\()?"([^"]+)"`)
-	reHTTPMethod  = regexp.MustCompile(`http\.Method(\w+)`)
-	reCohere      = regexp.MustCompile(`baseURL\+"([^"]+)"`)
-	reCohereVerb  = regexp.MustCompile(`Method:\s*http\.Method(\w+)`)
-	reRouteDef    = regexp.MustCompile(`\b(route\w+)\s*=\s*route\("([^"]+)"\)`)
-	reWithPath    = regexp.MustCompile(`withPath\((route\w+)`)
-	reWithMethod  = regexp.MustCompile(`withMethod\(http\.Method(\w+)\)`)
-	reBasePath    = regexp.MustCompile(`const basePath = "([^"]+)"`)
-	reResolve     = regexp.MustCompile(`googleapi\.ResolveRelative\(c\.s\.BasePath, "([^"]+)"\)`)
-	reNewRequest  = regexp.MustCompile(`http\.NewRequest\("(\w+)"`)
-	reFormatMap   = regexp.MustCompile(`InternalFormatMap\("([^"]+)"`)
-	reAWSFile     = regexp.MustCompile(`^api_op_(\w+)\.go$`)
+	reFunc       = regexp.MustCompile(`^func (?:\((?:\w+ )?\*?(\w+)(?:\[[^\]]*\])?\) )?(\w+)`)
+	reFormatVerb = regexp.MustCompile(`%[sdvq]`)
+	reStainless  = regexp.MustCompile(`path := (?:fmt\.Sprintf\()?"([^"]+)"`)
+	reHTTPMethod = regexp.MustCompile(`http\.Method(\w+)`)
+	reCohere     = regexp.MustCompile(`baseURL\+"([^"]+)"`)
+	reCohereVerb = regexp.MustCompile(`Method:\s*http\.Method(\w+)`)
+	reRouteDef   = regexp.MustCompile(`\b(route\w+)\s*=\s*route\("([^"]+)"\)`)
+	reWithPath   = regexp.MustCompile(`withPath\((route\w+)`)
+	reWithMethod = regexp.MustCompile(`withMethod\(http\.Method(\w+)\)`)
+	reBasePath   = regexp.MustCompile(`const basePath = "([^"]+)"`)
+	reResolve    = regexp.MustCompile(`googleapi\.ResolveRelative\(c\.s\.BasePath, "([^"]+)"\)`)
+	reNewRequest = regexp.MustCompile(`http\.NewRequest\("(\w+)"`)
+	reFormatMap  = regexp.MustCompile(`InternalFormatMap\("([^"]+)"`)
+	reAWSFile    = regexp.MustCompile(`^api_op_(\w+)\.go$`)
+	reAWSSchema  = regexp.MustCompile(`var (\w+) = smithy\.NewSchema\(smithy\.ShapeID\{[^}]*\}, smithy\.ShapeTypeOperation, \d+, ` +
+		`&smithytraits\.HTTP\{Method: "(\w+)",\s*URI:\s*"([^"]+)"`)
 	reCustomerIO  = regexp.MustCompile(`"(?:%s)?(/api/v1/[^"]*|/v1/[^"]*)"`)
 	reLiteralVerb = regexp.MustCompile(`"(GET|POST|PUT|DELETE|PATCH)"|http\.Method(\w+)`)
 )
@@ -229,9 +231,19 @@ func Extract(kind, root, prefix string) ([]Endpoint, error) {
 			}
 		}
 	case "aws":
+		// The module's operation schemas give each operation's HTTP method and URI (decisions.md D-IM-28).
+		http := map[string][2]string{}
+		for _, f := range files {
+			if f.rel == "schemas/schemas.go" {
+				for _, m := range reAWSSchema.FindAllStringSubmatch(strings.Join(f.lines, "\n"), -1) {
+					http[m[1]] = [2]string{m[2], strings.SplitN(m[3], "?", 2)[0]}
+				}
+			}
+		}
 		for _, f := range files {
 			if m := reAWSFile.FindStringSubmatch(path.Base(f.rel)); m != nil {
-				out = append(out, Endpoint{Name: m[1], Source: f.rel + ":1", Func: "Client." + m[1]})
+				h := http[m[1]]
+				out = append(out, Endpoint{Name: m[1], Method: h[0], Path: h[1], Source: f.rel + ":1", Func: "Client." + m[1]})
 			}
 		}
 	case "customerio":
@@ -263,6 +275,9 @@ type SDK struct {
 	Subdir  string   // directory inside the module, when only part of it is the SDK
 	Prefix  string   // base path prefix the SDK prepends
 	Presets []string // presets its endpoints are matched against
+	// ByRequest matches an AWS SDK's endpoints by method and path instead of operation name: the preset names the
+	// SDK's REST operations differently where another API's operation has the same name (decisions.md D-IM-28).
+	ByRequest bool
 }
 
 // threshold is FR-018's limit: SDKs with fewer one-operation endpoints are sent in full (decisions.md D-CL-02).
@@ -285,7 +300,7 @@ func Classify(sdk SDK, eps []Endpoint, cat *expect.Catalog) calltable.Table {
 		found := false
 		for _, preset := range sdk.Presets {
 			var x expect.Expectation
-			if sdk.Kind == "aws" {
+			if sdk.Kind == "aws" && !sdk.ByRequest {
 				x = cat.ByName(preset, e.Name, false, "", "")
 			} else {
 				x = cat.ByPath(preset, e.Method, e.Host, e.Path)
@@ -453,7 +468,10 @@ func sdks() []SDK {
 		{"transcribe", "v1.68.2", []string{"aws_transcribe"}},
 	} {
 		list = append(list, SDK{Name: "aws-" + a.svc, Module: "github.com/aws/aws-sdk-go-v2/service/" + a.svc,
-			Version: a.version, Kind: "aws", Presets: a.presets})
+			Version: a.version, Kind: "aws", Presets: a.presets,
+			// aws_ses names the sesv2 REST operations with a suffix where an SES v1 operation has the same name
+			// (CreateConfigurationSet.any.a256f0d0d1c1), so sesv2 rows are matched by method and path (D-IM-28).
+			ByRequest: a.svc == "sesv2"})
 	}
 	return list
 }
