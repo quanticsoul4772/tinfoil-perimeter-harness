@@ -525,3 +525,14 @@ GOAL 19 items 2 and 4, further evidence:
   fail 3, not_run 137; policy-direct (the F-G3 passes) 5; end-to-end (F-G2 not_run 34 and F-G3 not_run 5) 39; all
   rows 65,838; equal to README.md's Results table and to `.scratch/g19-failclosed-groups.txt` from the records.
 - After these edits: local-path and ID greps find nothing, 21 links, 0 broken (`.scratch/g19-grep-3.txt`).
+- Requirements (README lines 104-115) against `.scratch/g19-requirements.txt` (go 1.27.3 in harness, sdkcore,
+  sdkharness and sdktinfoil go.mod and in both workspace scripts; the checkout's origin
+  https://github.com/tinfoilsh/confidential-agent-monitor at f3cbf08f2959782e496a37b97cda0b94497e4def; both scripts
+  bash; the README run used go1.27.3): parallax grounded_verify supported, confidence 1.
+- Output files (README lines 159-176) against `.scratch/g19-output-files.txt` (the files the README commands wrote
+  into out/g19, the record fields of each results file, the groups and summary headings) and `.scratch/g18-t046.txt`
+  (failclosed files unchanged by the spec 003 commands): parallax grounded_verify supported, confidence 1.
+- "Also recorded" lines (README 80-86): verified in the item 4 recheck above (80-82 and 83-86 each supported,
+  confidence 1, the latter after the drift correction).
+- The Results section's sdkcheck-tinfoil and sdkcheck counts come from out/g18, as item 2 requires; the README
+  command run into out/g19 gave the same counts (`.scratch/g19-exit-check.txt`).
