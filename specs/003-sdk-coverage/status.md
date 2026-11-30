@@ -597,3 +597,18 @@ confidence 1, no contradicting finding):
 | 80-82 | 1,221 unrecognized-key refusals | findings-2.md 10-40 (earlier call) |
 | 83-86 | x/crypto and x/net versions and requirers | findings.md 100-108 (after the correction) |
 | 90-98 | 39 end-to-end not run; 4 attestation refusals not run; 6 pass | RESULTS.md 33-51; out/g18/sdk-summary.md 92, 308-316 |
+
+GOAL 19 items 2 and 4, last checks:
+- Item 2, one script against the goal's full list in its order: `python .scratch/g19_item2.py README.md`
+  (`.scratch/g19-item2.txt`): 33 checks, 0 failed (section order; intro with commit; a count row for each of the 6
+  groups; each of the 10 finding lines with its record count and an evidence link, and the 2 "Also recorded" lines
+  with a link; the 3 untested areas with why; Go 1.27.3, git clone and checkout, POSIX shell; PERIMETER_CHECKOUT, GO
+  and OUT set and used; workspace scripts, build, test and the three runs; output files described, not linked; layout;
+  specifications, decisions and research; license; no IDs; no reference outside the repository; no listed evaluative
+  word). First run: 1 failed, from the script (a count split across a line break; the "Also recorded" lines read as
+  finding lines); the script was corrected, README.md unchanged.
+- Item 4, the findings whose earlier calls cited findings.md's cause lines off by two re-run with the full cause
+  entries (findings.md 25-58 request table and causes, 79-96 group rows): openai, cloudflare, customer.io, Google
+  GenAI each supported, confidence 1, no evidence missing; Tinfoil SDK (findings.md 9-22, 79-99, out/g18/tinfoil-sdk-
+  summary.md 42-48) supported, confidence 1; failclosed rows 25-27 against the whole out/g18/summary.md supported,
+  confidence 1.
