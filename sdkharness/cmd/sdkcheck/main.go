@@ -1,11 +1,13 @@
-// Command sdkcheck runs spec 003's vendor SDK, attestation and MCP groups (contracts/cli.md; tasks.md T036). The sdk
-// group sends every row of the nine vendor call tables through the Perimeter's own HTTP handling in process
-// (sdkharness/sdk) and writes <out>/sdk-results.jsonl and <out>/sdk-summary.md. The Tinfoil SDK group's results in the
-// same --out (sdkcheck-tinfoil) are counted in the checks across both groups (spec SC-001, SC-003, SC-009).
+// Command sdkcheck runs spec 003's vendor SDK, attestation and MCP groups (contracts/cli.md; tasks.md T036, T039). The
+// sdk group sends every row of the nine vendor call tables through the Perimeter's own HTTP handling in process
+// (sdkharness/sdk); the attestation group produces the Tinfoil attestation refusals a stub can cause
+// (sdkharness/attest). The groups run write <out>/sdk-results.jsonl and <out>/sdk-summary.md. The Tinfoil SDK group's
+// results in the same --out (sdkcheck-tinfoil) are counted in the sdk group's checks (spec SC-001, SC-003, SC-009).
 package main
 
 import (
 	"bufio"
+	"context"
 	"encoding/json"
 	"errors"
 	"flag"
@@ -22,6 +24,7 @@ import (
 	"perimeter-failclosed/sdkcore/drift"
 	"perimeter-failclosed/sdkcore/expect"
 	"perimeter-failclosed/sdkcore/record"
+	"perimeter-failclosed/sdkharness/attest"
 	"perimeter-failclosed/sdkharness/sdk"
 )
 
@@ -35,11 +38,11 @@ const (
 	tinfoilTablePath = "sdktinfoil/calls/calltable.json"
 )
 
-// allGroups are the groups of contracts/cli.md; built says which this command runs so far (tasks.md T039 and T045
-// add attestation and mcp).
+// allGroups are the groups of contracts/cli.md; built says which this command runs so far (tasks.md T045 adds mcp;
+// decisions.md D-IM-26).
 var (
 	allGroups = []string{"sdk", "attestation", "mcp"}
-	built     = map[string]bool{"sdk": true}
+	built     = map[string]bool{"sdk": true, "attestation": true}
 )
 
 func main() { os.Exit(cli(os.Args[1:], os.Stdout, os.Stderr)) }
@@ -66,7 +69,9 @@ func cli(args []string, stdout, stderr io.Writer) int {
 	if *perimeter == "" || *out == "" || fs.NArg() != 0 {
 		return usage(stderr, "--perimeter and --out are required")
 	}
+	selected := map[string]bool{}
 	for _, g := range strings.Split(*groups, ",") {
+		selected[g] = true
 		known := false
 		for _, a := range allGroups {
 			known = known || g == a
@@ -75,10 +80,10 @@ func cli(args []string, stdout, stderr io.Writer) int {
 			return usage(stderr, "unknown group %q", g)
 		}
 		if !built[g] {
-			return usage(stderr, "group %s is not built yet (tasks.md T039, T045)", g)
+			return usage(stderr, "group %s is not built yet (tasks.md T045)", g)
 		}
 	}
-	code, err := run(*perimeter, *out, stdout)
+	code, err := run(*perimeter, *out, selected, stdout)
 	if err != nil {
 		return usage(stderr, "%v", err)
 	}
@@ -177,7 +182,7 @@ func (o outcome) code() int {
 	return 0
 }
 
-func run(perimeter, out string, stdout io.Writer) (int, error) {
+func run(perimeter, out string, groups map[string]bool, stdout io.Writer) (int, error) {
 	start := time.Now()
 	if _, err := os.Stat(perimeter); err != nil {
 		return 0, fmt.Errorf("Perimeter checkout: %w", err)
@@ -219,17 +224,26 @@ func run(perimeter, out string, stdout io.Writer) (int, error) {
 		return 0, err
 	}
 
-	res, err := sdk.Run(sdk.Options{Catalog: cat})
-	if err != nil {
-		return 0, err
+	var res sdk.Result
+	if groups["sdk"] {
+		if res, err = sdk.Run(sdk.Options{Catalog: cat}); err != nil {
+			return 0, err
+		}
+	}
+	var att attest.Result
+	if groups["attestation"] {
+		if att, err = attest.Run(context.Background()); err != nil {
+			return 0, err
+		}
 	}
 	w, err := record.Create(out, record.PrefixSDK, schema, res.Pinned)
 	if err != nil {
 		return 0, err
 	}
-	o := outcome{commit: commit, diffs: diffs, unserved: res.Unserved}
+	unserved := append(append([]string(nil), res.Unserved...), att.Unserved...)
+	o := outcome{commit: commit, diffs: diffs, unserved: unserved}
 	written := 0
-	for _, rec := range res.Records {
+	for _, rec := range append(append([]record.Record(nil), res.Records...), att.Records...) {
 		rec.PerimeterCommit = commit
 		if err := w.Write(rec); err != nil {
 			o.invalid = true
@@ -241,7 +255,17 @@ func run(perimeter, out string, stdout io.Writer) (int, error) {
 			o.failed = true
 		}
 	}
-	checks := res.Checks(tinRecs, tinTable)
+	var checks []record.Check
+	var sections []record.Section
+	if groups["sdk"] {
+		checks = append(checks, res.Checks(tinRecs, tinTable)...)
+		sections = append(sections, res.VertexSection())
+	}
+	if groups["attestation"] {
+		// SC-005, and SC-008 over the attestation group's dials (the sdk group's SC-008 counts its own)
+		checks = append(checks, att.Checks()...)
+		sections = append(sections, record.Section{Title: "Attestation refusals (research F-S4-04)", Lines: att.Fragments()})
+	}
 	drifted := 0
 	for _, d := range diffs {
 		if d.Drift {
@@ -251,12 +275,17 @@ func run(perimeter, out string, stdout io.Writer) (int, error) {
 	checks = append(checks, record.Check{Name: "SC-017",
 		Text: fmt.Sprintf("%d build-list differences against cmd/perimeter's build list listed, %d on the Perimeter's path marked drift",
 			len(diffs), drifted), Pass: true})
-	tinNote := fmt.Sprintf("%d Tinfoil SDK records read from %s-results.jsonl", len(tinRecs), record.PrefixTinfoilSDK)
+	note := ""
+	if groups["sdk"] {
+		tinNote := fmt.Sprintf("%d Tinfoil SDK records read from %s-results.jsonl", len(tinRecs), record.PrefixTinfoilSDK)
+		sections = append(sections, record.Section{Title: "Tinfoil SDK group", Lines: []string{"- " + tinNote}})
+		note = "; " + tinNote
+	}
 	if err := w.Close(record.Summary{ExpectationsCommit: expectationsCommit, PerimeterCommit: commit,
-		Duration: time.Since(start).Round(time.Second).String(), Unserved: res.Unserved, BuildList: diffs, Checks: checks,
-		Sections: []record.Section{res.VertexSection(), {Title: "Tinfoil SDK group", Lines: []string{"- " + tinNote}}}}); err != nil {
+		Duration: time.Since(start).Round(time.Second).String(), Unserved: unserved, BuildList: diffs, Checks: checks,
+		Sections: sections}); err != nil {
 		return 0, err
 	}
-	fmt.Fprintf(stdout, "wrote %d records to %s; %s\n", written, filepath.Join(out, record.PrefixSDK+"-results.jsonl"), tinNote)
+	fmt.Fprintf(stdout, "wrote %d records to %s%s\n", written, filepath.Join(out, record.PrefixSDK+"-results.jsonl"), note)
 	return o.code(), nil
 }

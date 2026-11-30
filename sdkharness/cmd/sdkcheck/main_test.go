@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"encoding/json"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
@@ -28,7 +29,8 @@ func checkout(t *testing.T) string {
 }
 
 // Usage and setup errors exit 2 (contracts/cli.md): no command, another command, a missing flag, a missing
-// checkout, an unknown group, and the groups whose checks tasks.md T039 and T045 add.
+// checkout, an unknown group, and the mcp group, whose checks tasks.md T045 adds (decisions.md D-IM-26; the
+// attestation group is built by T039).
 func TestUsageErrors(t *testing.T) {
 	for _, args := range [][]string{
 		{},
@@ -37,8 +39,8 @@ func TestUsageErrors(t *testing.T) {
 		{"run", "--perimeter", t.TempDir()},
 		{"run", "--perimeter", filepath.Join(t.TempDir(), "missing"), "--out", t.TempDir(), "--groups", "sdk"},
 		{"run", "--perimeter", t.TempDir(), "--out", t.TempDir(), "--groups", "sdk,other"},
-		{"run", "--perimeter", t.TempDir(), "--out", t.TempDir(), "--groups", "attestation"},
 		{"run", "--perimeter", t.TempDir(), "--out", t.TempDir(), "--groups", "mcp"},
+		{"run", "--perimeter", t.TempDir(), "--out", t.TempDir(), "--groups", "attestation,mcp"},
 	} {
 		if code := cli(args, io.Discard, io.Discard); code != 2 {
 			t.Errorf("cli(%q) = %d, want 2", args, code)
@@ -160,5 +162,76 @@ func TestRunSDKGroup(t *testing.T) {
 	}
 	if t.Failed() {
 		t.Logf("summary:\n%s", sum)
+	}
+}
+
+// run --perimeter --out --groups attestation (tasks.md T039, quickstart scenario 3) writes sdk-results.jsonl and
+// sdk-summary.md with the attestation group's 10 records: the 6 stub-reachable refusals of research F-S4-04 pass with
+// their expected fragments and connection_instance none, the 4 others are not run with the reason (FR-008, FR-009);
+// every record validates; the summary states SC-005 and SC-008; the exit status is the one contracts/cli.md gives for
+// that summary.
+func TestRunAttestationGroup(t *testing.T) {
+	out := t.TempDir()
+	code := cli([]string{"run", "--perimeter", checkout(t), "--out", out, "--groups", "attestation"}, io.Discard, os.Stderr)
+	if code == 2 {
+		t.Fatalf("exit status 2: the attestation group is not run")
+	}
+	recs := readRecords(t, filepath.Join(out, "sdk-results.jsonl"))
+	sumRaw, err := os.ReadFile(filepath.Join(out, "sdk-summary.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	sum := string(sumRaw)
+	schema, err := record.LoadSchema("../../../specs/003-sdk-coverage/contracts/sdk-result-record.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	pass, notRun, failed := 0, 0, false
+	for _, r := range recs {
+		raw, _ := json.Marshal(r)
+		var v any
+		_ = json.Unmarshal(raw, &v)
+		if err := schema.Validate(v); err != nil {
+			t.Errorf("record does not validate: %v: %s", err, raw)
+		}
+		if r.Group != "attestation" || r.PerimeterCommit != expectationsCommit {
+			t.Errorf("record group %q commit %q, want attestation and %s", r.Group, r.PerimeterCommit, expectationsCommit)
+		}
+		switch r.Outcome {
+		case "pass":
+			pass++
+			if !strings.Contains(r.ObservedText, r.ExpectedText) || r.ConnectionInstance != "none" {
+				t.Errorf("%s: pass with observed %q, instance %q", r.Refusal, r.ObservedText, r.ConnectionInstance)
+			}
+			if !strings.Contains(sum, fmt.Sprintf("%q", r.ExpectedText)) {
+				t.Errorf("summary does not record the fragment %q", r.ExpectedText)
+			}
+		case "not_run":
+			notRun++
+		default:
+			failed = true
+			t.Errorf("%s: outcome %s, observed %q", r.Refusal, r.Outcome, r.ObservedText)
+		}
+	}
+	if len(recs) != 10 || pass != 6 || notRun != 4 {
+		t.Errorf("%d records, %d pass, %d not_run; want 10, 6 and 4", len(recs), pass, notRun)
+	}
+	for _, line := range []string{"- Perimeter commit: " + expectationsCommit, "- Commit mismatch: no", "## Checks",
+		"| SC-005 | 6 of 6 stub-reachable refusals pass with the expected fragment recorded (", "4 of 4 others not run with the reason | pass |",
+		"| SC-008 | 0 dials to addresses the run does not serve | pass |", "| SC-017 |", "## Build-list differences"} {
+		if !strings.Contains(sum, line) {
+			t.Errorf("summary lacks %q", line)
+		}
+	}
+	want := 0
+	if failed || strings.Contains(sum, "- Commit mismatch: yes") || strings.Contains(sum, "| yes |") ||
+		!strings.Contains(sum, "- Unserved dials: none") {
+		want = 1
+	}
+	if code != want {
+		t.Errorf("exit status %d, want %d per contracts/cli.md for this summary", code, want)
+	}
+	if t.Failed() {
+		t.Logf("attestation summary:\n%s", sum)
 	}
 }

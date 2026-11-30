@@ -1077,3 +1077,38 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
 - Code (test first): run.go requestText, appended to the reason of both credential-slot outcomes. `TestSlotRefusal`
   requires each credential-slot refusal record's reason to name its first request; it failed before for 1,223 records
   (`.scratch/g16-req-testfirst.txt`) and passes after (`.scratch/g16-req-after.txt`).
+
+## Tinfoil attestation refusals (GOAL 15, T037-T039)
+
+### D-IM-34 (attestation stub and the handshake-failure refusal)
+- Phase: GOAL 15 T037-T038 | Tool: mcp__parallax__decide
+- Question: how the stub produces F-S4-04's "fetch attestation: %w" refusal (the base transport's dial or TLS handshake
+  fails).
+- Options: A the stub answers the dial with a certificate from a CA the base transport does not trust (x509: certificate
+  signed by unknown authority); B the dial returns an error; C the stub closes the pipe before the handshake; D the stub
+  never answers and the handshake times out
+- Scores: A 82, B 68, C 55, D 15 (confidence 0.57) | Lead: 14 | Result: A.
+- Code (test first): sdkharness/attest attest.go (Refusals, the 10 rows of F-S4-04; Open calls connector/tinfoil Attest
+  with a worker.Host {Dial, Secret, Configured} and the stub's base transport, netx.Transport over the stub's dial with
+  the stub's CA as root; Judge applies FR-008; Run gives 10 records; Checks gives SC-005 and SC-008) and stub.go (TLS
+  over net.Pipe for inference.tinfoil.sh:443 only, other dials recorded; modes untrusted certificate, 503, body shorter
+  than its Content-Length, 32 MiB + 1 bytes, bytes that are no attestation document). The stub queues its writes and
+  ignores write deadlines: net.Pipe is unbuffered, and without the queue the stub's handshake flight and the client's
+  alert blocked each other until "TLS handshake timeout" (first run of the test), and tls.Conn.Close's write deadline of
+  now dropped queued replies ("fetch attestation: EOF"); the stub reads while closing so the client's close_notify does
+  not wait 5 s. `attest_test.go` (T037) failed before attest.go and stub.go existed (`.scratch/g15-t037-testfirst.txt`,
+  undefined: Refusals, Open, Judge) and passes after (`.scratch/g15-t037-after.txt`), each fragment and observed text
+  logged.
+- Scope: the "verify Tinfoil attestation" case serves bytes that are no attestation document, so VerifyV3 rejects them
+  at parsing, before any signature check (F-S4-04: "malformed bytes fail at document.Parse"); the 4 refusals that guard
+  the enclave's identity need a document that passes verification and are recorded not run (FR-009, D-S4-01). SC-005's
+  passes therefore say nothing about a forged or tampered document.
+
+### D-IM-35 (T039: attestation group in sdkcheck)
+- Phase: GOAL 15 T039 | Tool: none (tasks.md T039 and D-IM-26: exit 2 for --groups attestation ends with T039; mcp keeps
+  exit 2 until T045)
+- Code (test first): sdkharness/cmd/sdkcheck main.go runs the groups --groups selects; the attestation group's records
+  go to sdk-results.jsonl, its checks SC-005 and SC-008 and a section with each refusal's expected fragment and observed
+  text to sdk-summary.md; the build list and SC-017 as for the sdk group. `TestRunAttestationGroup` failed before (exit
+  status 2, `.scratch/g15-t039-testfirst.txt`) and passes after (`.scratch/g15-t039-after.txt`); `TestUsageErrors`
+  keeps --groups mcp and attestation,mcp at exit 2.

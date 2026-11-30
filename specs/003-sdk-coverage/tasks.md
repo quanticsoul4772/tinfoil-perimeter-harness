@@ -155,15 +155,15 @@ SC-013, SC-015, SC-016 read from the summaries.
 
 **Independent Test**: `sdkcheck run --groups attestation`; SC-005.
 
-- [ ] T037 [US2] Write `sdkharness/attest/attest_test.go`: `Attest` called directly with a `worker.Host{Dial, Secret,
+- [x] T037 [US2] Write `sdkharness/attest/attest_test.go`: `Attest` called directly with a `worker.Host{Dial, Secret,
   Configured}` and a base transport dialing an in-process stub over `net.Pipe` that trusts the stub's CA (F-S4-01); one
   case per stub-reachable refusal of F-S4-04 (key not configured; dial or handshake failure; non-200; broken read;
   more than 32 MiB; bytes `VerifyV3` rejects); pass only when the error text contains the expected fragment (fixed text
   up to the first format verb, or the stub's read error) and no connection instance is returned, the fragment recorded
   (FR-008, D-SP-05, D-CK-01); the 4 refusals needing a verified document recorded not run with the reason (FR-009,
   F-S4-03)
-- [ ] T038 [US2] Implement `sdkharness/attest/attest.go` and `sdkharness/attest/stub.go` to pass T037
-- [ ] T039 [US2] Add the attestation group to `sdkharness/cmd/sdkcheck/main.go` (`--groups attestation`) with a test
+- [x] T038 [US2] Implement `sdkharness/attest/attest.go` and `sdkharness/attest/stub.go` to pass T037
+- [x] T039 [US2] Add the attestation group to `sdkharness/cmd/sdkcheck/main.go` (`--groups attestation`) with a test
   case in `sdkharness/cmd/sdkcheck/main_test.go`
 
 **Checkpoint**: quickstart scenario 3.

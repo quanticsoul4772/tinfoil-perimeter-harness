@@ -372,3 +372,24 @@ GOAL 16 evidence added after the commit 260bad3:
   `.scratch/g16-count.txt`: supported, confidence 1. Items 5-7 after the rerun: exit checks equal (exit 1 and 1;
   `.scratch/g16-exit-check.txt`), 6,431 and 345 records valid (`.scratch/g16-validate.txt`), 19 and 3 packages ok,
   diffs 0 lines, tasks.md blob unchanged (`.scratch/g16-item7.txt`).
+
+## GOAL 15: Tinfoil attestation refusals (T037-T039, quickstart scenario 3)
+
+Code and records: sdkharness/attest (attest.go, stub.go, attest_test.go), sdkharness/cmd/sdkcheck (main.go,
+main_test.go), decisions.md D-IM-34 and D-IM-35, tasks.md T037-T039 checked; all in the commit that adds this section.
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 T037 test first | `go test ./sdkharness/attest/` with only attest_test.go: build failed, undefined: Refusals, Open, Judge, Refusal, Opened (`.scratch/g15-t037-testfirst.txt`); after attest.go and stub.go: TestStubReachableRefusals, TestJudge, TestRun pass (`.scratch/g15-t037-after.txt`). One case per stub-reachable refusal of F-S4-04, each passing only when Attest returns an error containing the fragment and no transport (FR-008), fragment and observed text logged: "Tinfoil API key is not configured"; "fetch attestation: " (x509: certificate signed by unknown authority); "attestation returned HTTP " (503); "unexpected EOF" (body shorter than its Content-Length); "attestation is too large" (32 MiB + 1 bytes); "verify Tinfoil attestation: " (bytes that are no attestation document). TestJudge: an error without the fragment, no error, or a returned instance is fail. TestRun: the 4 refusals needing a document that passes verification recorded not_run with that reason (FR-009) | pass |
+| 2 T039 test first | `TestRunAttestationGroup` (sdkharness/cmd/sdkcheck/main_test.go) failed before the change: "exit status 2: the attestation group is not run" (`.scratch/g15-t039-testfirst.txt`); passes after, with TestUsageErrors (--groups mcp and attestation,mcp exit 2), TestExitStatus and TestRunSDKGroup (`.scratch/g15-t039-after.txt`) | pass |
+| 3 scenario 3 | `sdkcheck run --perimeter <checkout at f3cbf08f2959782e496a37b97cda0b94497e4def> --out out/g15 --groups attestation`: wrote 10 records to out/g15/sdk-results.jsonl and out/g15/sdk-summary.md (`.scratch/g15-scenario3.txt`). Summary: attestation 6 pass, 0 fail, 4 not_run; SC-005 "6 of 6 stub-reachable refusals pass with the expected fragment recorded (...); 4 of 4 others not run with the reason" pass; SC-008 "0 dials to addresses the run does not serve" pass; section "Attestation refusals (research F-S4-04)" with each expected fragment and observed text; Fail records none | pass |
+| 4 exit status | exit status 1; `python .scratch/g13-exit-check.py out/g15/sdk-results.jsonl out/g15/sdk-summary.md 1`: fail records 0, on-path drift 2 -> contracts/cli.md gives exit 1, command exited 1, equal (`.scratch/g15-exit-check.txt`) | pass |
+| 5 schema | `python .scratch/g13-validate.py out/g15/sdk-results.jsonl`: 10 records, 10 valid, exit 0 (`.scratch/g15-validate.txt`) | pass |
+| 6 tasks | grep of tasks.md: `- [x] T001`-`T039` 39 lines, `- [ ] T040`-`T047` 8 lines (`.scratch/g15-tasks.txt`) | pass |
+| 7 tests and diffs | `go test -count=1 ./sdkcore/... ./sdkharness/...` (go.work.003): 20 packages ok, exit 0; `./sdktinfoil/...` (go.work.003-tinfoil): 3 packages ok, exit 0; `git diff 39652db HEAD` on spec.md, plan.md, quickstart.md: 0 lines; `git diff 23b4c9f HEAD -- harness`: 0 lines (`.scratch/g15-item7.txt`) | pass |
+
+Scope of SC-005 (D-IM-34): the 6 passes show the Perimeter refusing an attestation fetch that is plainly broken (no
+key, untrusted certificate, error status, cut-off or oversized body, bytes that do not parse as a document, rejected
+before any signature check). The 4 refusals that guard the enclave's identity (invalid TLS key in a verified document,
+expired document, enclave key differing from the attested one, request to another origin) need a document that passes
+verification and are not run (FR-009), so no result here shows the Perimeter refusing a forged or tampered document.
