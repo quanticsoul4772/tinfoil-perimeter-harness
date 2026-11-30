@@ -344,3 +344,18 @@ GOAL 16 evidence added after the commit 260bad3:
   slot-refusal check; TestSlotRefusalCheck fails there at its assertion that a D-IM-32 check exists (run_test.go:384)
   and, after the change, passes its per-preset count assertions (sum 1,221 equal to the records; `.scratch/g16-after.txt`,
   out/g16/sdk-summary.md D-IM-32 row).
+- Item 2, per-preset assertion: TestSlotRefusalCheck now compares the per-preset counts the D-IM-32 check reports
+  (none when the check is absent) with the records before asserting the check's text and pass. Run against run.go and
+  checks.go at d15300f (`.scratch/g16-check-testfirst.txt`): FAIL at run_test.go:398, "check D-IM-32 per-preset
+  counts map[] (sum 0), want map[aws_bedrock:11 aws_certificate_manager:40 aws_cognito:100 aws_comprehend:85
+  aws_dynamo_db:58 aws_elb:51 aws_iam:180 aws_lambda:88 aws_rekognition:75 aws_s3:108 aws_ses:188 aws_sns:42 aws_sqs:23
+  aws_textract:25 aws_transcribe:44 s3:103] (sum 1221)"; against the GOAL 16 change: PASS
+  (`.scratch/g16-check-after.txt`). Item 7 rerun after this test change: 19 and 3 packages ok, both exit 0, tasks.md
+  blob unchanged (`.scratch/g16-item7b.txt`).
+- Item 4, headers: the run's capture keeps no request headers (sdkcore/capture Captured: target, connection, facts,
+  operation, error), so content type and SigV4 headers come from replaying the same rows through the same builder.
+  parallax grounded_verify: `.scratch/probe/g16req/main.go` builds each call as run.go's AWS group does (awscalls.Build,
+  awscalls.Config, static credentials with the placeholder-variant key tfm_<preset>_harness00; run.go 64-91, 180-194,
+  220-230, 403-418; aws/args.go 44-49), differing only in the transport: supported, confidence 1; argcheck.Recorder
+  records the request unchanged (argcheck.go 24-55): supported, confidence 1. Method, host and path of both requests
+  also appear in the run's own log (`.scratch/g16-scenario2-log.txt`:1766, 1878).

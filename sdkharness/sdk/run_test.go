@@ -380,25 +380,25 @@ func TestSlotRefusalCheck(t *testing.T) {
 			c = x
 		}
 	}
-	if c.Name == "" {
-		t.Fatal("no D-IM-32 check")
-	}
-	prefix := fmt.Sprintf("%d unrecognized-variant requests refused at the credential slot before matching, not judged (per preset: ", total)
-	if !strings.HasPrefix(c.Text, prefix) || !c.Pass {
-		t.Fatalf("D-IM-32 = %+v, want a pass starting %q", c, prefix)
-	}
+	// the per-preset counts the check reports (none when there is no check), compared with the records
 	got := map[string]int{}
 	sum := 0
-	for _, part := range strings.Split(strings.TrimSuffix(strings.TrimPrefix(c.Text, prefix), ")"), ", ") {
-		var preset string
-		var k int
-		if _, err := fmt.Sscanf(part, "%s %d", &preset, &k); err != nil {
-			t.Fatalf("per-preset part %q: %v", part, err)
+	if _, list, ok := strings.Cut(c.Text, "(per preset: "); ok {
+		for _, part := range strings.Split(strings.TrimSuffix(list, ")"), ", ") {
+			var preset string
+			var k int
+			if _, err := fmt.Sscanf(part, "%s %d", &preset, &k); err != nil {
+				t.Fatalf("per-preset part %q: %v", part, err)
+			}
+			got[preset] = k
+			sum += k
 		}
-		got[preset] = k
-		sum += k
 	}
 	if sum != total || fmt.Sprint(got) != fmt.Sprint(want) {
-		t.Errorf("per-preset counts %v (sum %d), want %v (sum %d)", got, sum, want, total)
+		t.Errorf("check D-IM-32 per-preset counts %v (sum %d), want %v (sum %d)", got, sum, want, total)
+	}
+	prefix := fmt.Sprintf("%d unrecognized-variant requests refused at the credential slot before matching, not judged (per preset: ", total)
+	if c.Name != "D-IM-32" || !strings.HasPrefix(c.Text, prefix) || !c.Pass {
+		t.Errorf("D-IM-32 = %+v, want a pass starting %q", c, prefix)
 	}
 }
