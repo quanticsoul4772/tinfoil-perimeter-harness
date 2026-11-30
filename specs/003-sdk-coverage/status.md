@@ -285,3 +285,9 @@ x/crypto v0.59.0, above cmd/perimeter's v0.60.0 and v0.57.0). Result: pass.
 GOAL 13 items 2 and 4, exit status: decided through parallax (decisions.md D-IM-27, A 96 against 3 and 5, lead 91):
 exit 1 stands for sdkcheck (200 fail records, x/crypto and x/net drift) and for sdkcheck-tinfoil (2 fail records), the
 status contracts/cli.md gives for those summaries. Result: pass.
+
+GOAL 13 item 4, exit status checked against contracts/cli.md (`.scratch/g13-exit-check.py`, `.scratch/g13-exit-check.txt`):
+both commands rerun against the f3cbf08 checkout into out/g13; the checker computes the contract's status from each
+summary and its records. tinfoil-sdk-summary.md: 2 fail records, 0 invalid, no commit mismatch, 0 on-path drift, no
+unserved dial, contract status 1, command exit 1, equal. sdk-summary.md: 200 fail records, 0 invalid, no commit
+mismatch, 2 on-path drift, no unserved dial, contract status 1, command exit 1, equal. Result: pass.
