@@ -1,7 +1,7 @@
 # Decisions: 003 SDK coverage
 
 Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-S*-* are in
-`D:\Projects\tinfoil\sdk-coverage-research.md`; D-S0-01 to D-S6-02 are recorded there.
+`docs/research/sdk-coverage-research.md`; D-S0-01 to D-S6-02 are recorded there.
 
 ## Specify
 

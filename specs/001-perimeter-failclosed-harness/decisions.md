@@ -341,7 +341,7 @@ A side-agent note pointed out that D-P1-02 and D-P2-04 verified Claude's own sum
 ## Pass 2 (after the unhonored stop condition)
 
 Pass 1 hit the stop condition "a write would land outside the workspace" at 15:06 (six scratch files in
-C:\Users\rbsmi\AppData\Local\Temp, recorded in status.md) and did not stop. Pass 2 writes only inside the
+the system temp directory, recorded in status.md) and did not stop. Pass 2 writes only inside the
 workspace.
 
 ### D-R2-01
@@ -360,7 +360,7 @@ workspace.
 - Result: claim over-scoped; replaced by D-R2-03 with the original Stage 2 verify claim
 
 ### D-R2-03 (precondition, original claim)
-- Evidence of the original result: session transcript `C:\Users\rbsmi\.claude\projects\D--Projects-tinfoil\6501f4d2-adca-4209-adb1-ee2e234c736a.jsonl` line 3851, 2026-11-28T22:46:47Z, mcp__parallax__verify on the spec input: supported
+- Evidence of the original result: session transcript (not in this repository) line 3851, 2026-11-28T22:46:47Z, mcp__parallax__verify on the spec input: supported
 - Tool: mcp__parallax__grounded_verify (same claim, against the files)
 - Scores: supported, confidence 1.0, 3 passes, 0 findings
 - Result: precondition met

@@ -1,7 +1,7 @@
 # Perimeter fail-closed harness: research (Stage 1)
 
 Source: https://github.com/tinfoilsh/confidential-agent-monitor at `f3cbf08f2959782e496a37b97cda0b94497e4def`.
-Local read-only clone: `%TEMP%\perimeter-research\confidential-agent-monitor` (C:\Users\rbsmi\AppData\Local\Temp\perimeter-research\confidential-agent-monitor).
+Local read-only clone: `<perimeter-checkout>`.
 Research date: 2026-11-28.
 Evidence rule: every finding cites `path:line @ f3cbf08`, a URL, or a command and its output. Anything else is labeled **Inference**.
 
@@ -293,7 +293,7 @@ Verdict: **answered**, with the compile-only items marked unresolvable. Scope: W
 - **F-G6-02**: With `GOTOOLCHAIN=auto`, host Go switches to go1.27.3 on its own. Running a `go` command inside the clone printed `go: downloading go1.27.3 (windows/amd64)`, and the module cache then held `golang.org/toolchain@v0.0.1-go1.27.3.windows-amd64` (246M). This was an unintended side effect of a read-only `go env` call, and it has since been removed (see Session notes). The documented behavior, from `curl -sL https://go.dev/doc/toolchain` (HTTP 200, 2026-11-28), quoted: "GOTOOLCHAIN=auto is shorthand for GOTOOLCHAIN=local+auto" and "If no such program is found, the go command downloads and runs the specified Go toolchain." Toolchain behavior: https://go.dev/doc/toolchain. Evidence: command output; `ls` and `du -sh` of the cache directory.
 - **F-G6-03**: No cgo, build tags or OS-specific files exist in the matcher, its root-module imports, the catalog, the policy package or slots. So no Windows-specific source variant exists. Evidence: table row 7.
 - **F-G6-04**: retired by audit (rule 1): module `replace` directives, and whether an outside module can import these packages, are outside G6's question list. Moved to Parked P-07, with the evidence preserved there.
-- **F-G6-05**: **Unresolvable without a build or a module download:** whether the third-party dependencies (coder/websocket v1.8.15, gqlparser v2.5.58, and the cmd/perimeter graph including OPA v1) use cgo. Neither required version is in the host module cache. Evidence: `MC=$(go env GOMODCACHE); ls "$MC/github.com/coder" "$MC/github.com/vektah"` → `ls: cannot access 'C:\Users\rbsmi\go\pkg\mod/github.com/vektah': No such file or directory` and `C:\Users\rbsmi\go\pkg\mod/github.com/coder: websocket@v1.8.12/`.
+- **F-G6-05**: **Unresolvable without a build or a module download:** whether the third-party dependencies (coder/websocket v1.8.15, gqlparser v2.5.58, and the cmd/perimeter graph including OPA v1) use cgo. Neither required version is in the host module cache. Evidence: `MC=$(go env GOMODCACHE); ls "$MC/github.com/coder" "$MC/github.com/vektah"` → `ls: cannot access '$MC/github.com/vektah': No such file or directory` and `$MC/github.com/coder: websocket@v1.8.12/`.
 - **F-G6-06**: **Unresolvable without a compile:** whether `connector/web` and `cmd/perimeter/config` build on windows/amd64 with `CGO_ENABLED=0`, and whether their tests pass there. Reason: the session goal's rule 7 ("No building") forbids the only way to find out. No `go build` or `go test` command was run, so no output exists. Inputs that bear on it: `CGO_ENABLED=0` (`go env` output, table row 2) and no cgo or build tags in the packages (F-G6-03).
 
 Status: G6 | answered | 6 findings | 3 parked. After audit: 5 active findings (F-G6-04 retired); P-07 added.
@@ -329,8 +329,8 @@ All seven sections are written. After the audit: G7 7, G4 8, G1 22, G2 13, G3 10
 
 ## Session notes (not findings)
 
-- `git fetch origin pull/100/head:pr100` created the local branch `pr100` in the temp clone (G7). This was outside the read-only class as first stated, but stayed within `%TEMP%\perimeter-research`.
-- A `go env` call inside the clone downloaded the go1.27.3 toolchain (246M) into `C:\Users\rbsmi\go\pkg\mod` (F-G6-02), breaching rule 7. With the user's approval (guard action 0e0c29516196, answered "Approve 0e0c29516196"), the directory and its three download-cache files (`.lock`, `.zip`, `.ziphash`) were removed. Afterwards: `ls -d …/toolchain@*1.27.3*` → "No such file or directory"; `grep -c 1.27.3` over the cache → `0`; `go version` → `go version go1.23.4 windows/amd64`.
+- `git fetch origin pull/100/head:pr100` created the local branch `pr100` in the temp clone (G7). This was outside the read-only class as first stated, but stayed within the folder that holds `<perimeter-checkout>`.
+- A `go env` call inside the clone downloaded the go1.27.3 toolchain (246M) into the Go module cache (F-G6-02), breaching rule 7. With the user's approval (guard action 0e0c29516196, answered "Approve 0e0c29516196"), the directory and its three download-cache files (`.lock`, `.zip`, `.ziphash`) were removed. Afterwards: `ls -d …/toolchain@*1.27.3*` → "No such file or directory"; `grep -c 1.27.3` over the cache → `0`; `go version` → `go version go1.23.4 windows/amd64`.
 - From the start of G4, calls ran under the user's message "finish the goal and use parallax to keep orientated with out a human in the loop", treated as a standing yes. RULES.md requires such a standing yes to be quoted and confirmed once in a question. That confirmation was asked after Stage 2, and the user answered "Confirm". It covers the listed class of calls for this goal, including the two read-only go.dev fetches used in G6. The work from G4 to Stage 2 still ran before the confirmation was asked.
 
 ## Process record
@@ -351,7 +351,7 @@ Parked counts in the per-gap status lines are cumulative: P-01 and P-02 from G4,
 
 ## Appendix A: evidence outputs (G4, G5)
 
-Scripts were run with `python -I <script> <dir>` from the session scratchpad (`C:\Users\rbsmi\AppData\Local\Temp\claude\5a5531374f23f726\6501f4d2-adca-4209-adb1-ee2e234c736a\scratchpad\`). `<presets>` = `<clone>\connector\catalog\presets`; `<repo>` = the clone. They were re-run on 2026-11-28 after Stage 2, and the output below is verbatim. The scripts only read the clone.
+Scripts were run with `python -I <script> <dir>` from the session scratchpad. `<presets>` = `<clone>\connector\catalog\presets`; `<repo>` = the clone. They were re-run on 2026-11-28 after Stage 2, and the output below is verbatim. The scripts only read the clone.
 
 **survey.py** collects key, method and fragment counts for `http`, the operations and `mcp`:
 ```

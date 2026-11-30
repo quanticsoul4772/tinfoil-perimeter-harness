@@ -1,7 +1,7 @@
 # Phase 0 Research: Perimeter Fail-Closed Harness
 
 Each item resolves a Technical Context unknown with a decision, rationale and alternatives. Sources:
-finding IDs from `D:\Projects\tinfoil\perimeter-harness-research.md`; new citations are
+finding IDs from `docs/research/perimeter-harness-research.md`; new citations are
 `file:line @ f3cbf08`, copied verbatim into `evidence-f3cbf08.md` in this folder, or a URL with fetch
 status. Decision records with scores: `decisions.md`.
 

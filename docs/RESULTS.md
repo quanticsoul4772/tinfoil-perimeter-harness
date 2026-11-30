@@ -1,10 +1,12 @@
 # Results: failclosed run on START
 
+This file records one `failclosed` run, made on harness commit `23b4c9f` against Perimeter commit `f3cbf08` on 2026-11-29. Its references to the README are to the README of commit `a91c451`, which was committed with it.
+
 - START: `23b4c9f335bd837639e03ee5f0b4e5fb4c940742` (HEAD when this record was made; harness code unchanged).
 - Perimeter checkout: commit `f3cbf08f2959782e496a37b97cda0b94497e4def`; commit mismatch: no.
 - Date: 2026-11-29. Host: Windows 11, Go 1.27.3, 22 CPUs.
-- Command (environment as in `README.md`, section Commands):
-  `$GO run ./harness/cmd/failclosed run --perimeter C:/Users/rbsmi/AppData/Local/Temp/perimeter-research/confidential-agent-monitor --out out/g5-run`
+- Command (environment as in [`README.md` at a91c451, section Commands](https://github.com/quanticsoul4772/tinfoil-perimeter-harness/blob/a91c4514cd8e265365df4e39f997b1a9714adb7d/README.md#commands)):
+  `$GO run ./harness/cmd/failclosed run --perimeter <perimeter-checkout> --out out/g5-run`
 - Exit status: 1 (records with outcome `fail` exist). Output: `out/g5-run/results.jsonl`, `out/g5-run/summary.md`
   (`out/` is not committed).
 
@@ -46,12 +48,12 @@ and the Perimeter refuses any request path containing `\` (connector/web/http.go
 | 1 | `the slow group was not included (--slow); I3 precondition not met: FR-019 isolation (no route outside the test network) cannot be enforced on this Windows host without administrator rights or a container (decisions.md D-I-03)` | end-to-end row: none (1), slow group | F-G2-09 (1) |
 
 "none" means the record's preset field is `-` (an end-to-end case not tied to one preset). The 38 + 1 D-I-03 records
-are the 39 end-to-end cases (`README.md`, section "Not covered on this host"). The 111 + 13 + 2 records whose shipped
+are the 39 end-to-end cases ([`README.md` at a91c451, section "Not covered on this host"](https://github.com/quanticsoul4772/tinfoil-perimeter-harness/blob/a91c4514cd8e265365df4e39f997b1a9714adb7d/README.md#not-covered-on-this-host)). The 111 + 13 + 2 records whose shipped
 connection config serves none of the operation's origins are the D-I-02 group in status.md.
 
 ## go test on START
 
-Command (environment as in `README.md`): `$GO test ./harness/...` at `23b4c9f`. Exit status: 0. Output, with its 129
+Command (environment as in [`README.md` at a91c451](https://github.com/quanticsoul4772/tinfoil-perimeter-harness/blob/a91c4514cd8e265365df4e39f997b1a9714adb7d/README.md#commands)): `$GO test ./harness/...` at `23b4c9f`. Exit status: 0. Output, with its 129
 `go: downloading` lines omitted (full log `out/g5-test.log`):
 
 ```text

@@ -14,13 +14,13 @@ import (
 	"perimeter-failclosed/sdkcore/record"
 )
 
-// checkout is the Perimeter checkout at f3cbf08: PERIMETER_CHECKOUT, else %LOCALAPPDATA%\Temp\perimeter-research\
-// confidential-agent-monitor (go commands here run with TEMP under .scratch).
+// checkout is the Perimeter checkout at f3cbf08, read from PERIMETER_CHECKOUT. A test that needs it is skipped
+// when the variable is not set.
 func checkout(t *testing.T) string {
 	t.Helper()
 	dir := os.Getenv("PERIMETER_CHECKOUT")
 	if dir == "" {
-		dir = filepath.Join(os.Getenv("LOCALAPPDATA"), "Temp", "perimeter-research", "confidential-agent-monitor")
+		t.Skip("PERIMETER_CHECKOUT is not set: set it to the Perimeter checkout at f3cbf08")
 	}
 	if _, err := os.Stat(filepath.Join(dir, "go.mod")); err != nil {
 		t.Fatalf("Perimeter checkout %s: %v (set PERIMETER_CHECKOUT)", dir, err)

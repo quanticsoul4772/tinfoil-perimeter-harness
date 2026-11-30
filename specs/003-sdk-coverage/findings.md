@@ -1,6 +1,6 @@
 # Findings: spec 003 fail records (GOAL 14)
 
-Perimeter commit f3cbf08f2959782e496a37b97cda0b94497e4def (checkout %TEMP%\perimeter-research\confidential-agent-monitor,
+Perimeter commit f3cbf08f2959782e496a37b97cda0b94497e4def (checkout `<perimeter-checkout>`,
 read only). Perimeter source is cited by file and line; copies of the cited files are in `.scratch/g14-perimeter/`.
 A record is classified **Perimeter behaviour** when the pinned SDK sends a request its own API accepts as written and
 the Perimeter's preset at f3cbf08 does not match it to the expected operation, and **harness defect** when the harness

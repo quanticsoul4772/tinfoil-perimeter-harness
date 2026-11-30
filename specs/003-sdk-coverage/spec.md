@@ -6,8 +6,8 @@
 
 **Status**: Draft
 
-**Input**: User description: "D:\Projects\tinfoil\sdk-coverage-spec-input.md" (SDK coverage for the Perimeter
-fail-closed harness, spec 003; facts cited by finding ID from D:\Projects\tinfoil\sdk-coverage-research.md, decisions
+**Input**: User description: "docs/spec-inputs/sdk-coverage-spec-input.md" (SDK coverage for the Perimeter
+fail-closed harness, spec 003; facts cited by finding ID from docs/research/sdk-coverage-research.md, decisions
 in `decisions.md` of this folder)
 
 ## Summary in plain terms

@@ -3,7 +3,7 @@
 Run started 2026-11-28 under the goal as set again by the user. Every decision point is answered by
 parallax (goal rule 2). Fields: phase, question, tool, options, scores, lead, result. A decide lead under
 10 points is re-run twice with reordered options (rule 3). This run writes only inside
-D:\Projects\tinfoil\perimeter-failclosed and creates only new files.
+this repository and creates only new files.
 
 ## Preconditions
 

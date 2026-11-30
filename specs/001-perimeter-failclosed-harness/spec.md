@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "D:\Projects\tinfoil\perimeter-harness-spec-input.md" (a test harness that checks whether Tinfoil's Perimeter fails closed on HTTP and GraphQL requests, measured against commit f3cbf08; facts cited by finding ID from D:\Projects\tinfoil\perimeter-harness-research.md)
+**Input**: User description: "docs/spec-inputs/perimeter-harness-spec-input.md" (a test harness that checks whether Tinfoil's Perimeter fails closed on HTTP and GraphQL requests, measured against commit f3cbf08; facts cited by finding ID from docs/research/perimeter-harness-research.md)
 
 ## Summary in plain terms
 

@@ -79,6 +79,8 @@ bash scripts/run-all.sh "$PWD/../perimeter" out
 
 Exit status: 0 if no check failed, 1 if any check failed, 2 if a run could not start or the arguments are wrong. The script exits with the highest status of the three commands.
 
+The tests of the two SDK commands read the Perimeter checkout from `PERIMETER_CHECKOUT`. Set it when running `go test` directly instead of through the script.
+
 ## Project layout
 
 | Path | Contents |
@@ -96,6 +98,11 @@ Exit status: 0 if no check failed, 1 if any check failed, 2 if a run could not s
 | `scripts/` | `run-all.sh` and the workspace setup scripts |
 | `docs/research/` | The findings each expectation is tied to |
 | `specs/` | Specifications, plans, record schemas and decisions |
+
+## Documentation
+
+- [docs/README.md](docs/README.md): the research behind the expectations, open questions about the Perimeter, the spec inputs and a run record.
+- [specs/README.md](specs/README.md): the specifications, where to start in them, and what the other spec files are.
 
 ## Results
 

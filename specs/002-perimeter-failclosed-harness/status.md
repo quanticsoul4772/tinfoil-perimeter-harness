@@ -1,6 +1,6 @@
 # Status: 002-perimeter-failclosed-harness
 
-Date: 2026-11-28. specify-cli 1.4.0. Workspace: `D:\Projects\tinfoil\perimeter-failclosed`.
+Date: 2026-11-28. specify-cli 1.4.0. Workspace: this repository.
 Decision log: `decisions.md` in this folder. This run started when the goal was set again; it is separate
 from the earlier run in `specs/001-perimeter-failclosed-harness`, whose files were not modified.
 
@@ -66,7 +66,7 @@ All seven phases pass.
   `client 29.9.2 / server` and `failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine;
   check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system
   cannot find the file specified.`
-- Other preconditions: Perimeter checkout at `%TEMP%\perimeter-research\confidential-agent-monitor`, HEAD
+- Other preconditions: Perimeter checkout at `<perimeter-checkout>`, HEAD
   `f3cbf08f2959782e496a37b97cda0b94497e4def`, working tree clean; parallax decide, verify and elicit available.
 - What is committed: nothing. The workspace repository (branch `master`) has no commits; `.claude/`,
   `.specify/` and `specs/` are untracked. No file was created or changed by this run except this section.
@@ -78,7 +78,7 @@ All seven phases pass.
 - Reason: drive C: reached 100% full (953 GB used, 0 bytes free); D: has 31 GB free. This run's Go build cache on
   C: is 1.6 GB. Bash tool output, captured in a temp file on C:, fails: first
   `sed: couldn't flush stdout: No space left on device`, then the tool refuses to start commands (ENOSPC on
-  `C:\Users\rbsmi\AppData\Local\Temp\claude`). Go builds also write their cache on C:. The goal forbids deletes.
+  the system temp directory). Go builds also write their cache on C:. The goal forbids deletes.
   Decision D-I-08 (stop 90, redirect 22, delete 3).
 - What is committed: I0 9698f61, I1 057b761, I2 9c4b37c, I3 dce103b, I4 08c1710, and I5 up to converge round 3
   a3bbeb6. Not committed (the shell cannot run): the converge round 4, D-I-07 and D-I-08 entries in decisions.md
@@ -108,7 +108,7 @@ All seven phases pass.
   request can match them.
 - not_run in the latest run: 126 operations whose shipped connection config serves none of their origins (D-I-02),
   39 end-to-end cases (D-I-03), 4 P-01, 2 P-03 (circle_ci `{project-slug}` requires percent-encoding, spec.md:217).
-- Risk: the Perimeter checkout lives in `%TEMP%\perimeter-research\confidential-agent-monitor` and can be removed
+- Risk: the Perimeter checkout lives in `<perimeter-checkout>` and can be removed
   by temp cleanup; go.work and the in-process checks depend on it.
 
 ## Implementation run (host Go): resumed and ended in I5 (2026-11-28)

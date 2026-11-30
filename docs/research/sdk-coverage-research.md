@@ -1,7 +1,7 @@
 # SDK coverage research for spec 003 (Perimeter fail-closed harness)
 
-Date: 2026-11-28. Sources: Perimeter checkout `%TEMP%\perimeter-research\confidential-agent-monitor` at
-`f3cbf08f2959782e496a37b97cda0b94497e4def` (read-only); spec 002 harness in `D:\Projects\tinfoil\perimeter-failclosed`
+Date: 2026-11-28. Sources: Perimeter checkout `<perimeter-checkout>` at
+`f3cbf08f2959782e496a37b97cda0b94497e4def` (read-only); spec 002 harness in this repository
 (read-only). SDK modules were downloaded into `perimeter-failclosed\.scratch\gomod` (Go module cache, no code run).
 Evidence is file:line at f3cbf08 for Perimeter code, module@version + file:line for SDK code, a URL, or a command and its
 output. Anything else is labeled **Inference**.

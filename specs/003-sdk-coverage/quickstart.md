@@ -1,6 +1,6 @@
 # Quickstart: validating spec 003
 
-Host and Go environment as in `README.md` (Go 1.27.3, caches under `.scratch/`). No network isolation is needed:
+Go 1.27.3. `scripts/run-all.sh` writes the workspace files, builds, tests and runs the commands; `scripts/go.sh` runs the go command with its temporary files under `.scratch/`. No network isolation is needed:
 no connection leaves the process (SC-008).
 
 ## Setup

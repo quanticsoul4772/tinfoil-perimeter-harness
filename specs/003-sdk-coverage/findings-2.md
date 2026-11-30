@@ -1,6 +1,6 @@
 # Findings 2: credential-slot refusals (GOAL 16)
 
-Perimeter commit f3cbf08f2959782e496a37b97cda0b94497e4def (checkout %TEMP%\perimeter-research\confidential-agent-monitor,
+Perimeter commit f3cbf08f2959782e496a37b97cda0b94497e4def (checkout `<perimeter-checkout>`,
 read only); copies of the cited Perimeter files are in `.scratch/g16-perimeter/`. Run: quickstart scenario 2 into out/g16
 (`.scratch/g16-scenario2.txt`), counts by `.scratch/g16_count.py` (`.scratch/g16-count.txt`). Recording rule: decisions.md
 D-IM-32. Classification terms as in findings.md: **Perimeter behaviour** when the pinned SDK sends a request its API

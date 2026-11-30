@@ -1,6 +1,6 @@
 # Research: 003 SDK coverage
 
-Phase 0 of the plan. Findings F-S*-* are in `D:\Projects\tinfoil\sdk-coverage-research.md`; decisions in
+Phase 0 of the plan. Findings F-S*-* are in `docs/research/sdk-coverage-research.md`; decisions in
 `decisions.md`. Technical Context has no NEEDS CLARIFICATION item.
 
 ## R-01 Module and workspace layout

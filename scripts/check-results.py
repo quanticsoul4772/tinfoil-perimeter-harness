@@ -1,9 +1,9 @@
-"""Compares every number in RESULTS.md with out/g5-run/summary.md and out/g5-run/results.jsonl."""
+"""Compares every number in docs/RESULTS.md with out/g5-run/summary.md and out/g5-run/results.jsonl."""
 import collections
 import json
 import re
 
-res = open('RESULTS.md', encoding='utf-8').read().split('## go test')[0]
+res = open('docs/RESULTS.md', encoding='utf-8').read().split('## go test')[0]
 summ = open('out/g5-run/summary.md', encoding='utf-8').read()
 recs = [json.loads(l) for l in open('out/g5-run/results.jsonl', encoding='utf-8')]
 ok = True

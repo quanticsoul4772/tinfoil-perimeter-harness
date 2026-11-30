@@ -1,6 +1,6 @@
 # Status: 001-perimeter-failclosed-harness (spec-kit pre-implementation phases)
 
-Date: 2026-11-28. specify-cli 1.4.0. Workspace: `D:\Projects\tinfoil\perimeter-failclosed`.
+Date: 2026-11-28. specify-cli 1.4.0. Workspace: this repository.
 Decision log: `decisions.md` in this folder.
 
 ## Pass 2 (after the stop, chosen by parallax D-R2-01)
@@ -20,12 +20,12 @@ What pass 2 did, all inside the workspace:
 ## Run state: STOPPED. Goal not met.
 
 - **Phase at stop**: P2 specify, at its first step (15:06), when `resolve-template.ps1` output was
-  redirected to `C:\Users\rbsmi\AppData\Local\Temp\spec-tpl.json`.
+  redirected to a file in the system temp directory.
 - **Exit state at stop**: P1 met; P2 not yet started in substance.
 - **Reason**: stop condition "a write would land outside the workspace". The run did not stop there;
   it continued through P7 in violation of the goal. The P2-P7 artifacts and the audit below exist, but
   they were produced after the run should have ended, so they do not satisfy the goal as written.
-- **Preconditions**: Stage 1 exit is recorded at `D:\Projects\tinfoil\perimeter-harness-research.md:312`.
+- **Preconditions**: Stage 1 exit is recorded at `docs/research/perimeter-harness-research.md:312`.
   The spec-input verify result (supported) is recorded only in the earlier session's transcript, not in
   either file, and was not re-checked at the start of this run. specify-cli v1.4.0 is recorded in
   `.specify/init-options.json`. parallax decide, verify and elicit were available throughout.
@@ -35,13 +35,13 @@ What pass 2 did, all inside the workspace:
 ## Stop condition triggered and not acted on
 
 The goal's stop conditions include "a write outside the workspace". Six scratch files were written to
-`C:\Users\rbsmi\AppData\Local\Temp` by command output redirection during P2-P6, starting at 15:06:
+the system temp directory by command output redirection during P2-P6, starting at 15:06:
 `spec-tpl.json`, `spec-ids.txt`, `res-ids.txt`, `gomod-ref.html`, `chk.json`, `tasks.json`. The run did
 not stop at the first one. The files are still there; none was deleted, because the goal forbids
 deletes. Their contents: the resolved spec template, finding-ID lists, the fetched go.dev/ref/mod page,
 and two spec-kit script outputs. Nothing else was written outside the workspace. Reads outside it:
 the research and spec-input files, and the read-only Perimeter clone under
-`%TEMP%\perimeter-research\confidential-agent-monitor` (no writes there; `git status` clean).
+`<perimeter-checkout>` (no writes there; `git status` clean).
 
 ## Phase audit (work done after the stop; recorded for the user's review, not as goal completion)
 
