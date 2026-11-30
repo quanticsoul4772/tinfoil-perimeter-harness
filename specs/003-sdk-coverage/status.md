@@ -332,3 +332,15 @@ GOAL 16 evidence added after the commit 260bad3:
   working tree diff 0 lines); parallax grounded_verify of its citations against `.scratch/g16-perimeter/` copies of
   connector/slots/slots.go 244-312, sigv4.go 64-72 and connector/catalog/presets/s3.json 30-46 and 169: supported,
   confidence 1.
+- Item 4, requests from the run: `.scratch/g16-placeholder-evidence.txt` joins the two placeholder-variant records of
+  out/g16/sdk-results.jsonl (outcome fail, observed refusal), their rows in out/g16/sdk-summary.md "Fail records"
+  (lines 98-99), the scenario 2 run log lines naming each refused request (`.scratch/g16-scenario2-log.txt`:1766-1767,
+  1856-1857 "refused GET example.com/"; 1878-1879 "refused POST
+  bedrock-runtime.us-east-1.amazonaws.com/model/harness-ModelId-v/invoke-with-bidirectional-stream"), and the recorded
+  content type and SigV4 headers (`.scratch/g16-requests.txt`). parallax grounded_verify of findings-2.md lines 43-67
+  against that file, slots.go 244-312, sigv4.go 64-72 and s3.json 30-46: supported, confidence 1; of under()
+  (slots.go 360-362) not covering "/" for slot path /example-bucket, with the loop at 266-268: supported, confidence 1.
+- Item 2: the before-change state is the code before GOAL 16 (run.go and checks.go at d15300f), which has no
+  slot-refusal check; TestSlotRefusalCheck fails there at its assertion that a D-IM-32 check exists (run_test.go:384)
+  and, after the change, passes its per-preset count assertions (sum 1,221 equal to the records; `.scratch/g16-after.txt`,
+  out/g16/sdk-summary.md D-IM-32 row).
