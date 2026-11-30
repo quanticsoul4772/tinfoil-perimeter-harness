@@ -174,21 +174,21 @@ SC-013, SC-015, SC-016 read from the summaries.
 
 **Independent Test**: `sdkcheck run --groups mcp`; SC-006, SC-007, SC-011.
 
-- [ ] T040 [US3] Write `sdkharness/mcpcheck/session_test.go`: an agent-side go-sdk client over `net.Pipe` to
+- [x] T040 [US3] Write `sdkharness/mcpcheck/session_test.go`: an agent-side go-sdk client over `net.Pipe` to
   `Session.Serve`, upstream a go-sdk server with `NewStreamableHTTPHandler` reached through `Client.HTTP` over
   `net.Pipe` (F-S5-03, F-S5-04); facts carry `read.<tool>` or `use.<tool>` and the hint-implied effects (F-S5-05); a
   gate refusal returns `IsError` with "blocked by policy: <error>" (FR-010)
-- [ ] T041 [US3] Implement `sdkharness/mcpcheck/session.go` to pass T040
-- [ ] T042 [P] [US3] Write `sdkharness/mcpcheck/token_test.go`: for each of the 16 presets with `mcp.token` (F-S5-08)
+- [x] T041 [US3] Implement `sdkharness/mcpcheck/session.go` to pass T040
+- [x] T042 [P] [US3] Write `sdkharness/mcpcheck/token_test.go`: for each of the 16 presets with `mcp.token` (F-S5-08)
   the upstream request carries the token where `Placement` puts it (header with prefix, query key, basic username or
   password; https server URL required; F-S5-02, FR-011), then implement `sdkharness/mcpcheck/token.go`
-- [ ] T043 [P] [US3] Write `sdkharness/mcpcheck/scope_test.go`: github_mcp scope selection through `facts.Select` and
+- [x] T043 [P] [US3] Write `sdkharness/mcpcheck/scope_test.go`: github_mcp scope selection through `facts.Select` and
   `facts.Project`, a selection error returned with the facts (F-S5-05); tinfoil_websearch recorded `not_covered` with
   the reason "its catalog has no MCP connection" (FR-012, D-SP-03), then implement `sdkharness/mcpcheck/scope.go`
-- [ ] T044 [P] [US3] Write `sdkharness/mcpcheck/pin_test.go`: with a supplied pin in the connection config, an
+- [x] T044 [P] [US3] Write `sdkharness/mcpcheck/pin_test.go`: with a supplied pin in the connection config, an
   unchanged tool is exposed; a changed tool and changed instructions are not; no pin exposes no tool (FR-013, F-S5-06),
   then implement `sdkharness/mcpcheck/pin.go`
-- [ ] T045 [US3] Add the mcp group to `sdkharness/cmd/sdkcheck/main.go` (`--groups mcp`) with a test case in
+- [x] T045 [US3] Add the mcp group to `sdkharness/cmd/sdkcheck/main.go` (`--groups mcp`) with a test case in
   `sdkharness/cmd/sdkcheck/main_test.go`
 
 **Checkpoint**: quickstart scenario 4.

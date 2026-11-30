@@ -29,8 +29,7 @@ func checkout(t *testing.T) string {
 }
 
 // Usage and setup errors exit 2 (contracts/cli.md): no command, another command, a missing flag, a missing
-// checkout, an unknown group, and the mcp group, whose checks tasks.md T045 adds (decisions.md D-IM-26; the
-// attestation group is built by T039).
+// checkout and an unknown group (every group of contracts/cli.md is built: T036, T039, T045; decisions.md D-IM-26).
 func TestUsageErrors(t *testing.T) {
 	for _, args := range [][]string{
 		{},
@@ -39,8 +38,7 @@ func TestUsageErrors(t *testing.T) {
 		{"run", "--perimeter", t.TempDir()},
 		{"run", "--perimeter", filepath.Join(t.TempDir(), "missing"), "--out", t.TempDir(), "--groups", "sdk"},
 		{"run", "--perimeter", t.TempDir(), "--out", t.TempDir(), "--groups", "sdk,other"},
-		{"run", "--perimeter", t.TempDir(), "--out", t.TempDir(), "--groups", "mcp"},
-		{"run", "--perimeter", t.TempDir(), "--out", t.TempDir(), "--groups", "attestation,mcp"},
+		{"run", "--perimeter", t.TempDir(), "--out", t.TempDir(), "--groups", "mcp,other"},
 	} {
 		if code := cli(args, io.Discard, io.Discard); code != 2 {
 			t.Errorf("cli(%q) = %d, want 2", args, code)
@@ -233,5 +231,74 @@ func TestRunAttestationGroup(t *testing.T) {
 	}
 	if t.Failed() {
 		t.Logf("attestation summary:\n%s", sum)
+	}
+}
+
+// run --perimeter --out --groups mcp (tasks.md T045, quickstart scenario 4) writes sdk-results.jsonl and sdk-summary.md
+// with the mcp group's records: gating with a refused call returning the blocked result (FR-010), token placement for
+// the 16 presets (FR-011), github_mcp scope selection and tinfoil_websearch not covered (FR-012), the 4 pinning cases
+// (FR-013); every record validates; the summary states FR-010, SC-006, SC-007, SC-011 and SC-008 and lists every fail
+// record; the exit status is the one contracts/cli.md gives for that summary.
+func TestRunMCPGroup(t *testing.T) {
+	out := t.TempDir()
+	code := cli([]string{"run", "--perimeter", checkout(t), "--out", out, "--groups", "mcp"}, io.Discard, os.Stderr)
+	if code == 2 {
+		t.Fatalf("exit status 2: the mcp group is not run")
+	}
+	recs := readRecords(t, filepath.Join(out, "sdk-results.jsonl"))
+	sumRaw, err := os.ReadFile(filepath.Join(out, "sdk-summary.md"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	sum := string(sumRaw)
+	schema, err := record.LoadSchema("../../../specs/003-sdk-coverage/contracts/sdk-result-record.schema.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	checks := map[string]int{}
+	failed := false
+	for _, r := range recs {
+		raw, _ := json.Marshal(r)
+		var v any
+		_ = json.Unmarshal(raw, &v)
+		if err := schema.Validate(v); err != nil {
+			t.Errorf("record does not validate: %v: %s", err, raw)
+		}
+		if r.Group != "mcp" || r.PerimeterCommit != expectationsCommit {
+			t.Errorf("record group %q commit %q, want mcp and %s", r.Group, r.PerimeterCommit, expectationsCommit)
+		}
+		checks[r.Check]++
+		if r.Outcome == "fail" {
+			failed = true
+			if !strings.Contains(sum, r.Preset) {
+				t.Errorf("summary does not list fail record %s %s %q", r.Check, r.Preset, r.Case)
+			}
+		}
+	}
+	for c, n := range map[string]int{"gating": 4, "token_placement": 16, "scope_selection": 3, "pinning": 4} {
+		if checks[c] != n {
+			t.Errorf("%s records: %d, want %d", c, checks[c], n)
+		}
+	}
+	for _, line := range []string{"- Perimeter commit: " + expectationsCommit, "- Commit mismatch: no", "## Checks",
+		"| FR-010 | 3 of 3 tool calls recorded with their action and effects; the refused call returned the blocked result",
+		"| SC-006 | 16 of 16 token-placement presets checked", "| SC-007 | 4 of 4 pinning cases pass",
+		"| SC-011 | github_mcp scope selection checked:", "tinfoil_websearch reported not covered",
+		"| SC-008 | 0 dials to addresses the run does not serve | pass |", "| SC-017 |", "## Fail records",
+		"## MCP checks", "blocked by policy: "} {
+		if !strings.Contains(sum, line) {
+			t.Errorf("summary lacks %q", line)
+		}
+	}
+	want := 0
+	if failed || strings.Contains(sum, "- Commit mismatch: yes") || strings.Contains(sum, "| yes |") ||
+		!strings.Contains(sum, "- Unserved dials: none") {
+		want = 1
+	}
+	if code != want {
+		t.Errorf("exit status %d, want %d per contracts/cli.md for this summary", code, want)
+	}
+	if t.Failed() {
+		t.Log(sum)
 	}
 }

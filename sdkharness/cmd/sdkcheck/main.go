@@ -1,7 +1,7 @@
-// Command sdkcheck runs spec 003's vendor SDK, attestation and MCP groups (contracts/cli.md; tasks.md T036, T039). The
-// sdk group sends every row of the nine vendor call tables through the Perimeter's own HTTP handling in process
-// (sdkharness/sdk); the attestation group produces the Tinfoil attestation refusals a stub can cause
-// (sdkharness/attest). The groups run write <out>/sdk-results.jsonl and <out>/sdk-summary.md. The Tinfoil SDK group's
+// Command sdkcheck runs spec 003's vendor SDK, attestation and MCP groups (contracts/cli.md; tasks.md T036, T039,
+// T045). The sdk group sends every row of the nine vendor call tables through the Perimeter's own HTTP handling in
+// process (sdkharness/sdk); the attestation group produces the Tinfoil attestation refusals a stub can cause
+// (sdkharness/attest); the mcp group runs the Perimeter's MCP session checks (sdkharness/mcpcheck). The groups run write <out>/sdk-results.jsonl and <out>/sdk-summary.md. The Tinfoil SDK group's
 // results in the same --out (sdkcheck-tinfoil) are counted in the sdk group's checks (spec SC-001, SC-003, SC-009).
 package main
 
@@ -25,6 +25,7 @@ import (
 	"perimeter-failclosed/sdkcore/expect"
 	"perimeter-failclosed/sdkcore/record"
 	"perimeter-failclosed/sdkharness/attest"
+	"perimeter-failclosed/sdkharness/mcpcheck"
 	"perimeter-failclosed/sdkharness/sdk"
 )
 
@@ -38,12 +39,8 @@ const (
 	tinfoilTablePath = "sdktinfoil/calls/calltable.json"
 )
 
-// allGroups are the groups of contracts/cli.md; built says which this command runs so far (tasks.md T045 adds mcp;
-// decisions.md D-IM-26).
-var (
-	allGroups = []string{"sdk", "attestation", "mcp"}
-	built     = map[string]bool{"sdk": true, "attestation": true}
-)
+// allGroups are the groups of contracts/cli.md, all built (tasks.md T036, T039, T045; decisions.md D-IM-26).
+var allGroups = []string{"sdk", "attestation", "mcp"}
 
 func main() { os.Exit(cli(os.Args[1:], os.Stdout, os.Stderr)) }
 
@@ -78,9 +75,6 @@ func cli(args []string, stdout, stderr io.Writer) int {
 		}
 		if !known {
 			return usage(stderr, "unknown group %q", g)
-		}
-		if !built[g] {
-			return usage(stderr, "group %s is not built yet (tasks.md T045)", g)
 		}
 	}
 	code, err := run(*perimeter, *out, selected, stdout)
@@ -236,14 +230,20 @@ func run(perimeter, out string, groups map[string]bool, stdout io.Writer) (int, 
 			return 0, err
 		}
 	}
+	var mc mcpcheck.Result
+	if groups["mcp"] {
+		if mc, err = mcpcheck.Run(context.Background()); err != nil {
+			return 0, err
+		}
+	}
 	w, err := record.Create(out, record.PrefixSDK, schema, res.Pinned)
 	if err != nil {
 		return 0, err
 	}
-	unserved := append(append([]string(nil), res.Unserved...), att.Unserved...)
+	unserved := append(append(append([]string(nil), res.Unserved...), att.Unserved...), mc.Unserved...)
 	o := outcome{commit: commit, diffs: diffs, unserved: unserved}
 	written := 0
-	for _, rec := range append(append([]record.Record(nil), res.Records...), att.Records...) {
+	for _, rec := range append(append(append([]record.Record(nil), res.Records...), att.Records...), mc.Records...) {
 		rec.PerimeterCommit = commit
 		if err := w.Write(rec); err != nil {
 			o.invalid = true
@@ -265,6 +265,11 @@ func run(perimeter, out string, groups map[string]bool, stdout io.Writer) (int, 
 		// SC-005, and SC-008 over the attestation group's dials (the sdk group's SC-008 counts its own)
 		checks = append(checks, att.Checks()...)
 		sections = append(sections, record.Section{Title: "Attestation refusals (research F-S4-04)", Lines: att.Fragments()})
+	}
+	if groups["mcp"] {
+		// FR-010, SC-006, SC-007, SC-011, and SC-008 over the mcp group's dials
+		checks = append(checks, mc.Checks()...)
+		sections = append(sections, record.Section{Title: "MCP checks (research F-S5-02 to F-S5-06)", Lines: mc.Lines()})
 	}
 	drifted := 0
 	for _, d := range diffs {

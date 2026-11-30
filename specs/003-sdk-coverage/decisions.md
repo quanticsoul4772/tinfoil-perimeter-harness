@@ -1112,3 +1112,37 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   text to sdk-summary.md; the build list and SC-017 as for the sdk group. `TestRunAttestationGroup` failed before (exit
   status 2, `.scratch/g15-t039-testfirst.txt`) and passes after (`.scratch/g15-t039-after.txt`); `TestUsageErrors`
   keeps --groups mcp and attestation,mcp at exit 2.
+
+## MCP session checks (GOAL 17, T040-T045)
+
+### D-IM-36 (supplied pin)
+- Phase: GOAL 17 T044 | Tool: mcp__parallax__decide
+- Question: which supplied pin the connection config carries for the pinning check, given no MCP preset ships a pin
+  (F-S5-06, F-S5-08).
+- Options: A the snapshot connector/mcp reads from the upstream on a first open (Session.Snapshot), supplied as "pin" in
+  the connection config of later opens, the upstream then unchanged, with a changed tool, or with changed instructions;
+  B a hand-written JSON pin; C a pin built from the harness's sdk.Tool values before the server lists them; D no pin and
+  a harness Expose
+- Scores: A 88, B 35, C 48, D 5 (confidence 0.70) | Lead: 40 | Result: A.
+
+### D-IM-37 (server URL for presets with the {url} template)
+- Phase: GOAL 17 T040-T044 | Tool: mcp__parallax__decide
+- Question: which server URL the MCP checks use for presets whose MCP connection ships "{url}" (pagerduty among the 16
+  token presets; the custom MCP server preset "mcp" used for gating and pinning).
+- Options: A a test-supplied https URL on a reserved .invalid host per preset, marked test-supplied in the record's
+  case; B the vendor's public URL; C leave them out, not_covered; D an http URL on a .invalid host
+- Scores: A 95, B 12, C 25, D 8 (confidence 0.85) | Lead: 70 | Result: A.
+
+### GOAL 17 code (test first)
+- sdkharness/mcpcheck: session.go (Upstream: a go-sdk server with NewStreamableHTTPHandler served over net.Pipe through
+  the http.Client given as connector/mcp Client.HTTP, TLS from its own authority on port 443, other dials recorded;
+  Setup parses a shipped preset's MCP connection as cmd/perimeter parseMCP does; NewClient as connections.go:359-360;
+  Call and Exposed connect an agent-side go-sdk client over net.Pipe to Session.Serve); token.go (the 16 presets with
+  mcp.token, Client.Place from the preset as connections.go:332, 364); scope.go (presets with mcp.scope; github_mcp
+  cases; no MCP connection: not covered); pin.go (D-IM-36); run.go (records and the checks FR-010, SC-006, SC-007,
+  SC-011, SC-008).
+- Tests failing before and passing after: session_test.go T040 (`.scratch/g17-t040-testfirst.txt`,
+  `.scratch/g17-t040-after.txt`), token_test.go T042 (`.scratch/g17-t042-*.txt`), scope_test.go T043
+  (`.scratch/g17-t043-*.txt`), pin_test.go T044 (`.scratch/g17-t044-*.txt`), run_test.go (`.scratch/g17-run-*.txt`),
+  main_test.go TestRunMCPGroup T045 (`.scratch/g17-t045-*.txt`, exit status 2 before). D-IM-26's exit 2 for --groups mcp
+  ends with T045; TestUsageErrors has no mcp case expecting exit 2.

@@ -401,3 +401,25 @@ GOAL 15 evidence added after commit fcf7cbf:
   stub-reachable refusals and judges it against all 6 expected fragments: 6 own pairs pass, 30 mismatched pairs fail,
   go test exit 0 (`.scratch/g15-cross.txt`). So each case of attest_test.go passes only when the open produces its own
   refusal's error, with no connection instance.
+
+## GOAL 17: MCP session checks (T040-T045, quickstart scenario 4)
+
+Code and records: sdkharness/mcpcheck (session.go, token.go, scope.go, pin.go, run.go and their tests),
+sdkharness/cmd/sdkcheck (main.go, main_test.go), decisions.md D-IM-36, D-IM-37 and "GOAL 17 code", tasks.md T040-T045
+checked; all in the commit that adds this section.
+
+| Item | Evidence | Result |
+|---|---|---|
+| 1 T040 | session_test.go with no session.go: build failed, undefined: NewUpstream, Setup, NewClient, Call (`.scratch/g17-t040-testfirst.txt`); after session.go TestSessionGating passes (`.scratch/g17-t040-after.txt`): an agent-side go-sdk client over net.Pipe to connector/mcp Session.Serve, upstream a go-sdk server with NewStreamableHTTPHandler through Client.HTTP over net.Pipe; facts read.lookup (read-only hint, effects none), use.remove (destructive hint, effects delete), use.write (no hints, effects none), each forwarded; a gate refusal returns IsError with "blocked by policy: harness gate refuses use.write" and is not forwarded (FR-010) | pass |
+| 2 T042-T044 | token_test.go: build failed (undefined: TokenPresets, CheckToken, Token, OpenWithToken; `.scratch/g17-t042-testfirst.txt`), after token.go TestTokenPlacement (the 16 presets of F-S5-08, each upstream request carrying the token where its placement puts it: aiera query api_key, 11 headers without prefix or with Token token=, Basic, Apikey, Sentry-Bearer) and TestTokenNeedsHTTPS pass (`.scratch/g17-t042-after.txt`). scope_test.go: build failed (undefined: CheckScope, ScopeResult; `.scratch/g17-t043-testfirst.txt`), after scope.go TestScopeSelection passes: github_mcp owner and repo selected, a non-string owner gives the selection error "the request has no owner of the expected type" returned with the facts, tinfoil_websearch not covered with the reason "its catalog has no MCP connection" (`.scratch/g17-t043-after.txt`). pin_test.go: build failed (undefined: CheckPin; `.scratch/g17-t044-testfirst.txt`), after pin.go TestPinning passes: unchanged alpha and beta exposed, changed tool only beta exposed, changed instructions none, no pin none (`.scratch/g17-t044-after.txt`) | pass |
+| 3 T045 | TestRunMCPGroup failed before the change: "exit status 2: the mcp group is not run" (`.scratch/g17-t045-testfirst.txt`); passes after with TestUsageErrors, TestExitStatus, TestRunSDKGroup, TestRunAttestationGroup (`.scratch/g17-t045-after.txt`); TestUsageErrors has no case expecting exit 2 for --groups mcp (its mcp entry is mcp,other, an unknown group) | pass |
+| 4 scenario 4 | `sdkcheck run --perimeter <checkout at f3cbf08f2959782e496a37b97cda0b94497e4def> --out out/g17 --groups mcp`: wrote 27 records to out/g17/sdk-results.jsonl and out/g17/sdk-summary.md (`.scratch/g17-scenario4.txt`). Summary: mcp 26 pass, 1 not_covered; FR-010 "3 of 3 tool calls recorded with their action and effects; the refused call returned the blocked result" pass; SC-006 "16 of 16 token-placement presets checked" pass; SC-007 "4 of 4 pinning cases pass" pass; SC-011 "github_mcp scope selection checked: 2 of 2 cases pass; tinfoil_websearch reported not covered (its catalog has no MCP connection)" pass; SC-008 "0 dials to addresses the run does not serve" pass; section "MCP checks" with each case's expected and observed result, including "blocked by policy: harness gate refuses use.write" | pass |
+| 5 fail records | 0 fail records in out/g17/sdk-results.jsonl (`.scratch/g17-exit-check.txt`); summary "Fail records: none"; findings-3.md not required | pass |
+| 6 exit status | exit status 1; `python .scratch/g13-exit-check.py out/g17/sdk-results.jsonl out/g17/sdk-summary.md 1`: fail records 0, on-path drift 2 -> contracts/cli.md gives exit 1, command exited 1, equal (`.scratch/g17-exit-check.txt`) | pass |
+| 7 schema | `python .scratch/g13-validate.py out/g17/sdk-results.jsonl`: 27 records, 27 valid, exit 0 (`.scratch/g17-validate.txt`) | pass |
+| 8 tasks, tests, diffs | tasks.md: `- [x] T001`-`T045` 45 lines, `- [ ] T046`-`T047` 2 lines (`.scratch/g17-tasks.txt`); `go test -count=1 ./sdkcore/... ./sdkharness/...` (go.work.003): 21 packages ok, exit 0; `./sdktinfoil/...` (go.work.003-tinfoil): 3 packages ok, exit 0; `git diff 39652db HEAD` on spec.md, plan.md, quickstart.md: 0 lines; `git diff 23b4c9f HEAD -- harness`: 0 lines (`.scratch/g17-item8.txt`) | pass |
+
+Scope: the upstream MCP server and the agent are in-process go-sdk peers the harness controls; the gate is the
+harness's (it refuses the one call FR-010 needs and calls whose facts carry a selection error), not the Perimeter's
+policy engine, so these results show what connector/mcp gives the gate and returns to the agent, not which calls the
+Perimeter's policies refuse.
