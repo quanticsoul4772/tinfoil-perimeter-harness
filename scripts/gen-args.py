@@ -179,6 +179,14 @@ def value(f, typ, depth=0):
         fl = fields(body)
         ofs = [x for x in fl if x[0].startswith('Of')]
         req = [x for x in fl if 'api:"required"' in x[2]]
+        # an untagged field that MarshalJSON writes as the root object is the request body (openai
+        # BetaAgentAutomationNewParams.CreateAutomationParams): left empty, the SDK sends null (decisions.md D-IM-31)
+        root = re.search(r'^func \(r ' + name + r'\) MarshalJSON\(\) \(data \[\]byte, err error\) \{\n'
+                         r'\treturn param\.MarshalObject\(r, r\.(\w+)\)', sf.text, re.M)
+        if root:
+            rt = re.search(r'^\t' + root.group(1) + r'\s+(\S+)\s*$', body, re.M)
+            if rt:
+                req = req + [(root.group(1), rt.group(1), '')]
         if ofs and not req:
             fname, ftyp, _ = ofs[0]
             return f'{qual(path, name)}{{{fname}: {value(sf, ftyp, depth + 1)}}}'

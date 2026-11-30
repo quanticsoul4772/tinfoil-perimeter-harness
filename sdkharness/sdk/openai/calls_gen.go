@@ -361,7 +361,9 @@ var calls = map[string]entry{
 			_, err := c.Beta.Agents.List(ctx, p)
 			return err
 		}),
-	"BetaAgentAutomationService.New": with(func() openaigo.BetaAgentAutomationNewParams { return openaigo.BetaAgentAutomationNewParams{} },
+	"BetaAgentAutomationService.New": with(func() openaigo.BetaAgentAutomationNewParams {
+		return openaigo.BetaAgentAutomationNewParams{CreateAutomationParams: openaigo.AutomationScheduleParamUnion{OfParamPeriodic: &openaigo.AutomationScheduleParamPeriodic{Expression: "harness", Name: "harness", Target: openaigo.AutomationTargetParamUnion{OfParamNewSession: &openaigo.AutomationTargetParamNewSession{Environment: openaigo.EnvironmentParamUnion{OfParamNone: &openaigo.EnvironmentParamNone{Type: constant.None("").Default()}}, Input: []openaigo.AgentSessionInputMessageParam{openaigo.AgentSessionInputMessageParam{Content: []openaigo.InputContentParamUnion{openaigo.InputContentParamUnion{OfParamInputText: &openaigo.InputContentParamInputText{Text: "harness"}}}}}}}, Timezone: "harness"}}}
+	},
 		func(ctx context.Context, c openaigo.Client, p openaigo.BetaAgentAutomationNewParams) error {
 			_, err := c.Beta.Agents.Automations.New(ctx, p)
 			return err
@@ -651,7 +653,9 @@ var calls = map[string]entry{
 			_, err := c.Realtime.ClientSecrets.New(ctx, p)
 			return err
 		}),
-	"TranslationClientSecretService.New": with(func() realtime.TranslationClientSecretNewParams { return realtime.TranslationClientSecretNewParams{} },
+	"TranslationClientSecretService.New": with(func() realtime.TranslationClientSecretNewParams {
+		return realtime.TranslationClientSecretNewParams{RealtimeTranslationClientSecretCreateRequest: realtime.RealtimeTranslationClientSecretCreateRequestParam{Session: realtime.RealtimeTranslationSessionCreateRequestParam{Model: "harness"}}}
+	},
 		func(ctx context.Context, c openaigo.Client, p realtime.TranslationClientSecretNewParams) error {
 			_, err := c.Realtime.Translations.ClientSecrets.New(ctx, p)
 			return err

@@ -66,12 +66,12 @@ var calls = map[string]entry{
 		_, err = svc.Accounts.Create(&mybusinessaccountmanagementv1.Account{AccountName: "harness"}).Context(ctx).Do()
 		return err
 	}},
-	"mybusinessnotifications/v1/mybusinessnotifications-gen.go:290": {[]Arg{{"path", "harness"}}, func(ctx context.Context, h *http.Client) error {
+	"mybusinessnotifications/v1/mybusinessnotifications-gen.go:290": {[]Arg{{"path", "accounts/harness/notificationSetting"}}, func(ctx context.Context, h *http.Client) error {
 		svc, err := mybusinessnotificationsv1.NewService(ctx, option.WithHTTPClient(h))
 		if err != nil {
 			return err
 		}
-		_, err = svc.Accounts.GetNotificationSetting("harness").Context(ctx).Do()
+		_, err = svc.Accounts.GetNotificationSetting("accounts/harness/notificationSetting").Context(ctx).Do()
 		return err
 	}},
 	"analyticsadmin/v1beta/analyticsadmin-gen.go:3405": {[]Arg{{"root", &analyticsadminv1beta.GoogleAnalyticsAdminV1betaProvisionAccountTicketRequest{RedirectUri: "harness"}}}, func(ctx context.Context, h *http.Client) error {
@@ -290,20 +290,20 @@ var calls = map[string]entry{
 		_, err = svc.Presentations.Pages.Get("harness", "harness").Context(ctx).Do()
 		return err
 	}},
-	"firestore/v1/firestore-gen.go:6526": {[]Arg{{"path", "harness"}, {"root", &firestorev1.GoogleFirestoreAdminV1BackupSchedule{CreateTime: "harness"}}}, func(ctx context.Context, h *http.Client) error {
+	"firestore/v1/firestore-gen.go:6526": {[]Arg{{"path", "projects/harness/databases/harness"}, {"root", &firestorev1.GoogleFirestoreAdminV1BackupSchedule{CreateTime: "harness"}}}, func(ctx context.Context, h *http.Client) error {
 		svc, err := firestorev1.NewService(ctx, option.WithHTTPClient(h))
 		if err != nil {
 			return err
 		}
-		_, err = svc.Projects.Databases.BackupSchedules.Create("harness", &firestorev1.GoogleFirestoreAdminV1BackupSchedule{CreateTime: "harness"}).Context(ctx).Do()
+		_, err = svc.Projects.Databases.BackupSchedules.Create("projects/harness/databases/harness", &firestorev1.GoogleFirestoreAdminV1BackupSchedule{CreateTime: "harness"}).Context(ctx).Do()
 		return err
 	}},
-	"firestore/v1/firestore-gen.go:6846": {[]Arg{{"path", "harness"}}, func(ctx context.Context, h *http.Client) error {
+	"firestore/v1/firestore-gen.go:6846": {[]Arg{{"path", "projects/harness/databases/harness"}}, func(ctx context.Context, h *http.Client) error {
 		svc, err := firestorev1.NewService(ctx, option.WithHTTPClient(h))
 		if err != nil {
 			return err
 		}
-		_, err = svc.Projects.Databases.BackupSchedules.List("harness").Context(ctx).Do()
+		_, err = svc.Projects.Databases.BackupSchedules.List("projects/harness/databases/harness").Context(ctx).Do()
 		return err
 	}},
 	"sheets/v4/sheets-gen.go:10240": {[]Arg{{"path", "harness"}, {"root", &sheetsv4.BatchUpdateSpreadsheetRequest{CommentsViewMode: "harness"}}}, func(ctx context.Context, h *http.Client) error {

@@ -5,7 +5,9 @@ Each call-table row (a generated XCall.doRequest) gets one static entry: the pac
 client the caller gives, the call's constructor is reached through the service's resource fields, its positional
 arguments (path parameters and the request body) are filled with fixed placeholder values (strings "harness", numbers
 1, a request body with its first string field set), and Do sends the request. The constructor's positional arguments
-are what the SDK requires: it builds the request path and body from them.
+are what the SDK requires: it builds the request path and body from them. A path parameter the SDK expands over
+several segments ({+name}, {+parent}) takes the segments the expected operation's path in the stored f3cbf08 catalog
+names, each of its parameters "harness" (accounts/harness/notificationSetting; decisions.md D-IM-30).
 
 Usage: scripts/gen-args.py googleapi <sdk-source-dir> <module-path> <calltable.json> <go-package> <out.go>
 """
@@ -18,6 +20,32 @@ SRC, MODULE, TABLE, GOPKG, OUT = sys.argv[1:6]
 
 table = json.load(open(TABLE, encoding='utf-8'))
 cache = {}
+CATALOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'harness', 'oracle', 'catalog-f3cbf08.json')
+op_paths = {(p['name'], o['id']): o['path'] for p in json.load(open(CATALOG, encoding='utf-8'))['presets']
+            for o in p['operations']}
+
+
+def expanded(row, arg):
+    """The value of a {+arg} path parameter: the segments the expected operation's path has in its place, each of
+    their parameters "harness"; "harness" when the row's path has no {+arg} or no operation path fits."""
+    tpl = row['endpoint'].split(' ', 1)[1]
+    if '{+' + arg + '}' not in tpl:
+        return 'harness'
+    ids = [row['operation_id']] if row.get('operation_id') else row.get('candidates') or []
+    pattern = '^'
+    for part in re.split(r'(\{[^}]*\})', tpl):
+        if part == '{+' + arg + '}':
+            pattern += '(?P<v>.+)'
+        elif part.startswith('{'):
+            pattern += '[^/]+'
+        else:
+            pattern += re.escape(part)
+    for i in ids:
+        m = re.match(pattern + '$', op_paths.get((row['preset'], i), '').split('?', 1)[0])
+        if m:
+            return re.sub(r'\{[^}]*\}', 'harness', m.group('v'))
+    return 'harness'
+
 
 
 def package(d):
@@ -70,10 +98,11 @@ for row in table['rows']:
             pending.append(bits[0])
             continue
         typ = bits[1]
-        for _ in pending + [bits[0]]:
+        for argname in pending + [bits[0]]:
             if typ == 'string':
-                call_args.append('"harness"')
-                required.append('{"path", "harness"}')
+                v = json.dumps(expanded(row, argname))
+                call_args.append(v)
+                required.append(f'{{"path", {v}}}')
             elif typ in ('int64', 'int'):
                 call_args.append('1')
                 required.append('{"path", 1}')

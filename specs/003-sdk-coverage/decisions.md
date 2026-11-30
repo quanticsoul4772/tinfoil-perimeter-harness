@@ -1011,3 +1011,36 @@ Each entry: phase, question, tool, options, scores, lead, result. Finding IDs F-
   records the refusal as fail, findings.md classifies them as Perimeter behaviour; B ByPath slash-exact for all SDKs
   (rows unmatched, other tables may change); C slash-exact for sesv2 only (rows unmatched)
 - Scores: A 88, B 8, C 14 (confidence 0.87) | Lead: 74 | Result: A.
+
+### D-IM-30 (Google API multi-segment path parameters)
+- Phase: GOAL 14 item 3 | Tool: mcp__parallax__decide
+- Question: how scripts/gen-args-googleapi.py fills a path parameter the SDK expands over several segments ({+name},
+  {+parent}). With "harness" the SDK sent GET /v1/harness (accounts.getNotificationSetting) and POST and GET
+  /v1/harness/backupSchedules (projects.databases.backupSchedules.create, list), which no operation of
+  google_business_profile or google_firebase_cloud_firestore has; GOAL 13 recorded 6 fail records (harness defect,
+  findings.md).
+- Options: A derive the value from the expected operation's catalog path, the segments in the place of {+arg} with each
+  parameter "harness"; B hand-written per-row overrides; C mark the rows not_run; D a fixed two-segment value
+- Scores: A 88, B 55, C 10, D 5 (confidence 0.67) | Lead: 33 | Result: A.
+- Code (test first): `TestRequestFitsExpectedOperation` (sdkharness/sdk/googleapi/request_test.go: each row's request
+  fits the method and catalog path of its expected operation) failed before for exactly the three rows
+  (`.scratch/g14-harness-testfirst.txt`) and passes after (`.scratch/g14-googleapi-after.txt`). Regenerated
+  calls_gen.go (gofmt): the three calls send accounts/harness/notificationSetting and
+  projects/harness/databases/harness; the other 35 entries unchanged (the committed file is reproduced byte for byte by
+  the unchanged generator plus gofmt, `.scratch/g14-googleapi-calls-head.go`).
+
+### D-IM-31 (params body written as the root object)
+- Phase: GOAL 14 item 3 | Tool: mcp__parallax__decide
+- Question: how scripts/gen-args.py fills a params struct whose body is an untagged field that MarshalJSON writes as the
+  root object (param.MarshalObject(r, r.X)). openai BetaAgentAutomationNewParams.CreateAutomationParams was left empty
+  and the SDK sent the body null; the Perimeter refused ("the request has no request of the expected type"); GOAL 13
+  recorded 2 fail records (harness defect, findings.md).
+- Options: A treat the field named in param.MarshalObject(r, r.X) as required; B hand-write the params; C mark the row
+  not_run; D fill every untagged field
+- Scores: A 90, B 12, C 8, D 22 (confidence 0.84) | Lead: 68 | Result: A.
+- Code (test first): `TestNoNullBody` (sdkharness/sdk/openai/body_test.go) failed before
+  (`.scratch/g14-harness-testfirst.txt`: BetaAgentAutomationService.New) and passes after
+  (`.scratch/g14-openai-after.txt`). Regenerated calls_gen.go: BetaAgentAutomationService.New sends a periodic schedule
+  with its required members; TranslationClientSecretService.New (the other params type of this form) now carries its
+  required session.model; anthropic and cloudflare output unchanged (`.scratch/g14-anthropic.go`,
+  `.scratch/g14-cloudflare.go`).
